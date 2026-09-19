@@ -18,6 +18,33 @@ import {
  * y lo que quieres ver al entrar son los sitios, no los filtros. Se abren solos
  * si ya hay alguno puesto, para que nunca filtres sin darte cuenta.
  */
+
+/**
+ * Un botón de filtro. Va con `rel="nofollow"`, y eso es lo importante.
+ *
+ * Cada botón cambia un filtro y conserva los demás, así que desde cualquier
+ * combinación se llega a todas las demás. Para una persona eso es justo lo que
+ * quieres. Para un rastreador es un laberinto: son cuatro grupos de opciones
+ * más la especie y la provincia, o sea **22.528 direcciones distintas** que
+ * enseñan lo mismo que 159 páginas reales. Ciento cuarenta y una URLs de
+ * filtro por cada página de verdad.
+ *
+ * Y se notó. Al mes de publicar, Search Console tenía 1.247 URLs descubiertas
+ * bajo «Página alternativa con etiqueta canónica adecuada» y solo 59 páginas
+ * indexadas: Google se estaba gastando el presupuesto de rastreo recorriendo
+ * combinaciones de filtros en vez de leer los embalses.
+ *
+ * La canónica ya estaba puesta y hacía su trabajo —por eso las agrupaba en vez
+ * de indexarlas—, pero la canónica se lee DESPUÉS de descargar la página. Lo
+ * que hace falta es que no las visite: eso es el `nofollow`.
+ *
+ * No afecta a quien navega: el enlace sigue siendo un enlace normal.
+ *
+ * Solo lo llevan los que tienen parámetros. Los botones de «Todos», «Lo que
+ * sea» o «Cualquiera» apuntan a la dirección limpia, que es precisamente la
+ * que queremos que se rastree y se indexe: marcarla `nofollow` sería tirarle
+ * piedras al propio tejado.
+ */
 function Chip({
   href,
   activo,
@@ -30,6 +57,7 @@ function Chip({
   return (
     <Link
       href={href}
+      rel={href.includes("?") ? "nofollow" : undefined}
       aria-current={activo ? "true" : undefined}
       className={`inline-flex min-h-[2.75rem] items-center rounded-xl border-2 px-4 font-semibold ${
         activo
@@ -152,6 +180,8 @@ export function FiltrosSitios({
         </div>
       </fieldset>
 
+      {/* Este no lleva nofollow a propósito: apunta a la URL limpia, que es
+          justo la que queremos que se indexe. */}
       {hayFiltros(filtros) && (
         <Link
           href={base}
