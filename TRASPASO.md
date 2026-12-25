@@ -1,0 +1,344 @@
+# Traspaso del proyecto
+
+Documento de entrega para quien continúe **Mapa de Pesca** (`mapadepesca.es`).
+Escrito el 19 de septiembre de 2026, al final de la etapa anterior. Todo lo que
+dice de Search Console y del servidor es cierto a esa fecha; si estás leyendo
+esto mucho después, compruébalo antes de fiarte.
+
+> **Lo que NO está aquí, a propósito:** accesos, IPs, hostnames, rutas del
+> servidor y datos personales. Este repositorio puede leerlo cualquiera que
+> tenga acceso a él, y un documento de traspaso es exactamente donde un
+> atacante buscaría. Eso se pide al dueño por un canal privado.
+
+---
+
+## 1. Qué es esto
+
+Una guía de pesca continental de Andalucía. No es un blog ni un directorio: la
+parte que la hace útil es que **responde a lo que hay que hacer con el pez que
+tienes en la mano**, embalse por embalse, según la normativa de especies
+exóticas invasoras, que cambia de una provincia a la de al lado.
+
+Next.js 15 (App Router) + Prisma + SQLite, autoalojada en un VPS con Docker
+Compose y Caddy delante. Sin servicios de pago, sin API de terceros salvo
+OpenStreetMap para las teselas del mapa y Open-Meteo para el tiempo.
+
+---
+
+## 2. Lo primero que hay que saber (o te va a morder)
+
+### `main` está muerta. La rama de producción es otra.
+
+```
+claude/fishing-app-sevilla-mdhbzr    84 commits por delante de main
+main                                 0 commits que la rama no tenga
+```
+
+**Todo el proyecto vive en `claude/fishing-app-sevilla-mdhbzr`.** Nunca se ha
+fusionado a `main`. No trabajes sobre `main`: está en el estado del primer día.
+
+### El despliegue es automático al hacer push a esa rama
+
+`.github/workflows/desplegar.yml` se dispara con `push` a
+`claude/fishing-app-sevilla-mdhbzr`. Entra por SSH al VPS, hace `git pull` y
+levanta con Docker. **Un push a esa rama es un despliegue a producción.**
+
+El workflow ya tiene configurados en GitHub los secretos que necesita para
+entrar al servidor. Cuáles son y qué valen, en el fichero del workflow; los
+valores, solo el dueño.
+
+### Hay más de un VPS en esa cuenta, y solo uno sirve la web
+
+Los datos de acceso, hostnames y rutas **no están en este repositorio a
+propósito**: pídeselos al dueño. Dos cosas que sí conviene que consten aquí
+porque son errores que ya se han cometido:
+
+- **Comprueba el hostname antes de tocar nada.** En la etapa anterior se
+  perdió un rato entero diagnosticando en la máquina equivocada, que ni
+  siquiera tenía Docker instalado.
+- **Trabaja con el usuario de despliegue, nunca como root.** Un `git pull`
+  como root deja ficheros suyos dentro de `.git` y el despliegue automático
+  empieza a fallar por permisos.
+
+---
+
+## 3. Dónde vive cada cosa
+
+| Qué | Dónde |
+| --- | --- |
+| Código | `github.com/josekgullon-sudo/pesca`, rama `claude/fishing-app-sevilla-mdhbzr` |
+| Web | `https://mapadepesca.es` |
+| Analítica | `https://analitica.mapadepesca.es` (Umami autoalojado, en el mismo VPS) |
+| Base de datos | SQLite, dentro del volumen Docker `datos` |
+| Fotos subidas | el mismo volumen `datos` |
+| Search Console | propiedad `mapadepesca.es`, del dueño del proyecto |
+
+**Lo único irreemplazable es el volumen `datos`**: base de datos y fotos. Hay
+`docker/copia-de-seguridad.sh` y el despliegue la hace antes de reconstruir.
+
+### Variables de entorno
+
+Están en `.env` **del servidor**, no en el repo. `.env.example` las documenta
+todas con comentarios. Las que importan:
+
+- `AUTH_SECRET` — firma de sesiones.
+- `URL_BASE` — de aquí salen sitemap, canónicas y tarjetas al compartir. Si se
+  cambia por error, Google desindexa la web en días.
+- `UMAMI_*` y `DOMINIO_ANALITICA` — la analítica. Umami va en un **perfil** de
+  Compose (`docker compose --profile analitica up -d`) y ninguna de sus
+  variables es obligatoria, a propósito: ver el comentario en `docker-compose.yml`.
+- `RESPONSABLE_NOMBRE` / `RESPONSABLE_CONTACTO` — para el aviso legal. **Son
+  datos personales y por eso no están en el repo.** Mientras estén vacíos,
+  `/aviso-legal` lo dice abiertamente en vez de fingir que están.
+
+---
+
+## 4. Cómo se opera
+
+Todo desde el servidor, dentro del contenedor:
+
+```bash
+docker exec -t pesca-app-1 npx tsx scripts/niveles.ts --probar   # nivel de embalses, en seco
+docker exec -t pesca-app-1 npx tsx scripts/niveles.ts            # lo aplica
+docker exec -t pesca-app-1 npm run fotos -- --solo=especies      # fotos de Commons
+docker exec -t pesca-app-1 npm run admin -- correo@ejemplo.com   # da rol de administrador
+docker exec pesca-app-1 printenv VERSION_APP                     # qué commit corre
+```
+
+`VERSION_APP` lleva el SHA corto grabado en la imagen. Se añadió porque hubo
+**tres diagnósticos falsos seguidos** por ejecutar comandos antes de que el
+despliegue hubiera entrado. Úsalo siempre antes de concluir nada.
+
+En local: `npm ci`, `cp .env.example .env`, generar `AUTH_SECRET`,
+`npx prisma migrate deploy`, `npx tsx prisma/seed.ts`, `npm run dev`.
+Tras cualquier migración, **`npx prisma generate`** o TypeScript falla.
+
+---
+
+## 5. Cómo está hecho
+
+### Datos
+
+El contenido no se edita en una interfaz: **vive en el seed**, en
+`prisma/seed.ts` (Sevilla + especies + técnicas + aparejos),
+`prisma/cadiz.ts`, `prisma/andalucia.ts` (las otras seis provincias) y
+`prisma/articulos.ts` (el blog). El seed es idempotente y **se ejecuta en cada
+arranque del contenedor**.
+
+Eso tiene una consecuencia que ya ha causado un fallo: **lo que el seed incluye,
+lo pisa en cada arranque**. Por eso:
+
+- `imagenUrl` no está en los datos del seed: las fotos subidas a mano sobreviven.
+- `capacidadHm3` solo se escribe si el embalse **no** ha emparejado con el
+  boletín hidrológico. Si no, la ficha diría «40 de 113 hm³» al lado de un
+  «40 %» calculado sobre 101.
+- El rol y la contraseña de un usuario que ya existe no se tocan.
+
+Modelos: `Usuario`, `Provincia`, `Sitio`, `Especie`, `SitioEspecie`, `Tecnica`,
+`Aparejo`, `AparejoEspecie`, `AparejoSitio`, `Salida`, `Captura`, `FotoCaptura`,
+`Articulo`.
+
+### Lo que no es obvio en el código
+
+- **`src/lib/solunar.ts`** — astronomía propia (Meeus), sin librerías: sol,
+  luna, orto y ocaso, fases, periodos solunares y una nota del 0 al 100. Tiene
+  15 pruebas que lo validan **contra hechos externos comprobables** (la duración
+  del día según la fórmula del ángulo horario, el solsticio, las lunas nuevas
+  reales de agosto de 2026), no contra sus propios resultados. Si lo tocas, esas
+  pruebas son lo que impide que se rompa en silencio.
+- **`src/lib/boletin-embalses.ts`** — lee el boletín del Ministerio, que es un
+  ZIP con una base de Access dentro, en JavaScript puro. La tabla tiene 719.725
+  filas; se leen solo 4 columnas. **`AGUA_TOTAL` es la capacidad y `AGUA_ACTUAL`
+  el volumen de hoy**, no al revés: confundirlas deja todos los embalses al
+  100 %, que es un fallo que además parece verosímil. Hay prueba con los nombres
+  reales de las columnas.
+- **`src/lib/historico-embalses.ts`** — la mediana de lo que lleva cada embalse
+  por estas mismas fechas, sacada de los años anteriores del propio boletín.
+  Sin esto, el ranking de embalses del calendario no ordenaba nada: en agosto
+  casi todos los embalses andaluces van por encima del 60 %.
+- **`src/lib/markdown.tsx`** — Markdown propio, a mano, sin librería y sin
+  `dangerouslySetInnerHTML`. **No admite tablas, imágenes ni HTML, a propósito.**
+  Si escribes una tabla en un artículo, sale como texto con tuberías.
+- **`src/lib/filtros-sitios.ts`** — los filtros viven en la URL, no en estado de
+  React. Funciona sin JavaScript y cada combinación se puede compartir.
+
+### Pruebas
+
+```bash
+npm test        # 8 ficheros de pruebas
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Las pruebas no son decorativas: han encontrado un `--solo=` vacío que se colaba
+y bajaba todo igualmente, y un número mágico que hacía que «no lo sé» puntuara
+peor que «sé que no». Antes de cualquier push, los cuatro comandos.
+
+---
+
+## 6. Las reglas del proyecto
+
+Esto es lo más importante del traspaso y lo que no se deduce leyendo el código.
+**La web se juega su valor en que acierte con la ley**, porque la respuesta
+equivocada manda a alguien a sacrificar un pez protegido o a devolver uno
+invasor, y las dos cosas se sancionan.
+
+1. **Las áreas delimitadas de especies invasoras no se deducen, no se copian de
+   la provincia de al lado y no se inventan.** Se leen de la Resolución de 19 de
+   diciembre de 2019 y de la orden de vedas vigente. Una provincia sin ese
+   listado **no se publica**, o se publica con un aviso en rojo arriba del todo.
+2. **El silencio se lee como «no está en área delimitada»**, que es la respuesta
+   que manda matar al pez. Por eso existe `eeiComprobado`: «no está en la lista»
+   y «nadie lo ha mirado» son cosas distintas y la web dice cuál es cuál.
+3. **Un dato con fecha no engaña; sin fecha, sí.** El nivel del embalse lleva
+   pegado «medido el 4 de agosto». Los precios de la licencia llevan la fecha en
+   que se comprobaron y la ley que los fijó. Si añades una cifra que caduca,
+   ponle su fecha al lado.
+4. **Las cifras de sanciones no se dan.** El precio de la licencia es un número
+   único y publicado; una multa se mueve en una horquilla y depende del caso.
+   Dar una cifra haría creer a alguien que sabe a qué se expone.
+5. **Las capturas de ejemplo van marcadas como ejemplo**, en la base de datos y
+   en la interfaz. Inventar actividad de usuarios para captar registros es
+   publicidad engañosa. Hubo una petición expresa de poner un chat con mensajes
+   fingidos de distintos usuarios para animar la conversación: **se declinó esa
+   parte**, y la razón sigue en pie.
+6. **No se publican páginas de relleno.** Cada embalse tiene notas propias de
+   especies. Cuando se intentó publicar Córdoba con la plantilla común, eran
+   siete copias de la misma página; se reescribieron las siete.
+
+---
+
+## 7. Estado del contenido (19 de septiembre de 2026)
+
+| | |
+| --- | --- |
+| Provincias publicadas | 5 — Sevilla, Cádiz, Córdoba, Jaén, Huelva |
+| En borrador | 3 — Málaga, Granada, Almería (sin su listado EEI) |
+| Sitios publicados | 42 (de 55 en la base) |
+| Especies | 15, con semáforo legal |
+| Artículos | 16 |
+| Señuelos y cebos | 19, con «cómo se monta» paso a paso |
+| **Fotos** | **prácticamente ninguna.** El dueño las estaba subiendo a mano |
+
+Las tres provincias en borrador necesitan **lo mismo que necesitaron las otras:
+que el dueño pegue el listado de áreas delimitadas de esa provincia**. Es el
+único dato que no se puede sacar del código. Málaga ya tiene preparado el caso
+raro: El Chorro suma tres presas y lleva `nombreEnBoletin: "Guadalhorce-Guadalteba + Conde Guadalhorce"`.
+
+---
+
+## 8. El problema abierto: la caída del 7 de septiembre
+
+**Esto es lo que está sin resolver y lo primero que hay que mirar.**
+
+```
+ 5 sep    8 clics   274 impresiones   posición 19,5
+ 6 sep    8 clics   359 impresiones   posición 24,7   ← máximo histórico
+ 7 sep    0 clics    72 impresiones
+ 8 sep    1 clic      7 impresiones   posición 62
+ 9-16 sep 0 clics   1-9 impresiones/día
+```
+
+Caída del **98,1 %** en 48 horas. Media de 197,6 impresiones/día antes, 3,8
+después. La posición media pasó de 9-12 a 43-67.
+
+### Lo que ya está descartado, comprobado contra la web en producción
+
+- La web responde `HTTP/2 200` en todas las páginas probadas.
+- `<meta name="robots" content="index, follow">`.
+- Canónica correcta a `https://mapadepesca.es`.
+- `robots.txt` correcto, sin nada que bloquee.
+- Sitemap con 160 direcciones.
+- DNS correcto.
+- El último despliegue fue el **12 de agosto**, casi un mes antes. El código no
+  cambió ese fin de semana.
+
+### Lo que quedó sin comprobar
+
+1. **Search Console → Seguridad y Acciones manuales.** Se pidió tres veces y no
+   se llegó a mirar. Es un clic y es lo único que distingue una penalización de
+   una degradación algorítmica.
+2. **Una segunda cosa que el dueño tiene que contarte, de los días previos a
+   la caída, y que no va en este repositorio.** Pregúntale **antes** de
+   ponerte con el SEO: si se confirma, el orden de prioridades cambia entero.
+
+### La hipótesis que mejor encaja
+
+La primera impresión de la web fue el **6 de agosto**. El desplome, el **7 de
+septiembre**: **32 días exactos**. Un dominio nuevo no rankea en posición 9-12
+desde el primer día sin que nadie lo enlace; Google se lo presta unas semanas
+para medir cómo responde la gente y después lo reevalúa contra su autoridad
+real, que aquí es cero porque **ninguna web enlaza a mapadepesca.es**.
+
+Encaja con todo: sigue indexada, técnicamente impecable, duró exactamente un
+mes, y el pico del 5-6 de septiembre fue con la posición *empeorando* de 9 a 24.
+
+No está confirmado. Y no es excluyente con una segunda causa posible: en cinco
+semanas se publicaron unas 160 páginas con estructura repetida, que es el perfil
+al que apuntan las políticas de contenido generado a escala.
+
+---
+
+## 9. Qué haría yo ahora, por orden
+
+1. **Mirar acciones manuales y el acceso de root.** Hasta saber eso, lo demás
+   son conjeturas.
+2. **Parar de publicar provincias.** Más páginas no construyen autoridad.
+3. **Fotos.** Es lo que ya estaba en marcha y lo único que ninguna otra web
+   tendrá. Una ficha con fotos propias del embalse vale por diez fichas nuevas.
+4. **Enlaces, que es lo que falta de verdad.** No hay ni uno. Foros y clubes de
+   pesca andaluces, asociaciones provinciales, ayuntamientos con embalse
+   (Cazalla, Zufre, Aznalcóllar, que suelen tener sección de turismo).
+5. **Profundizar donde ya elegían la web.** Estas tenían CTR alto de verdad:
+
+   ```
+   /sevilla/guadaira-oromana         14 clics   CTR 12,6 %
+   /sevilla/cazalla-de-la-sierra     11 clics   CTR  8,7 %
+   /jaen                             14 clics   CTR  4,7 %
+   /cadiz/guadalcacin                           pos  6,6
+   ```
+
+6. **Repasar el mantenimiento del servidor con el dueño.**
+7. Paciencia. Esto se mide en meses. Y no cambiar cinco cosas a la vez, porque
+   entonces no se sabrá nunca cuál funcionó.
+
+---
+
+## 10. Errores ya cometidos (para no repetirlos)
+
+- **Publicar provincia tras provincia fue el consejo equivocado.** Lo di yo.
+  Construye páginas, no autoridad.
+- **`/sitios` no se podía reutilizar**: llevaba años devolviendo un 308 a la
+  portada, y un 308 se cachea en el navegador para siempre. Por eso el listado
+  común se llama `/donde-pescar`.
+- **Dos páginas nuestras compitiendo por la misma consulta.** `/especies/
+  cangrejo-rojo-americano` y `/blog/cangrejo-rojo-americano` tenían casi el
+  mismo título. Al separarlas, la consulta subió de la posición 55,9 a la 23,4
+  en dos días.
+- **Los filtros generaban 22.528 URLs rastreables** para 159 páginas reales.
+  Arreglado con `rel="nofollow"` (commit `17ca41d`), pero **no se ha podido
+  comprobar en producción**: ese commit se subió el 19 de septiembre y no consta
+  que se desplegara.
+- **`take: 20` en la portada** se comía Córdoba entera del mapa: al ordenar por
+  tiempo desde Dos Hermanas, lo que cae fuera del corte es siempre la provincia
+  recién publicada.
+- **`${UMAMI_DB_PASSWORD:?...}` en `docker-compose.yml` habría roto el
+  despliegue entero**: Compose interpola el fichero completo antes de mirar los
+  perfiles. Comprobado, no supuesto.
+- **Importar un script para probar sus funciones lo ejecuta.** Por eso las
+  funciones puras viven en `src/lib/` y los scripts solo tienen lo suyo.
+
+---
+
+## 11. Lo que no se hace
+
+- **No pedir ni aceptar claves por chat.** Ni SSH, ni API, ni JSON de cuentas de
+  servicio. Si una guía dice de pegarlas, no.
+- **No `cat .env`.** Para ver qué variables hay: `cut -d= -f1 .env`. Una vez se
+  imprimieron dos secretos con un `head` y hubo que regenerarlos.
+- **Los datos personales no van al repositorio.** Email del administrador,
+  nombre y contacto del responsable: en `.env` o como argumento de un script.
+- **No tocar `josekgullon-sudo/xtreamplayer`.** Es otro proyecto.
+- **No hay acceso al servidor desde el agente.** Los comandos los ejecuta el
+  dueño y pega la salida.
