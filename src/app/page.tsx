@@ -353,6 +353,7 @@ export default async function Home() {
                       tipo="embalse"
                       imagenUrl={p.imagenUrl}
                       slug={`provincia-${p.slug}`}
+                      alt={`Paisaje de agua para pescar en la provincia de ${p.nombre}`}
                       credito={
                         p.imagenAutor
                           ? `${p.imagenAutor}${p.imagenLicencia ? ` · ${p.imagenLicencia}` : ""}`
@@ -470,6 +471,7 @@ export default async function Home() {
                         tipo={s.tipo}
                         imagenUrl={s.imagenUrl}
                         slug={s.slug}
+                        alt={`${s.nombre}, lugar de pesca destacado`}
                         className="foto-zoom absolute inset-0 h-full w-full"
                       />
                       <div

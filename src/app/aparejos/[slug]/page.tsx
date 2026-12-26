@@ -151,6 +151,7 @@ export default async function PaginaAparejo({
         imagenUrl={a.imagenUrl}
         tipo={a.tipo}
         className="aspect-[16/10] w-full rounded-xl"
+        prioridad
       />
       {a.imagenAutor && (
         <p className="text-xs text-texto-suave">

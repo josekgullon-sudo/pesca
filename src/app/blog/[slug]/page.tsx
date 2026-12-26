@@ -108,7 +108,11 @@ export default async function FichaArticulo({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imagen.url}
-                alt=""
+                alt={a.titulo}
+                width={1600}
+                height={900}
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[16/9] w-full rounded-xl object-cover"
               />
               {/* La atribución no es opcional: las fotos de Commons son

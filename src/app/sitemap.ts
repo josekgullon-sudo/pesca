@@ -19,23 +19,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [provincias, sitios, especies, articulos, aparejos] = await Promise.all([
     prisma.provincia.findMany({
       where: { publicada: true },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, imagenUrl: true },
     }),
     prisma.sitio.findMany({
       where: { provincia: { publicada: true } },
       select: {
         slug: true,
         updatedAt: true,
+        imagenUrl: true,
         provincia: { select: { slug: true } },
       },
     }),
-    prisma.especie.findMany({ select: { slug: true, updatedAt: true } }),
+    prisma.especie.findMany({ select: { slug: true, updatedAt: true, imagenUrl: true } }),
     prisma.articulo.findMany({
       where: { publicada: true },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, imagenUrl: true },
     }),
-    prisma.aparejo.findMany({ select: { slug: true } }),
+    prisma.aparejo.findMany({ select: { slug: true, imagenUrl: true } }),
   ]);
+
+  // Sitemap de imágenes: las fotos reales también posicionan en Google Imágenes.
+  const fotos = (u: string | null) => (u ? { images: [urlAbsoluta(u)] } : {});
 
   const fijas: MetadataRoute.Sitemap = [
     { url: urlAbsoluta("/"), changeFrequency: "daily", priority: 1 },
@@ -71,6 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: p.updatedAt,
         changeFrequency: "weekly" as const,
         priority: 0.9,
+        ...fotos(p.imagenUrl),
       },
       {
         url: urlAbsoluta(`/${p.slug}/mapa`),
@@ -91,6 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: s.updatedAt,
         changeFrequency: "weekly" as const,
         priority: 0.8,
+        ...fotos(s.imagenUrl),
       },
       // El calendario solunar de cada sitio. Una sola dirección por embalse:
       // el mes se navega con parámetros y la canónica apunta siempre aquí. Una
@@ -109,18 +115,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: urlAbsoluta(`/aparejos/${a.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      ...fotos(a.imagenUrl),
     })),
     ...especies.map((e) => ({
       url: urlAbsoluta(`/especies/${e.slug}`),
       lastModified: e.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+      ...fotos(e.imagenUrl),
     })),
     ...articulos.map((a) => ({
       url: urlAbsoluta(`/blog/${a.slug}`),
       lastModified: a.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+      ...fotos(a.imagenUrl),
     })),
   ];
 }

@@ -14,6 +14,7 @@ export function BandaSitio({
   className = "h-24 w-full",
   credito,
   prioridad = false,
+  alt = "",
 }: {
   tipo: string;
   imagenUrl: string | null;
@@ -24,13 +25,15 @@ export function BandaSitio({
   credito?: string | null;
   /** La foto de cabecera de una ficha: se pide la primera y sin esperar al scroll. */
   prioridad?: boolean;
+  /** Texto alternativo de la foto real (Google Imágenes y lectores de pantalla). */
+  alt?: string;
 }) {
   if (imagenUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={imagenUrl}
-        alt=""
+        alt={alt}
         title={credito ? `Foto: ${credito}` : undefined}
         loading={prioridad ? "eager" : "lazy"}
         decoding="async"

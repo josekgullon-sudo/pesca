@@ -55,7 +55,11 @@ export default async function PaginaBlog() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={img.url}
-                        alt=""
+                        alt={a.titulo}
+                        loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={450}
                         className="foto-zoom h-full w-full object-cover"
                       />
                     </div>

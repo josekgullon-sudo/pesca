@@ -262,6 +262,7 @@ export default async function FichaSitio({
             tipo={sitio.tipo}
             imagenUrl={sitio.imagenUrl}
             slug={sitio.slug}
+            alt={`${sitio.nombre} (${sitio.municipio}): foto real del lugar de pesca`}
             className="h-full w-full"
             prioridad
           />

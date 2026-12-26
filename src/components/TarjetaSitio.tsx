@@ -87,6 +87,7 @@ export function TarjetaSitio({
             tipo={sitio.tipo}
             imagenUrl={sitio.imagenUrl}
             slug={sitio.slug}
+            alt={`${sitio.nombre}, lugar de pesca en ${sitio.municipio}`}
             className="foto-zoom absolute inset-0 h-full w-full"
           />
 

@@ -223,6 +223,12 @@
     },
     "el-limonero": {
       "archivo": "Embalse De El Limonero.jpg"
+    },
+    "tranco-de-beas": {
+      "archivo": "Embalse del Tranco 24J 01.jpg"
+    },
+    "zufre": {
+      "archivo": "Desagüe presa de Zufre - panoramio.jpg"
     }
   },
   "articulos": {
@@ -270,6 +276,18 @@
     },
     "donde-pescar-en-granada": {
       "archivo": "Embalse del Negratín01.jpg"
+    },
+    "licencia-de-pesca-andalucia": {
+      "archivo": "Pescadores (Sevilla).jpg"
+    },
+    "empezar-a-pescar-equipo-basico": {
+      "archivo": "TackleBoxFortDeSoto.JPG"
+    },
+    "devolver-un-pez-al-agua": {
+      "archivo": "Captura y suelta de carpa común.jpg"
+    },
+    "pesca-sin-muerte": {
+      "archivo": "Pesca no kill stura di lanzo.jpg"
     }
   },
   "aparejos": {
@@ -308,41 +326,47 @@
     },
     "engodo-de-barbo": {
       "archivo": "Zanęta na ryby (Murowana Goslina), groundbait.jpg"
+    },
+    "vinilo-senko-negro": {
+      "archivo": "Ein Wurm Imitat aus Gummi.jpg"
+    },
+    "vinilo-senko-sandia-purpurina": {
+      "archivo": "Unterschiedliche Gummiköder für das angeln auf Raubfische.jpg"
+    },
+    "vinilo-shad-verde-sandia": {
+      "archivo": "Mehrere Gummifische in Unterschiedlichen Größen, Farben und Formen.jpg"
+    },
+    "vinilo-shad-chartreuse": {
+      "archivo": "Gummifisch2.JPG"
+    },
+    "montaje-fondo-corredizo": {
+      "archivo": "Angeln zubehoer grundblei 01.jpg"
+    },
+    "masilla-pan-matalahuva": {
+      "archivo": "Wheat flour dough.jpg"
+    },
+    "pellets-halibut": {
+      "archivo": "Fish Food pellets.jpg"
     }
   },
   "sinFoto": {
     "sitios": {
-      "guadalmellato": "En Commons solo hay recortes de prensa de 1909 de la inauguración; ninguna foto actual del embalse.",
-      "la-colada": "Sin fotos del embalse en Commons.",
-      "andevalo": "Sin fotos del embalse en Commons.",
-      "zufre": "Solo hay el aliviadero, el pueblo y una estación de tren; ninguna vista del embalse.",
-      "piedras": "Sin fotos del embalse en Commons.",
-      "jarrama": "Sin fotos del embalse en Commons.",
-      "tranco-de-beas": "Sin foto libre verificada del propio embalse.",
-      "guadalen": "Sin fotos del embalse en Commons.",
-      "casasola": "Sin fotos del embalse en Commons.",
-      "cala": "Sin fotos del embalse en Commons.",
-      "cazalla-de-la-sierra": "Sin foto libre verificada del propio sitio.",
-      "los-molinos": "Sin foto libre verificada del propio sitio.",
-      "puebla-de-cazalla": "Sin fotos del embalse en Commons.",
-      "agrio": "Sin fotos del embalse en Commons.",
-      "colomera": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026).",
-      "retortillo": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026)."
+      "guadalmellato": "En Commons solo hay recortes de prensa de 1909 de la inauguración; ninguna foto actual del embalse. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "la-colada": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "andevalo": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "piedras": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "jarrama": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "guadalen": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "casasola": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "cala": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "cazalla-de-la-sierra": "Sin foto libre verificada del propio sitio. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "los-molinos": "Sin foto libre verificada del propio sitio. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "puebla-de-cazalla": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "agrio": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "colomera": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026). Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
+      "retortillo": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026). Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse."
     },
-    "articulos": {
-      "licencia-de-pesca-andalucia": "Sin foto libre que encaje con el tema.",
-      "empezar-a-pescar-equipo-basico": "Sin foto libre que encaje con el tema.",
-      "devolver-un-pez-al-agua": "Sin foto libre que encaje con el tema.",
-      "pesca-sin-muerte": "Sin foto libre que encaje con el tema."
-    },
-    "aparejos": {
-      "pellets-halibut": "Sin foto libre del cebo o señuelo concreto.",
-      "montaje-fondo-corredizo": "Sin foto libre del cebo o señuelo concreto.",
-      "masilla-pan-matalahuva": "Sin foto libre del cebo o señuelo concreto.",
-      "vinilo-senko-negro": "Sin foto libre del cebo o señuelo concreto.",
-      "vinilo-senko-sandia-purpurina": "Sin foto libre del cebo o señuelo concreto.",
-      "vinilo-shad-chartreuse": "Sin foto libre del cebo o señuelo concreto.",
-      "vinilo-shad-verde-sandia": "Sin foto libre del cebo o señuelo concreto."
-    }
+    "articulos": {},
+    "aparejos": {}
   }
 }

@@ -26,11 +26,14 @@ export function FotoAparejo({
   imagenUrl,
   tipo,
   className = "",
+  prioridad = false,
 }: {
   nombre: string;
   imagenUrl: string | null;
   tipo: string;
   className?: string;
+  /** Foto de cabecera de la ficha: se pide la primera, sin esperar al scroll. */
+  prioridad?: boolean;
 }) {
   if (imagenUrl) {
     // Con <img> y no con next/image, por lo mismo que las fotos de especies:
@@ -39,8 +42,9 @@ export function FotoAparejo({
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={imagenUrl}
-        alt={nombre}
-        loading="lazy"
+        alt={`${nombre}: ${(ETIQUETA_TIPO_APAREJO[tipo as TipoAparejo] ?? "aparejo").toLowerCase()} para pesca continental`}
+        loading={prioridad ? "eager" : "lazy"}
+        fetchPriority={prioridad ? "high" : undefined}
         decoding="async"
         className={`object-cover ${className}`}
       />
