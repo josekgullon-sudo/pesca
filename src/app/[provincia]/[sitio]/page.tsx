@@ -8,6 +8,7 @@ import { ResumenSolunar } from "@/components/ResumenSolunar";
 import { NivelDelAgua } from "@/components/NivelDelAgua";
 import { BarraAbundancia } from "@/components/BarraAbundancia";
 import { CapturasDelSitio } from "@/components/CapturasDelSitio";
+import { AvisoCierre } from "@/components/AvisoCierre";
 import { BandaSitio } from "@/components/BandaSitio";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { MejorEpoca } from "@/components/MejorEpoca";
@@ -30,6 +31,7 @@ import {
   type TipoAparejo,
   type TipoSitio,
 } from "@/lib/enums";
+import { cierreDe } from "@/lib/cierres";
 import { metadatosDePagina } from "@/lib/marca";
 import { usuarioOpcional } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -347,6 +349,14 @@ export default async function FichaSitio({
         </section>
       )}
 
+
+      {/* Un cierre por resolución manda sobre todo lo demás: va antes que el
+          semáforo, que si no se leería como «aquí se pesca». */}
+      {cierreDe(sitio.slug) && (
+        <div className="mb-8">
+          <AvisoCierre cierre={cierreDe(sitio.slug)!} nombre={sitio.nombre} />
+        </div>
+      )}
 
       {/* Qué hacer con este pez. Es lo que hace valer la web —la respuesta
           equivocada manda a alguien a sacrificar un pez protegido o a devolver

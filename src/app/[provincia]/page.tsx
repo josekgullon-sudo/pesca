@@ -3,11 +3,14 @@ import Link from "next/link";
 import { ArticulosRelacionados } from "@/components/ArticulosRelacionados";
 import { AvisoBorrador } from "@/components/AvisoBorrador";
 import { AvisoEEIProvincia } from "@/components/AvisoEEIProvincia";
+import { AvisoCierre } from "@/components/AvisoCierre";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { EnlacesCiudades } from "@/components/EnlacesCiudades";
 import { FiltrosSitios } from "@/components/FiltrosSitios";
 import { SelectorUbicacion } from "@/components/SelectorUbicacion";
 import { TarjetaSitio } from "@/components/TarjetaSitio";
 import { AVISO_ABUNDANCIAS_ESTIMADAS } from "@/lib/avisos";
+import { cierreDe } from "@/lib/cierres";
 import {
   construirWhere,
   hayFiltros,
@@ -144,6 +147,18 @@ export default async function PaginaProvincia({
         .sort((a, b) => a.distanciaUsuarioKm - b.distanciaUsuarioKm)
     : sitiosBrutos;
 
+  // Aguas cerradas por resolución: el aviso va arriba, antes de los filtros.
+  // Se mira sobre todos los de la provincia, no sobre los filtrados: un
+  // cierre no puede desaparecer porque alguien haya pedido «solo con sombra».
+  const cierres = (
+    await prisma.sitio.findMany({
+      where: { provinciaId: provincia.id },
+      select: { slug: true, nombre: true },
+    })
+  )
+    .map((s) => ({ ...s, cierre: cierreDe(s.slug) }))
+    .filter((s) => s.cierre);
+
   return (
     <div className="contenedor space-y-6 py-10 md:py-14">
       <DatosEstructurados
@@ -234,6 +249,17 @@ export default async function PaginaProvincia({
         />
       )}
 
+      {cierres.map((s) =>
+        s.cierre ? (
+          <AvisoCierre
+            key={s.slug}
+            cierre={s.cierre}
+            nombre={s.nombre}
+            enlace={`/${provincia.slug}/${s.slug}`}
+          />
+        ) : null,
+      )}
+
       {/* A ancho completo y antes de los filtros. Estaba en un enlace pequeño
           al lado del contador de sitios y no lo veía nadie, que es tanto como
           no tenerlo: sin ubicación la lista va por orden alfabético y no se
@@ -290,6 +316,12 @@ export default async function PaginaProvincia({
               {AVISO_ABUNDANCIAS_ESTIMADAS}
             </p>
           </details>
+
+          <EnlacesCiudades
+            provincia={provincia.slug}
+            titulo={`Pescar cerca de una ciudad de ${provincia.nombre}`}
+            className="mt-8"
+          />
 
           {/* Los artículos de la provincia, enlazados desde la propia
               provincia. Estaban escritos y solo se llegaba a ellos desde el

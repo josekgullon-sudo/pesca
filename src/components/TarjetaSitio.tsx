@@ -12,6 +12,7 @@ import {
   type DificultadAcceso,
   type TipoSitio,
 } from "@/lib/enums";
+import { cierreDe } from "@/lib/cierres";
 
 export type SitioTarjeta = {
   /** Distancia en línea recta desde donde esté el visitante, si la ha dado. */
@@ -161,6 +162,11 @@ export function TarjetaSitio({
                   Fuera de área EEI
                 </li>
               )
+            )}
+            {cierreDe(sitio.slug) && (
+              <li className="rounded-lg bg-rojo-fondo px-2 py-1 text-rojo-texto">
+                ⛔ {cierreDe(sitio.slug)!.etiqueta}
+              </li>
             )}
             {esAvisoGrave(sitio.avisosSanitarios) && (
               <li className="rounded-lg bg-rojo-fondo px-2 py-1 text-rojo-texto">

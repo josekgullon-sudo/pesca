@@ -28,14 +28,20 @@ import {
 import { prisma } from "../src/lib/prisma";
 import { ARTICULOS } from "./articulos";
 import {
+  AREAS_DELIMITADAS_EEI_ALMERIA,
   AREAS_DELIMITADAS_EEI_CORDOBA,
+  AREAS_DELIMITADAS_EEI_GRANADA,
   AREAS_DELIMITADAS_EEI_HUELVA,
   AREAS_DELIMITADAS_EEI_JAEN,
+  AREAS_DELIMITADAS_EEI_MALAGA,
   DESCRIPCIONES_ANDALUCIA,
   ESPECIES_POR_SITIO_ANDALUCIA,
+  NOTAS_LEGALES_ALMERIA,
   NOTAS_LEGALES_CORDOBA,
+  NOTAS_LEGALES_GRANADA,
   NOTAS_LEGALES_HUELVA,
   NOTAS_LEGALES_JAEN,
+  NOTAS_LEGALES_MALAGA,
   SITIOS_ANDALUCIA,
 } from "./andalucia";
 import {
@@ -98,9 +104,9 @@ const PROVINCIAS: ProvinciaSeed[] = [
     longitud: -5.8,
     publicada: true,
     descripcion:
-      "La provincia de Sevilla tiene once embalses grandes y tres tramos de río " +
+      "La provincia de Sevilla tiene doce embalses grandes y tres tramos de río " +
       "abiertos a la pesca, repartidos entre la Sierra Norte y la campiña. Los " +
-      "de la sierra —El Pintado, José Torán, Huesna, Cala— llevan agua limpia y " +
+      "de la sierra —El Pintado, José Torán, Huesna, Cala, Retortillo— llevan agua limpia y " +
       "fría, con mucho barbo y el mejor black bass de la provincia. Los de la " +
       "campiña —Torre del Águila, Puebla de Cazalla— son de riego, con el nivel " +
       "muy variable y carpa por todas partes. Y luego está el Guadaíra, a veinte " +
@@ -127,18 +133,22 @@ const PROVINCIAS: ProvinciaSeed[] = [
   // rojo. Ojo: allí la delimitación cambia según la especie —el black bass
   // tiene diez embalses y el lucio uno— y por eso el texto va por especie.
   { slug: "cadiz", nombre: "Cádiz", comunidad: "Andalucía", latitud: 36.5, longitud: -5.8, publicada: true, descripcion: DESCRIPCION_CADIZ, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_CADIZ, notasLegales: NOTAS_LEGALES_CADIZ, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
-  { slug: "malaga", nombre: "Málaga", comunidad: "Andalucía", latitud: 36.8, longitud: -4.6, publicada: false, descripcion: DESCRIPCIONES_ANDALUCIA.malaga },
+  // Málaga, Granada y Almería, publicadas en diciembre de 2026 con su listado
+  // leído del BOJA (Resolución de 19/12/2019, Orden de 13/01/2023 y, para
+  // Cuevas de Almanzora, Resolución de 6/04/2026). Ver andalucia.ts.
+  { slug: "malaga", nombre: "Málaga", comunidad: "Andalucía", latitud: 36.8, longitud: -4.6, publicada: true, descripcion: DESCRIPCIONES_ANDALUCIA.malaga, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_MALAGA, notasLegales: NOTAS_LEGALES_MALAGA, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
   // Córdoba, publicada con su listado de áreas delimitadas ya comprobado.
   // Ojo con La Colada: no aparece en ninguna de las listas de la resolución,
   // así que allí la respuesta es la contraria y su ficha lo dice.
   { slug: "cordoba", nombre: "Córdoba", comunidad: "Andalucía", latitud: 38.0, longitud: -4.8, publicada: true, descripcion: DESCRIPCIONES_ANDALUCIA.cordoba, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_CORDOBA, notasLegales: NOTAS_LEGALES_CORDOBA, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
   // Jaén, publicada con su listado comprobado. Dos avisos que no tiene
-  // ninguna otra: La Bolera y Quiebrajano no salen en ninguna lista, y la
-  // trucha arcoíris no se puede pescar en TODA la provincia pese a que circula
-  // una lista de 2019 con aguas donde se soltó, que se lee al revés.
+  // ninguna otra: La Bolera y Quiebrajano no salen en ninguna lista del bass, y
+  // la trucha arcoíris solo se pesca en los diez cotos del Anexo II de la orden
+  // (uno de ellos, el propio embalse de La Bolera), no en la lista de 2019 de
+  // aguas donde se soltó, que se lee al revés.
   { slug: "jaen", nombre: "Jaén", comunidad: "Andalucía", latitud: 38.0, longitud: -3.4, publicada: true, descripcion: DESCRIPCIONES_ANDALUCIA.jaen, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_JAEN, notasLegales: NOTAS_LEGALES_JAEN, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
-  { slug: "granada", nombre: "Granada", comunidad: "Andalucía", latitud: 37.3, longitud: -3.4, publicada: false, descripcion: DESCRIPCIONES_ANDALUCIA.granada },
-  { slug: "almeria", nombre: "Almería", comunidad: "Andalucía", latitud: 37.2, longitud: -2.4, publicada: false, descripcion: DESCRIPCIONES_ANDALUCIA.almeria },
+  { slug: "granada", nombre: "Granada", comunidad: "Andalucía", latitud: 37.3, longitud: -3.4, publicada: true, descripcion: DESCRIPCIONES_ANDALUCIA.granada, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_GRANADA, notasLegales: NOTAS_LEGALES_GRANADA, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
+  { slug: "almeria", nombre: "Almería", comunidad: "Andalucía", latitud: 37.2, longitud: -2.4, publicada: true, descripcion: DESCRIPCIONES_ANDALUCIA.almeria, areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_ALMERIA, notasLegales: NOTAS_LEGALES_ALMERIA, urlOrdenDeVedas: URL_PORTAL_CAZA_Y_PESCA },
 ];
 
 /**

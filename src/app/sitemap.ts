@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { urlAbsoluta } from "@/lib/marca";
+import { CIUDADES } from "@/lib/ciudades";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +54,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: urlAbsoluta("/blog"), changeFrequency: "weekly", priority: 0.8 },
     { url: urlAbsoluta("/normas"), changeFrequency: "yearly", priority: 0.2 },
     { url: urlAbsoluta("/aviso-legal"), changeFrequency: "yearly", priority: 0.2 },
+    // «Dónde pescar cerca de…»: el índice y una por ciudad.
+    { url: urlAbsoluta("/cerca-de"), changeFrequency: "monthly", priority: 0.6 },
+    ...CIUDADES.map((c) => ({
+      url: urlAbsoluta(`/cerca-de/${c.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
   ];
 
   return [

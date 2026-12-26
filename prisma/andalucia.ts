@@ -1,5 +1,11 @@
 /**
- * Las provincias andaluzas que todavía son un armazón.
+ * Las seis provincias andaluzas que no son Sevilla ni Cádiz.
+ *
+ * **Actualización de diciembre de 2026:** Málaga, Granada y Almería ya tienen
+ * su listado de áreas delimitadas leído del BOJA (ver el bloque «Málaga,
+ * Granada y Almería» más abajo), cada sitio con `eeiComprobado: true` y ficha
+ * de especies propia, y se publican al sembrar. Lo que sigue es el comentario
+ * original, que se deja por la historia de cómo se hizo.
  *
  * Cádiz salió de aquí: está trabajada al nivel de Sevilla y vive en
  * `cadiz.ts`. **Córdoba, Jaén y Huelva también han salido, aunque sigan en este
@@ -71,9 +77,6 @@ export type SitioAndalucia = {
 
 const PRIMAVERA_Y_OTONO = [3, 4, 5, 6, 9, 10, 11];
 const TEMPORADA_LARGA = [3, 4, 5, 6, 7, 8, 9, 10];
-
-/** Lo que se le dice a la gente en un sitio del que aún no sabemos el estado EEI. */
-const SIN_COMPROBAR = "";
 
 /** Casi todos los de esta tanda son embalses de interior sin arbolado en orilla. */
 const SOL_Y_AGUA =
@@ -204,16 +207,21 @@ export const AREAS_DELIMITADAS_EEI_CORDOBA =
  * conclusión contraria a la correcta: que en esas aguas se puede pescar.
  *
  * La orden vigente solo permite pescarla en los cotos de trucha arcoíris de su
- * Anexo II, y **en Jaén no hay ninguno**. Así que en toda la provincia una
- * trucha arcoíris capturada hay que sacarla del agua y sacrificarla, salga
- * donde salga.
+ * Anexo II. **En Jaén hay diez** (Don Marcos, Aguadero Hondo en el embalse de
+ * Aguascebas, el embalse de La Bolera, Peralta, Cañamares, Velillos,
+ * Guadalbullón, San Juan, El Carrizal y Cambil), y fuera de ellos una trucha
+ * arcoíris capturada hay que sacarla del agua y sacrificarla.
+ *
+ * Corregido en diciembre de 2026: este comentario decía que en Jaén no había
+ * ningún coto, y el Anexo II de la Orden de 13 de enero de 2023 recoge esos
+ * diez. Releído en el PDF del BOJA nº 15, de 24 de enero de 2023.
  */
 const JA_TRUCHA =
-  " Y con la trucha arcoíris, ojo: en Jaén NO hay ningún coto autorizado, así " +
-  "que si cae una hay que sacarla del agua y sacrificarla. Hay listas antiguas " +
-  "de aguas donde se soltó trucha arcoíris hace veinte años que siguen " +
-  "publicadas y se leen al revés de lo que dicen: aquello era dónde se soltó, " +
-  "no dónde se puede pescar.";
+  " Y con la trucha arcoíris, ojo: en Jaén solo se puede pescar en los cotos " +
+  "de trucha arcoíris del Anexo II de la orden —Don Marcos, Aguadero Hondo " +
+  "(embalse de Aguascebas), embalse de La Bolera, Peralta, Cañamares, " +
+  "Velillos, Guadalbullón, San Juan, El Carrizal y Cambil—, y este no es " +
+  "ninguno de ellos: si cae una aquí, hay que sacarla del agua y sacrificarla.";
 
 /** Giribaile y Rumblar: delimitados para las dos. */
 const JA_BASS_Y_LUCIO =
@@ -249,13 +257,17 @@ const JA_FUERA_DE_AREA =
 
 /** La Bolera, que además sale en la lista vieja de sueltas de trucha. */
 const JA_BOLERA =
-  JA_FUERA_DE_AREA +
-  " Cuidado con lo que se lee por ahí de este embalse: aparece en la lista de " +
-  "aguas donde se soltó trucha arcoíris antes de 2007, y eso no es lo mismo " +
-  "que estar autorizado. En Jaén no hay ningún coto de trucha arcoíris, así " +
-  "que aquí tampoco se puede devolver. Estás además en el entorno del parque " +
-  "natural de Cazorla, Segura y Las Villas, con tramos que son aguas trucheras " +
-  "o refugios de pesca.";
+  "NO está dentro del área delimitada para black bass ni para lucio de Jaén: " +
+  "si capturas cualquiera de los dos aquí, hay obligación de sacarlo del agua " +
+  "y sacrificarlo. La trucha arcoíris es distinta: el embalse de La Bolera es " +
+  "coto de pesca de trucha arcoíris (Anexo II de la Orden de 13 de enero de " +
+  "2023), desde la cola del embalse en la desembocadura del río hasta el muro " +
+  "de la presa. Se pesca con el permiso del coto, en el periodo hábil y con el " +
+  "cupo de su plan técnico, con cebos artificiales autorizados, masilla y " +
+  "cereales, salvo en los 300 metros de las colas, donde solo valen artes y " +
+  "anzuelos sin muerte. Estás además en el entorno del parque natural de " +
+  "Cazorla, Segura y Las Villas, con tramos que son aguas trucheras o " +
+  "refugios de pesca.";
 
 /** Lo que hay que saber antes de mojar el sedal en Jaén. */
 export const NOTAS_LEGALES_JAEN =
@@ -275,12 +287,13 @@ export const AREAS_DELIMITADAS_EEI_JAEN =
   "Giribaile, Zocueca y Rumblar. Carpa común: las masas y cursos de agua " +
   "continentales de Andalucía donde esté presente, siempre que no sean aguas " +
   "trucheras ni refugios de pesca; en Jaén eso excluye buena parte de la " +
-  "sierra de Cazorla, Segura y Las Villas. Trucha arcoíris: NINGUNA. La orden " +
-  "vigente solo la permite en los cotos de trucha arcoíris de su Anexo II y en " +
-  "Jaén no hay ninguno, así que en toda la provincia hay que sacrificarla. " +
-  "Circula una lista de la resolución de 2019 con aguas de Jaén donde se " +
-  "soltó trucha arcoíris antes de 2007 —La Bolera, Peralta, La Toba, " +
-  "Cañamares y otras—: eso es dónde se soltó, no dónde se puede pescar. Fuera " +
+  "sierra de Cazorla, Segura y Las Villas. Trucha arcoíris: solo en los diez " +
+  "cotos de trucha arcoíris del Anexo II de la orden: Don Marcos, Aguadero " +
+  "Hondo (embalse de Aguascebas), embalse de La Bolera, Peralta, Cañamares, " +
+  "Velillos, Guadalbullón, San Juan, El Carrizal y Cambil. Fuera de ellos hay " +
+  "que sacrificarla. La lista de la resolución de 2019 con aguas donde se " +
+  "soltó trucha arcoíris antes de 2007 no es una lista de aguas donde se " +
+  "pueda pescar: lo que manda son los cotos de la orden. Fuera " +
   "de las zonas delimitadas, los ejemplares capturados no se pueden devolver " +
   "al agua: hay que extraerlos y sacrificarlos en el momento. Según la " +
   "Resolución de 19 de diciembre de 2019 y la Orden de 13 de enero de 2023.";
@@ -327,7 +340,7 @@ export const NOTAS_LEGALES_HUELVA =
   "de pesca: comprueba en qué agua estás exactamente antes de tirar.";
 
 export const AREAS_DELIMITADAS_EEI_HUELVA =
-  "Black bass: la lista de Huelva es larga y los seis embalses de esta guía " +
+  "Black bass: la lista de Huelva es larga y todos los embalses de esta guía " +
   "están dentro. Comprende Candoncillo, Silillos I y II, Nerva (Charca la " +
   "Isla), Jarrama, Zumajo, Corumbel, Beas, Odiel-Perejil (Odiel), Campofrío, " +
   "Asturiano-Olivarga, Sierra León (Puerto León), Cerro del Andévalo, " +
@@ -347,6 +360,212 @@ export const AREAS_DELIMITADAS_EEI_HUELVA =
   "pesca está además sujeta a las restricciones particulares de cada embalse, " +
   "refugio de pesca y espacio natural protegido. Según la Resolución de 19 de " +
   "diciembre de 2019 y la Orden de 13 de enero de 2023.";
+
+// ---------------------------------------------------------------------------
+// Áreas delimitadas para especies exóticas invasoras · Málaga, Granada y Almería
+// ---------------------------------------------------------------------------
+//
+// Leído del PDF de la Resolución de 19 de diciembre de 2019 (BOJA nº 7, de 13
+// de enero de 2020), de la Orden de 13 de enero de 2023 (BOJA nº 15, de 24 de
+// enero de 2023) y de la Resolución de 6 de abril de 2026 (BOJA nº 73, de 17
+// de abril de 2026). Comprobado en diciembre de 2026.
+//
+// Málaga · black bass: Conde de Guadalhorce, Guadalhorce-Guadalteba, Tajo de
+//   la Encantada, La Viñuela, La Concepción, Casasola y El Limonero-Agujero.
+//   Lucio: Conde de Guadalhorce, Guadalhorce-Guadalteba, La Viñuela y La
+//   Concepción. Trucha arcoíris: ningún coto en la provincia.
+// Granada · black bass: Colomera, Cubillas, Béznar, Negratín y Bermejales
+//   (este con condicionantes). Lucio: solo Cubillas. Trucha arcoíris: solo
+//   sus cotos (San Clemente, Genazar, Río Frío Superior e Inferior).
+//   Rules, Canales, Quéntar y El Portillo NO están en ninguna lista.
+// Almería · NINGUNA masa de agua delimitada, ni para bass ni para lucio, y
+//   ningún coto de trucha arcoíris.
+//
+// Ojo con la tabla del Anexo V.3 de la orden de 2023 («retención del barbo en
+// rejones durante su veda en concursos oficiales»): nombra Colomera, Cubillas,
+// Negratín, La Concepción, Conde Guadalhorce, Guadalhorce-Guadalteba y La
+// Viñuela, y NO es una lista de áreas delimitadas. No tiene nada que ver.
+//
+// Mejillón cebra (Anexo V.1 de la orden de 2023): Bermejales, Colomera,
+// Cubillas, Conde de Guadalhorce, Guadalhorce, Guadalteba y La Viñuela. Y por
+// resolución aparte de 2026, Cuevas de Almanzora, que además está cerrado.
+
+/** Las condiciones del Anexo V.1 de la orden de 2023, en claro. */
+const MEJILLON_CEBRA =
+  " Además hay mejillón cebra, y la orden de vedas (Anexo V.1) pone " +
+  "condiciones: solo se pesca desde la orilla en los tramos autorizados y de " +
+  "la salida a la puesta del sol; no se puede entrar en el agua y la silla no " +
+  "puede tocarla; al agua solo van sedal, anzuelo, boya y sacadera, que hay que " +
+  "desinfectar después con agua con lejía antes de usarlos en otra agua. La " +
+  "embarcación o el pato necesitan autorización de navegación.";
+
+const MA_TRUCHA =
+  " La trucha arcoíris no tiene ninguna zona en Málaga —la orden no recoge " +
+  "ningún coto de trucha arcoíris en la provincia—: si cae una, hay que sacarla " +
+  "del agua y sacrificarla.";
+
+const MA_BASS_Y_LUCIO =
+  "Está dentro del área delimitada para black bass y para lucio: los dos se " +
+  "pueden pescar y devolver al agua." + MA_TRUCHA;
+
+const MA_SOLO_BASS =
+  "Está dentro del área delimitada para black bass: se puede pescar y " +
+  "devolver al agua. El lucio no —en Málaga solo está delimitado en Conde de " +
+  "Guadalhorce, Guadalhorce-Guadalteba, La Viñuela y La Concepción—, así que " +
+  "si cae uno hay que sacarlo del agua y sacrificarlo." + MA_TRUCHA;
+
+/** El río entre las presas de El Chorro y la salida del desfiladero. */
+const MA_REFUGIO_GAITANES =
+  " Y el río Guadalhorce desde los muros de las presas del Conde de " +
+  "Guadalhorce y Guadalhorce-Guadalteba hasta la salida del desfiladero de los " +
+  "Gaitanes es refugio de pesca: ahí no se pesca.";
+
+export const NOTAS_LEGALES_MALAGA =
+  "Málaga se rige por la orden de vedas de pesca continental de Andalucía. Es " +
+  "obligatorio llevar licencia de pesca continental andaluza en vigor. Hay " +
+  "refugios de pesca declarados, y dentro de ellos no se pesca: entre otros, " +
+  "el río Guadalhorce desde las presas de El Chorro hasta la salida del " +
+  "desfiladero de los Gaitanes, el río Verde y el Hoyo del Bote antes de " +
+  "entrar en La Concepción, tramos del Genal, del Guadalevín y del Turón, y las " +
+  "lagunas de Archidona y de la desembocadura del Guadalhorce. En los embalses " +
+  "con mejillón cebra —el complejo de El Chorro y La Viñuela— solo se pesca " +
+  "desde la orilla en los tramos autorizados.";
+
+export const AREAS_DELIMITADAS_EEI_MALAGA =
+  "Black bass: embalses de Conde de Guadalhorce, Guadalhorce-Guadalteba, Tajo " +
+  "de la Encantada, La Viñuela, La Concepción, Casasola y El Limonero-Agujero. " +
+  "Lucio: solo Conde de Guadalhorce, Guadalhorce-Guadalteba, La Viñuela y La " +
+  "Concepción. Carpa común: las masas y cursos de agua continentales de " +
+  "Andalucía donde esté presente, siempre que no sean aguas trucheras ni " +
+  "refugios de pesca. Trucha arcoíris: ninguna masa de agua de Málaga; la " +
+  "orden no recoge ningún coto de trucha arcoíris en la provincia. Fuera de " +
+  "esas zonas, los ejemplares capturados no se pueden devolver al agua: hay " +
+  "que extraerlos y sacrificarlos en el momento. En Conde de Guadalhorce, " +
+  "Guadalhorce, Guadalteba y La Viñuela hay mejillón cebra y solo se pesca " +
+  "desde la orilla en los tramos autorizados (Anexo V.1 de la orden). Según la " +
+  "Resolución de 19 de diciembre de 2019 y la Orden de 13 de enero de 2023.";
+
+const GR_TRUCHA =
+  " La trucha arcoíris solo se puede pescar en Granada en sus cotos de trucha " +
+  "arcoíris —embalse de San Clemente (Huéscar), Genazar y Río Frío Superior e " +
+  "Inferior (Loja)—, y este no es ninguno: si cae una aquí, hay que sacarla " +
+  "del agua y sacrificarla.";
+
+const GR_SOLO_BASS =
+  "Está dentro del área delimitada para black bass: se puede pescar y " +
+  "devolver al agua. El lucio no —en Granada solo está delimitado en " +
+  "Cubillas—, así que si cae uno hay que sacarlo del agua y sacrificarlo." +
+  GR_TRUCHA;
+
+const GR_CUBILLAS =
+  "Está dentro del área delimitada para black bass y para lucio: es el único " +
+  "embalse de Granada donde el lucio se puede pescar y devolver al agua." +
+  GR_TRUCHA + MEJILLON_CEBRA;
+
+const GR_BERMEJALES =
+  "Está dentro del área delimitada para black bass, pero con los " +
+  "condicionantes y medidas excepcionales que fijen las órdenes y " +
+  "resoluciones correspondientes: mira la orden vigente antes de ir. El lucio " +
+  "no está delimitado aquí: si cae uno hay que sacarlo del agua y " +
+  "sacrificarlo. El río Cacín figura como refugio de pesca en todo su curso, " +
+  "así que se pesca en la lámina del embalse, no en el río." + GR_TRUCHA +
+  MEJILLON_CEBRA;
+
+const GR_FUERA_DE_AREA =
+  "NO está dentro de ninguna de las áreas delimitadas de Granada. Si capturas " +
+  "black bass, lucio o trucha arcoíris aquí, hay obligación de sacarlos del " +
+  "agua y sacrificarlos: no se pueden devolver.";
+
+export const NOTAS_LEGALES_GRANADA =
+  "Granada se rige por la orden de vedas de pesca continental de Andalucía. Es " +
+  "obligatorio llevar licencia de pesca continental andaluza en vigor. Es una " +
+  "provincia con muchos refugios de pesca: muchos ríos y arroyos " +
+  "dentro del Parque Nacional de Sierra Nevada, el río Aguas Blancas aguas " +
+  "abajo de la presa de Quéntar, el Castril desde su nacimiento hasta el " +
+  "barranco de la Magdalena, el Cacín en todo su curso y el Darro desde el " +
+  "puente de los Teatinos, entre otros. Dentro de un refugio no se pesca. En " +
+  "Bermejales, Colomera y Cubillas hay mejillón cebra y solo se pesca desde la " +
+  "orilla en los tramos autorizados.";
+
+export const AREAS_DELIMITADAS_EEI_GRANADA =
+  "Black bass: embalses de Colomera, Cubillas, Béznar y Negratín, y el de " +
+  "Bermejales con los condicionantes y medidas excepcionales que se " +
+  "establezcan. Lucio: solo el embalse de Cubillas. Rules, Canales, Quéntar y " +
+  "El Portillo no están en ninguna lista. Carpa común: las masas y cursos de " +
+  "agua continentales de Andalucía donde esté presente, siempre que no sean " +
+  "aguas trucheras ni refugios de pesca. Trucha arcoíris: solo en los cotos de " +
+  "trucha arcoíris del Anexo II de la orden: embalse de San Clemente " +
+  "(Huéscar), Genazar y Río Frío Superior e Inferior (Loja). Fuera de esas " +
+  "zonas, los ejemplares capturados no se pueden devolver al agua: hay que " +
+  "extraerlos y sacrificarlos en el momento. Según la Resolución de 19 de " +
+  "diciembre de 2019 y la Orden de 13 de enero de 2023.";
+
+/** El aviso de Cuevas de Almanzora, literal de la resolución de 2026. */
+export const AL_CUEVAS_CERRADO =
+  "CERRADO A LA PESCA, SALVO UN TRAMO. Por la presencia de mejillón cebra, la " +
+  "Resolución de 6 de abril de 2026 (BOJA nº 73, de 17 de abril de 2026) " +
+  "cierra la pesca en todo el embalse de Cuevas de Almanzora, para todas las " +
+  "especies y de forma permanente mientras dure el problema, incluidos el " +
+  "canal de remo y la laguna litoral de aguas abajo. Solo se puede pescar en " +
+  "el tramo de la zona oeste, de unos 1.970 metros (puntos extremos ETRS89 30N " +
+  "595869/4133038 y 596248/4132355), y únicamente desde la orilla: de la salida " +
+  "a la puesta del sol, sin rejones, sin meterse en el agua y sin que la silla " +
+  "toque el agua. Sedal, anzuelo, boya y sacadera se desinfectan después de " +
+  "usarlos (agua a presión a más de 60 °C o 1,25 ml de lejía por cada 10 " +
+  "litros de agua). Barca, kayak o pato solo con autorización de navegación. " +
+  "Y como en toda Almería no hay áreas delimitadas: un black bass, un lucio o " +
+  "una trucha arcoíris capturados aquí hay que sacarlos del agua y " +
+  "sacrificarlos.";
+
+const AL_FUERA_DE_AREA =
+  "NO está dentro de ninguna área delimitada: en Almería no hay ninguna masa " +
+  "de agua delimitada para black bass ni para lucio, ni cotos de trucha " +
+  "arcoíris. Si capturas black bass, lucio o trucha arcoíris, hay obligación " +
+  "de sacarlos del agua y sacrificarlos: no se pueden devolver.";
+
+export const NOTAS_LEGALES_ALMERIA =
+  "Almería se rige por la orden de vedas de pesca continental de Andalucía. Es " +
+  "obligatorio llevar licencia de pesca continental andaluza en vigor. El " +
+  "embalse de Cuevas de Almanzora está cerrado a la pesca por mejillón cebra " +
+  "salvo un tramo de unos 1.970 metros en la zona oeste, solo desde la orilla " +
+  "(Resolución de 6 de abril de 2026). Hay refugios de pesca en el arroyo del " +
+  "Horcajo, el barranco del Aguadero y los tramos de los ríos Huéneja, " +
+  "Nacimiento, Ohanes, Paterna y Picena dentro del Parque Nacional de Sierra " +
+  "Nevada: ahí no se pesca.";
+
+export const AREAS_DELIMITADAS_EEI_ALMERIA =
+  "Black bass: NINGUNA masa de agua de Almería. Lucio: NINGUNA. Ni la " +
+  "resolución de 2019 ni la orden de 2023 delimitan ninguna agua de la " +
+  "provincia para estas especies, así que cualquier black bass o lucio " +
+  "capturado en Almería hay que extraerlo del agua y sacrificarlo en el " +
+  "momento. Carpa común: las masas y cursos de agua continentales de " +
+  "Andalucía donde esté presente, siempre que no sean aguas trucheras ni " +
+  "refugios de pesca. Trucha arcoíris: tampoco hay cotos de trucha arcoíris en " +
+  "Almería. Y un aviso que manda sobre todo lo demás: el embalse de Cuevas de " +
+  "Almanzora está cerrado a la pesca salvo el tramo oeste de unos 1.970 " +
+  "metros, solo desde la orilla (Resolución de 6 de abril de 2026, BOJA nº 73). " +
+  "Según la Resolución de 19 de diciembre de 2019, la Orden de 13 de enero de " +
+  "2023 y la Resolución de 6 de abril de 2026.";
+
+// --- Otros dos que se suman en esta tanda, de Sevilla y Cádiz ---------------
+
+const SE_RETORTILLO =
+  "Está dentro del área delimitada para black bass de Sevilla, pero fuera de " +
+  "la zona declarada Refugio de Pesca del embalse: dentro del refugio no se " +
+  "pesca. La orden recoge dos tramos de refugio: la margen izquierda entre el " +
+  "arroyo de Sancha y 1,75 km de la presa, y desde la desembocadura del arroyo " +
+  "de las Ánimas hasta la del arroyo de El Higuillo. El lucio no está " +
+  "delimitado en ninguna agua de Sevilla: si cae uno, hay que sacarlo del " +
+  "agua y sacrificarlo. La trucha arcoíris, igual: solo se devuelve en cotos " +
+  "autorizados, y este no lo es.";
+
+const CA_ALMODOVAR =
+  "Está dentro del área delimitada para black bass: se puede pescar y " +
+  "devolver al agua. El lucio no —en Cádiz su única área delimitada es " +
+  "Zahara-El Gastor—, así que si cae uno hay que sacarlo del agua y " +
+  "sacrificarlo. La trucha arcoíris, igual: solo se devuelve en cotos " +
+  "autorizados de trucha arcoíris, y este no lo es. Estás en pleno parque " +
+  "natural de Los Alcornocales, con su propia normativa de acceso.";
 
 export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
   // -------------------------------------------------------------------------
@@ -914,9 +1133,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "media",
     tieneSombra: false,
     navegable: true,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: GR_SOLO_BASS,
     avisosSanitarios:
       `${SOL_Y_AGUA} Cero sombra natural: llévatela puesta. ${NIVEL_VARIABLE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
@@ -941,9 +1160,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "facil",
     tieneSombra: false,
     navegable: true,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: GR_CUBILLAS,
     avisosSanitarios:
       `${SOL_Y_AGUA} Mucha gente los fines de semana: si buscas tranquilidad, ` +
       "entre semana.",
@@ -971,8 +1190,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: true,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: GR_FUERA_DE_AREA +
+      " Ojo además con los ríos de alrededor: los tramos del Genil y sus afluentes dentro del Parque Nacional de Sierra Nevada son refugio de pesca.",
     avisosSanitarios:
       "Embalse de abastecimiento en alta montaña: puede haber limitaciones " +
       `de acceso, baño y navegación. Agua muy fría todo el año. ${ORILLA_CON_PENDIENTE}`,
@@ -998,9 +1218,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "media",
     tieneSombra: false,
     navegable: false,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: GR_SOLO_BASS,
     avisosSanitarios: `${SOL_Y_AGUA} ${ORILLA_CON_PENDIENTE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -1025,8 +1245,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: true,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: GR_FUERA_DE_AREA +
+      " Y aguas abajo, el río Aguas Blancas desde el muro de la presa hasta el puente de la carretera a la piscifactoría es refugio de pesca: ahí no se pesca.",
     avisosSanitarios: ORILLA_CON_PENDIENTE,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -1051,8 +1272,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: true,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: GR_FUERA_DE_AREA +
+      " Aguas arriba, el río Castril desde su nacimiento hasta su confluencia con el barranco de la Magdalena es refugio de pesca: ahí no se pesca.",
     avisosSanitarios:
       "Entorno de parque natural y zona de montaña: normativa propia, frío " +
       "en invierno y cobertura de móvil irregular.",
@@ -1080,8 +1302,8 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: false,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: GR_FUERA_DE_AREA,
     avisosSanitarios: `${SOL_Y_AGUA} ${ORILLA_CON_PENDIENTE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -1110,9 +1332,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "facil",
     tieneSombra: false,
     navegable: true,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_BASS_Y_LUCIO + MEJILLON_CEBRA,
     avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -1144,9 +1366,13 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "facil",
     tieneSombra: true,
     navegable: true,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_BASS_Y_LUCIO +
+      " Lo están los tres embalses del complejo: Conde de Guadalhorce, Guadalhorce y Guadalteba." +
+      MEJILLON_CEBRA +
+      " Los tramos autorizados son los de la Resolución de 30 de julio de 2015 para Guadalteba y Conde de Guadalhorce, más las zonas de Gobantes y Rebolo en el Guadalhorce que añadió la orden de 2023." +
+      MA_REFUGIO_GAITANES,
     avisosSanitarios:
       `${SOL_Y_AGUA} Zona de mucho uso recreativo: baño, kayak y ` +
       "senderismo. Cuidado al lanzar cerca de las áreas de baño.",
@@ -1173,9 +1399,10 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "dificil",
     tieneSombra: true,
     navegable: false,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_BASS_Y_LUCIO +
+      " El río Verde, desde el dique hasta su entrada en el embalse, y el río Hoyo del Bote son refugio de pesca: en ellos no se pesca.",
     avisosSanitarios:
       "Embalse de abastecimiento: comprueba las limitaciones de acceso, " +
       `baño y navegación antes de ir. ${ORILLA_CON_PENDIENTE}`,
@@ -1201,9 +1428,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     dificultadAcceso: "media",
     tieneSombra: false,
     navegable: false,
-    esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_SOLO_BASS,
     avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -1218,8 +1445,8 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     nombre: "Embalse de Cuevas de Almanzora",
     tipo: "embalse",
     municipio: "Cuevas del Almanzora",
-    latitud: 37.3,
-    longitud: -1.93,
+    latitud: 37.3335,
+    longitud: -1.9046,
     descripcion:
       "El embalse de referencia del Levante almeriense, sobre el río " +
       "Almanzora. Paisaje árido de verdad: rambla, esparto y ni un árbol. " +
@@ -1233,8 +1460,8 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: false,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: AL_CUEVAS_CERRADO,
     avisosSanitarios:
       `${SOL_Y_AGUA} Aquí no es un consejo: en verano no hay ni una sombra ` +
       `en kilómetros. ${NIVEL_VARIABLE}`,
@@ -1261,10 +1488,268 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     tieneSombra: false,
     navegable: false,
     esAreaDelimitadaEEI: false,
-    eeiComprobado: false,
-    notasLegales: SIN_COMPROBAR,
+    eeiComprobado: true,
+    notasLegales: AL_FUERA_DE_AREA,
     avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE} ${ORILLA_CON_PENDIENTE}`,
     mejorEpoca: [3, 4, 5, 10, 11],
+    urlNivelAgua: null,
+  },
+
+  // -------------------------------------------------------------------------
+  // Añadidos en diciembre de 2026: embalses de las áreas delimitadas del BOJA
+  // que faltaban en la guía.
+  // -------------------------------------------------------------------------
+  {
+    slug: "tajo-de-la-encantada",
+    provincia: "malaga",
+    nombre: "Embalse del Tajo de la Encantada",
+    tipo: "embalse",
+    municipio: "Álora (El Chorro)",
+    latitud: 36.9111,
+    longitud: -4.7643,
+    descripcion:
+      "El embalse de abajo de El Chorro, a la salida del desfiladero de los Gaitanes y junto a la estación y el pueblo. Es el depósito inferior de la central de bombeo del Tajo de la Encantada, así que el nivel sube y baja a diario. Paredes de caliza encima y agua verde muy encajada: un sitio espectacular y con mucha gente de paso, entre escaladores y visitantes del Caminito del Rey.",
+    capacidadHm3: null,
+    accesoDescripcion:
+      "Por la carretera de Álora a El Chorro, hasta el pueblo y la estación. Desde allí, orillas a pie; en temporada alta los aparcamientos se llenan pronto.",
+    dificultadAcceso: "media",
+    tieneSombra: false,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_SOLO_BASS + MA_REFUGIO_GAITANES,
+    avisosSanitarios: `El nivel cambia a diario por el bombeo de la central: no te quedes en orillas que se puedan cubrir. ${ORILLA_CON_PENDIENTE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "el-limonero",
+    provincia: "malaga",
+    nombre: "Embalse de El Limonero",
+    tipo: "embalse",
+    municipio: "Málaga",
+    latitud: 36.7594,
+    longitud: -4.4321,
+    descripcion:
+      "El embalse de la capital, sobre el río Guadalmedina y en el distrito de Ciudad Jardín, a pocos minutos del centro de Málaga. Pequeño y metido entre lomas de monte bajo, es una presa de laminación de avenidas: su papel es frenar las riadas del Guadalmedina, y el nivel lo dice.",
+    capacidadHm3: null,
+    accesoDescripcion:
+      "Desde la zona de Ciudad Jardín y el camino de la presa. Comprueba sobre el terreno qué orillas tienen acceso permitido antes de bajar.",
+    dificultadAcceso: "media",
+    tieneSombra: false,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: MA_SOLO_BASS,
+    avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "colomera",
+    provincia: "granada",
+    nombre: "Embalse de Colomera",
+    tipo: "embalse",
+    municipio: "Colomera",
+    latitud: 37.4035,
+    longitud: -3.7209,
+    descripcion:
+      "Sobre el río Colomera, al norte de la Vega de Granada. Embalse de riego y abastecimiento de unos 42 hm³, inaugurado en 1992, entre olivar y cerros, con orillas abiertas y expuestas al viento. Tranquilo entre semana.",
+    capacidadHm3: 42,
+    accesoDescripcion:
+      "Desde el pueblo de Colomera por carretera local, y caminos agrícolas hasta varias orillas.",
+    dificultadAcceso: "media",
+    tieneSombra: false,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: GR_SOLO_BASS + MEJILLON_CEBRA,
+    avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "bermejales",
+    provincia: "granada",
+    nombre: "Embalse de los Bermejales",
+    tipo: "embalse",
+    municipio: "Arenas del Rey / Fornes",
+    latitud: 36.9772,
+    longitud: -3.8858,
+    descripcion:
+      "Sobre el río Cacín, al pie de la sierra de Tejeda y Almijara, entre Arenas del Rey y Fornes. Agua de color turquesa, pinar de repoblación en las laderas y playas de arena en las orillas: es de los embalses con más ambiente de Granada en verano, de baño y de pesca.",
+    capacidadHm3: null,
+    accesoDescripcion:
+      "Por la carretera de Alhama de Granada a Arenas del Rey y Fornes, con zonas recreativas y accesos a la orilla.",
+    dificultadAcceso: "facil",
+    tieneSombra: true,
+    navegable: true,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: GR_BERMEJALES,
+    avisosSanitarios: `${SOL_Y_AGUA} En verano hay mucho bañista en las playas: cuidado al lanzar.`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "yeguas",
+    provincia: "cordoba",
+    nombre: "Embalse del Yeguas",
+    tipo: "embalse",
+    municipio: "Montoro (Córdoba) / Marmolejo (Jaén)",
+    latitud: 38.0806,
+    longitud: -4.2306,
+    descripcion:
+      "En la raya entre Córdoba y Jaén, sobre el río Yeguas, entre el parque natural de la Sierra de Cardeña y Montoro y el de la Sierra de Andújar. Unos 229 hm³ de agua de sierra metidos entre encinar y monte mediterráneo, con orillas de piedra y muy poca gente.",
+    capacidadHm3: 228.7,
+    accesoDescripcion:
+      "Por pistas desde Montoro y desde Marmolejo. Accesos largos y de tierra: mejor con coche alto y sin prisa.",
+    dificultadAcceso: "dificil",
+    tieneSombra: false,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: CO_SOLO_BASS + " Estás entre dos parques naturales, con normativa propia de acceso y circulación.",
+    avisosSanitarios: `${SOL_Y_AGUA} ${ORILLA_CON_PENDIENTE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "vadomojon",
+    provincia: "cordoba",
+    nombre: "Embalse de Vadomojón",
+    tipo: "embalse",
+    municipio: "Baena (Córdoba) / Alcaudete (Jaén)",
+    latitud: 37.6449,
+    longitud: -4.2368,
+    descripcion:
+      "Sobre el río Guadajoz, entre Baena y Alcaudete, en plena campiña de olivar. Unos 163 hm³ y 782 hectáreas de lámina, partidas por los viaductos de las vías verdes de la Subbética y del Aceite. Agua verdosa, orillas abiertas y mucho espacio.",
+    capacidadHm3: 163,
+    accesoDescripcion:
+      "Desde Baena y Alcaudete por carreteras locales, y a pie o en bici por las vías verdes, que cruzan el embalse.",
+    dificultadAcceso: "media",
+    tieneSombra: false,
+    navegable: true,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: CO_SOLO_BASS,
+    avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "jandula",
+    provincia: "jaen",
+    nombre: "Embalse del Jándula",
+    tipo: "embalse",
+    municipio: "Andújar",
+    latitud: 38.2494,
+    longitud: -3.9358,
+    descripcion:
+      "En el corazón del parque natural de la Sierra de Andújar, tierra de lince y de encinar. La presa, el Salto del Jándula, es de 1927-1930 y está catalogada como patrimonio; detrás quedan unos 322 hm³ de agua de sierra muy clara. Entre sus usos recreativos está la pesca, junto al baño y la navegación.",
+    capacidadHm3: 322,
+    accesoDescripcion:
+      "Desde Andújar por la carretera del santuario de la Virgen de la Cabeza y después por la de la presa. Carretera de montaña, larga y con curvas.",
+    dificultadAcceso: "media",
+    tieneSombra: true,
+    navegable: true,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: JA_SOLO_BASS + " Estás dentro del parque natural de la Sierra de Andújar, con normativa propia de acceso, circulación y acampada.",
+    avisosSanitarios: `Zona de parque natural con fauna protegida: respeta caminos y cierres. ${ORILLA_CON_PENDIENTE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "guadalmena",
+    provincia: "jaen",
+    nombre: "Embalse del Guadalmena",
+    tipo: "embalse",
+    municipio: "Chiclana de Segura / Segura de la Sierra / Orcera",
+    latitud: 38.3648,
+    longitud: -2.9129,
+    descripcion:
+      "Sobre el río Guadalmena, entre la Sierra de Segura y el Condado. Uno de los grandes de Jaén, con unos 346 hm³, brazos largos entre pinar y olivar. Lejos de todo, y por eso tranquilo.",
+    capacidadHm3: 346.5,
+    accesoDescripcion:
+      "Desde Chiclana de Segura y desde la carretera de Orcera. Pistas largas hasta muchas orillas.",
+    dificultadAcceso: "media",
+    tieneSombra: false,
+    navegable: true,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: JA_BASS_Y_LUCIO,
+    avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "corumbel",
+    provincia: "huelva",
+    nombre: "Embalse del Corumbel",
+    tipo: "embalse",
+    municipio: "La Palma del Condado",
+    latitud: 37.4375,
+    longitud: -6.5631,
+    descripcion:
+      "El embalse del Condado de Huelva, sobre el río Corumbel, entre pinar y monte bajo al norte de La Palma del Condado. Unos 19 hm³ que abastecen a los pueblos de la comarca. Orillas suaves y accesibles, con alguna zona de arbolado.",
+    capacidadHm3: 19,
+    accesoDescripcion:
+      "Desde La Palma del Condado por carretera local hasta la presa, y caminos de tierra hacia el resto de orillas.",
+    dificultadAcceso: "facil",
+    tieneSombra: true,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: HU_BASS_SIN_LUCIO + " La resolución lo nombra como «Corumbel».",
+    avisosSanitarios: "Embalse de abastecimiento: comprueba si hay limitaciones de baño o navegación antes de ir.",
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "retortillo",
+    provincia: "sevilla",
+    nombre: "Embalse del Retortillo",
+    tipo: "embalse",
+    municipio: "La Puebla de los Infantes (Sevilla) / Hornachuelos (Córdoba)",
+    latitud: 37.8436,
+    longitud: -5.3539,
+    descripcion:
+      "Sobre el río Retortillo, en la raya entre Sevilla y Córdoba, dentro de la Sierra Norte. Agua de sierra entre dehesa y monte, con pocas visitas. Tiene dos zonas de refugio de pesca que hay que tener localizadas antes de montar.",
+    capacidadHm3: null,
+    accesoDescripcion:
+      "Desde La Puebla de los Infantes por carretera local y pistas. Accesos largos y con pendiente a buena parte de las orillas.",
+    dificultadAcceso: "dificil",
+    tieneSombra: false,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: SE_RETORTILLO,
+    avisosSanitarios: `${SOL_Y_AGUA} ${ORILLA_CON_PENDIENTE}`,
+    mejorEpoca: PRIMAVERA_Y_OTONO,
+    urlNivelAgua: null,
+  },
+  {
+    slug: "almodovar",
+    provincia: "cadiz",
+    nombre: "Embalse de Almodóvar",
+    tipo: "embalse",
+    municipio: "Tarifa (Facinas)",
+    latitud: 36.1552,
+    longitud: -5.6428,
+    descripcion:
+      "Pequeño embalse de unos 6 hm³ y 72 hectáreas, en pleno parque natural de Los Alcornocales, sobre el río Almodóvar y lejos de cualquier pueblo. Alcornocal hasta la orilla y mucha tranquilidad: el sitio para un día sin nadie cerca.",
+    capacidadHm3: 6,
+    accesoDescripcion:
+      "Desde Facinas por carretera secundaria. Últimos tramos estrechos.",
+    dificultadAcceso: "media",
+    tieneSombra: true,
+    navegable: false,
+    esAreaDelimitadaEEI: true,
+    eeiComprobado: true,
+    notasLegales: CA_ALMODOVAR,
+    avisosSanitarios: "Parque natural: respeta caminos y cierres, y ojo con el levante, que en esta zona pega fuerte.",
+    mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
   },
 ];
@@ -1441,6 +1926,7 @@ const ESPECIES_JAEN: Record<string, FilaSitioEspecie[]> = {
     ["boga-de-rio", 3, "media", "", "Propia de aguas limpias como esta. Devolución obligatoria."],
     ["carpa-comun", 3, "media", "fondo", "En las colas y donde el fondo se suaviza."],
     ["black-bass", 2, "baja", "spinning", "Aquí NO está en área delimitada: si cae, hay que sacrificarlo. Lee la ficha antes de ir a por él."],
+    ["trucha-arcoiris", 3, "media", "spinning", "El embalse es coto de trucha arcoíris: se pesca con el permiso del coto, en su periodo hábil y con su cupo."],
     ["cangrejo-rojo-americano", 2, "baja", "", "No pescable. Menos que en los embalses de campiña."],
   ],
   quiebrajano: [
@@ -1514,11 +2000,183 @@ const ESPECIES_HUELVA: Record<string, FilaSitioEspecie[]> = {
   ],
 };
 
+
+/**
+ * Málaga, Granada y Almería, con ficha propia al publicarse (diciembre de
+ * 2026), y los embalses que se sumaron en esa misma tanda en el resto de
+ * provincias.
+ *
+ * El lucio solo va donde la resolución de 2019 lo delimita, que es donde está.
+ * Y en los sitios fuera de área, la nota de cada invasora dice lo que hay que
+ * hacer con ella, no solo que está.
+ */
+const ESPECIES_NUEVAS: Record<string, FilaSitioEspecie[]> = {
+  // --- Málaga ---
+  "la-vinuela": [
+    ["black-bass", 4, "alta", "spinning", "Orillas abiertas con piedra y, cuando sube el nivel, vegetación anegada. Solo desde orilla y en los tramos autorizados."],
+    ["carpa-comun", 4, "alta", "fondo", "Mucha orilla llana donde cebar y esperar."],
+    ["lucio", 2, "baja", "spinning", "Delimitado aquí: se puede devolver. Pocos, y en las zonas con vegetación."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["alburno", 3, "media", "", "Bandos en superficie; detrás suele estar el bass."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  "guadalhorce-guadalteba": [
+    ["black-bass", 4, "alta", "spinning", "Paredes de roca, puntas y caídas bruscas. El agua turquesa es muy clara: hilo fino y señuelos naturales."],
+    ["carpa-comun", 4, "alta", "fondo", "Grandes ejemplares en las bahías de poco fondo."],
+    ["lucio", 3, "media", "spinning", "Delimitado en los tres embalses del complejo: se puede devolver. En colas y bahías con vegetación."],
+    ["barbo", 3, "media", "feeder", "En las colas de los ríos. Devolución obligatoria."],
+    ["alburno", 3, "media", "", "Bandos cerca de superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  "la-concepcion": [
+    ["black-bass", 3, "media", "spinning", "Embalse encajado y profundo: puntas rocosas y pesca en vertical."],
+    ["carpa-comun", 3, "media", "fondo", "En las pocas zonas de orilla tendida."],
+    ["lucio", 2, "baja", "spinning", "Delimitado aquí: se puede devolver."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria. El río Verde antes del embalse es refugio: ahí no se pesca."],
+    ["cangrejo-rojo-americano", 2, "baja", "", "No pescable."],
+  ],
+  casasola: [
+    ["black-bass", 3, "media", "spinning", "Pequeño y con poca presión: piedra y cambios de nivel."],
+    ["carpa-comun", 3, "media", "fondo", "La captura más segura."],
+    ["carpin", 2, "baja", "fondo", "Cae con cebo pequeño mientras buscas carpa."],
+    ["barbo", 2, "baja", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  "tajo-de-la-encantada": [
+    ["black-bass", 3, "media", "spinning", "Lámina estrecha y paredes de piedra. El nivel cambia con el bombeo: el pez se mueve con él."],
+    ["carpa-comun", 3, "media", "fondo", "En las zonas de orilla tendida, lejos del paso de la gente."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  "el-limonero": [
+    ["black-bass", 3, "media", "spinning", "Embalse pequeño y urbano: orilla corta y mucha estructura a la vista."],
+    ["carpa-comun", 3, "media", "fondo", "La captura de partida."],
+    ["carpin", 3, "media", "fondo", "Abundante en aguas pequeñas como esta."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  // --- Granada ---
+  negratin: [
+    ["carpa-comun", 4, "alta", "fondo", "Carpas grandes y mucha orilla: de los embalses de carpfishing de la provincia."],
+    ["barbo", 4, "alta", "feeder", "El Guadiana Menor trae barbo. Devolución obligatoria."],
+    ["black-bass", 3, "media", "spinning", "Mucho embalse y agua muy clara: paredes de arcilla y puntas."],
+    ["alburno", 3, "media", "", "Bandos en superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  cubillas: [
+    ["black-bass", 4, "alta", "spinning", "Juncos, piedra y las colas del Cubillas. Mucha presión los fines de semana."],
+    ["carpa-comun", 4, "alta", "fondo", "Muy repartida por todo el embalse."],
+    ["lucio", 3, "media", "spinning", "El único embalse de Granada donde el lucio está delimitado y se puede devolver."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 4, "alta", "", "No pescable. Te vacía el anzuelo si pescas a fondo."],
+  ],
+  colomera: [
+    ["carpa-comun", 4, "alta", "fondo", "Orillas abiertas para cebar y esperar."],
+    ["black-bass", 3, "media", "spinning", "Busca piedra y los cambios de nivel del riego."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["alburno", 2, "baja", "", "Bandos en superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  bermejales: [
+    ["black-bass", 4, "alta", "spinning", "De los embalses de bass conocidos de Granada: piedra, pinar hasta el agua y agua clara."],
+    ["carpa-comun", 4, "alta", "fondo", "Muy buscado por los carpistas. Lejos de las playas de baño en verano."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["alburno", 3, "media", "", "Bandos en superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  beznar: [
+    ["black-bass", 3, "media", "spinning", "Aguas encajonadas: puntas y paredes."],
+    ["carpa-comun", 3, "media", "fondo", "En las colas y donde el fondo se suaviza."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  canales: [
+    ["barbo", 3, "media", "feeder", "Agua fría de deshielo. Devolución obligatoria."],
+    ["boga-de-rio", 2, "baja", "", "Propia de aguas limpias. Devolución obligatoria."],
+    ["carpa-comun", 2, "baja", "fondo", "Poca, en las zonas menos frías."],
+    ["black-bass", 2, "baja", "spinning", "Aquí NO está en área delimitada: si cae, hay que sacrificarlo."],
+  ],
+  quentar: [
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["boga-de-rio", 2, "baja", "", "Devolución obligatoria."],
+    ["carpa-comun", 2, "baja", "fondo", "En las colas."],
+    ["black-bass", 2, "baja", "spinning", "Aquí NO está en área delimitada: si cae, hay que sacrificarlo."],
+  ],
+  "el-portillo": [
+    ["barbo", 3, "media", "feeder", "Agua fría de sierra. Devolución obligatoria."],
+    ["boga-de-rio", 2, "baja", "", "Devolución obligatoria."],
+    ["carpa-comun", 2, "baja", "fondo", "Poca y en las zonas menos profundas."],
+  ],
+  rules: [
+    ["carpa-comun", 3, "media", "fondo", "Donde la orilla deja bajar."],
+    ["barbo", 3, "media", "feeder", "El Guadalfeo trae barbo. Devolución obligatoria."],
+    ["black-bass", 2, "baja", "spinning", "Aquí NO está en área delimitada: si cae, hay que sacrificarlo."],
+    ["cangrejo-rojo-americano", 2, "baja", "", "No pescable."],
+  ],
+  // --- Almería ---
+  "cuevas-de-almanzora": [
+    ["carpa-comun", 3, "media", "fondo", "Solo en el tramo oeste autorizado y desde la orilla: el resto del embalse está cerrado."],
+    ["black-bass", 2, "baja", "spinning", "En Almería no hay área delimitada: si cae, hay que sacrificarlo."],
+    ["barbo", 2, "baja", "feeder", "Devolución obligatoria."],
+  ],
+  beninar: [
+    ["carpa-comun", 3, "media", "fondo", "Cuando el embalse tiene agua, la captura de partida."],
+    ["black-bass", 2, "baja", "spinning", "En Almería no hay área delimitada: si cae, hay que sacrificarlo."],
+    ["barbo", 2, "baja", "feeder", "Devolución obligatoria."],
+  ],
+  // --- Nuevos en el resto de provincias ---
+  yeguas: [
+    ["black-bass", 4, "alta", "spinning", "Embalse de sierra con piedra y monte hasta el agua: estructura de sobra."],
+    ["carpa-comun", 4, "alta", "fondo", "En las colas y en las zonas de orilla tendida."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["alburno", 3, "media", "", "Bandos en superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  vadomojon: [
+    ["carpa-comun", 4, "alta", "fondo", "Mucha lámina de campiña: cebar y esperar."],
+    ["black-bass", 3, "media", "spinning", "Junto a los pilares de los viaductos y en las puntas."],
+    ["barbo", 3, "media", "feeder", "El Guadajoz trae barbo. Devolución obligatoria."],
+    ["alburno", 3, "media", "", "Bandos en superficie."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  jandula: [
+    ["black-bass", 4, "alta", "spinning", "Agua clara de sierra entre encinas: paredes de piedra y señuelos naturales."],
+    ["carpa-comun", 3, "media", "fondo", "En las colas y en las bahías."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["boga-de-rio", 2, "baja", "", "Propia de aguas limpias. Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  guadalmena: [
+    ["black-bass", 4, "alta", "spinning", "Brazos largos y mucha orilla: muévete hasta encontrar actividad."],
+    ["carpa-comun", 4, "alta", "fondo", "Bien repartida por todo el embalse."],
+    ["lucio", 3, "media", "spinning", "Delimitado aquí: se puede devolver. En colas y zonas con vegetación."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  corumbel: [
+    ["black-bass", 3, "media", "spinning", "Orillas suaves con troncos y vegetación."],
+    ["carpa-comun", 3, "media", "fondo", "La captura de partida."],
+    ["carpin", 2, "baja", "fondo", "Con cebo pequeño."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  retortillo: [
+    ["black-bass", 4, "alta", "spinning", "Agua de sierra y poca presión. Fuera de las zonas de refugio."],
+    ["carpa-comun", 3, "media", "fondo", "En las colas."],
+    ["barbo", 3, "media", "feeder", "Devolución obligatoria."],
+    ["cangrejo-rojo-americano", 3, "media", "", "No pescable."],
+  ],
+  almodovar: [
+    ["black-bass", 3, "media", "spinning", "Pequeño y tranquilo: orilla con alcornoque y ramas en el agua."],
+    ["carpa-comun", 2, "baja", "fondo", "Poca, en las zonas de menos fondo."],
+    ["cangrejo-rojo-americano", 2, "baja", "", "No pescable."],
+  ],
+};
+
 export const ESPECIES_POR_SITIO_ANDALUCIA: Record<string, FilaSitioEspecie[]> =
   Object.fromEntries(
     SITIOS_ANDALUCIA.map((s) => [
       s.slug,
-      ESPECIES_CORDOBA[s.slug] ??
+      ESPECIES_NUEVAS[s.slug] ??
+        ESPECIES_CORDOBA[s.slug] ??
         ESPECIES_JAEN[s.slug] ??
         ESPECIES_HUELVA[s.slug] ??
         (SIERRA.has(s.slug) ? COMUN_EMBALSE_SIERRA : COMUN_EMBALSE_INTERIOR),
@@ -1566,7 +2224,10 @@ export const DESCRIPCIONES_ANDALUCIA: Record<string, string> = {
     "es el sitio de después de trabajar. Camino de la costa, Béznar y Rules, " +
     "en el valle de Lecrín. Y en el altiplano, el Negratín, entre cárcavas " +
     "de arcilla, que es el más grande de la provincia y no se parece a " +
-    "ningún otro sitio de Andalucía.",
+    "ningún otro sitio de Andalucía. Al suroeste, Bermejales, con sus aguas " +
+    "turquesa y sus playas; al norte de la vega, Colomera. Ojo con la ley: " +
+    "en Granada el lucio solo se devuelve en Cubillas, y Canales, Quéntar, " +
+    "El Portillo y Rules están fuera de las áreas delimitadas.",
   malaga:
     "Málaga concentra su pesca continental en dos zonas. En el interior, el " +
     "complejo de El Chorro —Guadalhorce, Guadalteba y Conde de Guadalhorce—, " +
@@ -1574,12 +2235,18 @@ export const DESCRIPCIONES_ANDALUCIA: Record<string, string> = {
     "en todas las fotos; es el sitio de referencia y también el más " +
     "concurrido. En la Axarquía, La Viñuela, el mayor de la provincia, de " +
     "orillas abiertas y buen acceso. Y en la costa occidental, La " +
-    "Concepción, encajado en la sierra Blanca sobre Marbella.",
+    "Concepción, encajado en la sierra Blanca sobre Marbella. Cerca de la " +
+    "capital quedan Casasola y El Limonero, y a la salida del desfiladero de " +
+    "los Gaitanes, el Tajo de la Encantada. Todos los embalses de Málaga de " +
+    "esta guía están dentro del área delimitada para black bass.",
   almeria:
     "Almería es la provincia con menos agua dulce de Andalucía, y esta guía " +
     "no va a fingir lo contrario: aquí hay dos embalses con lámina estable y " +
     "poco más. Cuevas de Almanzora, sobre el río Almanzora, en el Levante, y " +
     "Benínar, sobre el Adra, en la Alpujarra almeriense. Ramblas secas la " +
     "mayor parte del año y un sol que no perdona: quien pesque aquí en " +
-    "verano sabe a lo que va.",
+    "verano sabe a lo que va. Y dos avisos que mandan: en Almería no hay " +
+    "ninguna agua delimitada para black bass ni lucio, y Cuevas de Almanzora " +
+    "está cerrado a la pesca por mejillón cebra salvo un tramo de unos 1.970 " +
+    "metros en la zona oeste, solo desde la orilla.",
 };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { FiltrosSitios } from "@/components/FiltrosSitios";
+import { EnlacesCiudades } from "@/components/EnlacesCiudades";
 import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { SelectorUbicacion } from "@/components/SelectorUbicacion";
 import { TarjetaSitio } from "@/components/TarjetaSitio";
@@ -324,6 +325,8 @@ export default async function PaginaSitios({
           {/* Las normas cambian de una provincia a otra, y aquí salen
               mezcladas. El sitio donde eso se explica bien es la página de
               cada provincia, así que desde aquí se lleva a ellas. */}
+          <EnlacesCiudades className="mt-8 tarjeta p-5" />
+
           <section className="mt-8 tarjeta p-5">
             <h2 className="text-lg font-bold">Normas por provincia</h2>
             <p className="mt-2 max-w-prose leading-relaxed text-texto-suave">

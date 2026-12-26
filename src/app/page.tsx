@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BandaSitio } from "@/components/BandaSitio";
 import { BuscadorSitios } from "@/components/BuscadorSitios";
+import { EnlacesCiudades } from "@/components/EnlacesCiudades";
 import { FotoEspecie } from "@/components/FotoEspecie";
 import { MapaSitios } from "@/components/MapaSitios";
 import { Portada } from "@/components/Portada";
@@ -354,8 +355,10 @@ export default async function Home() {
                   </p>
                   {p.descripcion && (
                     <p
-                      className={`mt-3 hidden leading-relaxed text-texto-suave sm:block ${
-                        provincias.length > 1 ? "line-clamp-4" : ""
+                      // `line-clamp` necesita display: -webkit-box, y un `sm:block`
+                      // al lado lo pisaba: en escritorio salía el texto entero.
+                      className={`mt-3 hidden leading-relaxed text-texto-suave ${
+                        provincias.length > 1 ? "sm:line-clamp-4" : "sm:block"
                       }`}
                     >
                       {p.descripcion}
@@ -370,6 +373,10 @@ export default async function Home() {
             ))}
           </ul>
 
+          {/* Las páginas por ciudad: «cerca de Marbella», «cerca de Jerez».
+              Un bloque compacto debajo de las provincias, que es donde se
+              decide por dónde empezar. */}
+          <EnlacesCiudades className="mt-8" />
         </section>
 
         {/* --- El mapa, en la portada. Buscar dónde pescar es una pregunta

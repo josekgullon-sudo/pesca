@@ -780,7 +780,7 @@ La resolución de 2019 publica una relación de aguas de Jaén donde **se soltó
 
 Leerla sola lleva a la conclusión contraria a la correcta. **No es una lista de aguas donde se puede pescar trucha arcoíris.** Es dónde se soltó hace veinte años.
 
-Lo que manda es la orden vigente, y esa solo permite pescarla en los cotos de trucha arcoíris de su Anexo II. **En Jaén no hay ninguno.** Así que en toda la provincia, una trucha arcoíris capturada hay que sacarla del agua y sacrificarla, salga donde salga y diga lo que diga aquella lista.
+Lo que manda es la orden vigente, y esa solo permite pescarla en los cotos de trucha arcoíris de su Anexo II. En Jaén son diez: **Don Marcos, Aguadero Hondo (embalse de Aguascebas), el embalse de [La Bolera](/jaen/la-bolera), Peralta, Cañamares, Velillos, Guadalbullón, San Juan, El Carrizal y Cambil**, cada uno con sus límites, su permiso y su cupo. Fuera de esos cotos, una trucha arcoíris capturada hay que sacarla del agua y sacrificarla, diga lo que diga aquella lista.
 
 ## Aguas trucheras y refugios
 
