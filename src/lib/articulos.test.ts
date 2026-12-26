@@ -93,6 +93,36 @@ describe("artículos", () => {
     }
   });
 
+  it("las guías de especie de 2026: entradilla entera y lo legal del BOJA", () => {
+    const guias = [
+      "donde-pescar-black-bass-en-andalucia", "donde-pescar-carpa-en-andalucia",
+      "donde-pescar-lucio-en-andalucia", "pescar-barbo-gitano-en-andalucia",
+      "mejores-senuelos-y-cebos-embalses-andalucia",
+    ];
+    for (const s of guias) {
+      const a = ARTICULOS.find((x) => x.slug === s);
+      assert.ok(a, s);
+      assert.ok(a.entradilla.length <= LARGO_DESCRIPCION, `${s}: ${a.entradilla.length}`);
+      assert.equal(recortarDescripcion(a.entradilla), a.entradilla);
+      assert.ok(!a.contenido.includes("|"), `${s} lleva una tabla y el Markdown no las admite`);
+    }
+    const texto = (s: string) => ARTICULOS.find((x) => x.slug === s)!.contenido;
+    // Lucio: la lista del apartado tercero de la Resolución de 19/12/2019.
+    const lucio = texto("donde-pescar-lucio-en-andalucia");
+    for (const t of ["Zahara-El Gastor", "Puente Nuevo", "La Breña II", "Guadalmellato", "San Rafael de Navallana", "Cubillas", "Guadalmena", "La Fernandina", "Giribaile", "Zocueca", "Rumblar", "Conde de Guadalhorce", "Guadalhorce-Guadalteba", "La Viñuela", "La Concepción"]) {
+      assert.ok(lucio.includes(t), `lucio: falta ${t}`);
+    }
+    assert.match(lucio, /Sevilla, Huelva y Almería/);
+    // Almería no tiene ninguna agua para black bass.
+    assert.match(texto("donde-pescar-black-bass-en-andalucia"), /Almería\n\n- \*\*Ninguna\.\*\*/);
+    // Barbo: artículo 7.2 de la Orden de 13/01/2023.
+    const barbo = texto("pescar-barbo-gitano-en-andalucia");
+    assert.ok(barbo.includes("1 de julio al 25 de febrero"));
+    assert.ok(barbo.includes("26 de febrero al 30 de junio"));
+    // Cebar el agua está prohibido (artículo 9.4): ninguna guía lo recomienda.
+    assert.match(texto("donde-pescar-carpa-en-andalucia"), /artículo 9\.4/);
+  });
+
   it("lo legal de las guías nuevas coincide con el BOJA", () => {
     const granada = ARTICULOS.find((x) => x.slug === "donde-pescar-en-granada")!.contenido;
     assert.match(granada, /Lucio\.\*\* Solo en \*\*Cubillas\*\*/);

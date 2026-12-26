@@ -1,0 +1,512 @@
+import type { ArticuloSemilla } from "./articulos";
+
+/**
+ * Guías de Andalucía por especie (diciembre de 2026).
+ *
+ * Responden a búsquedas de toda la comunidad —«dónde pescar black bass en
+ * Andalucía», «lucio Andalucía»— que ninguna página de provincia cubre.
+ *
+ * Todo lo legal sale literal de la Resolución de 19 de diciembre de 2019
+ * (BOJA nº 7 de 2020) y de la Orden de 13 de enero de 2023 (BOJA nº 15),
+ * comprobado contra los PDF oficiales. Si cambia alguna, se cambia aquí, en
+ * prisma/andalucia.ts y en las notas legales de prisma/seed.ts a la vez.
+ */
+export const ARTICULOS_GUIAS_2026: ArticuloSemilla[] = [
+  {
+    slug: "donde-pescar-black-bass-en-andalucia",
+    titulo: "Dónde pescar black bass en Andalucía 2026: embalses por provincia",
+    entradilla:
+      "Todos los embalses donde el BOJA permite pescar y devolver el black bass, provincia por provincia, con épocas, señuelos y qué hacer fuera de zona.",
+    provincia: null,
+    especie: "black-bass",
+    diasAtras: 0,
+    contenido: `El black bass (Micropterus salmoides) es el pez que más gente saca a los embalses andaluces y también el que más dudas legales trae: **es una especie exótica invasora y solo se puede pescar, y devolver al agua, en las aguas que delimita la Junta**. Fuera de ellas, si pica uno, hay que sacrificarlo.
+
+Aquí tienes todas esas aguas en un solo sitio, provincia por provincia, tal y como las publica el BOJA, con enlace a la ficha de cada embalse que tenemos (especies, accesos y cuánta agua lleva hoy).
+
+## Lo esencial en 30 segundos
+
+- **Dónde se puede**: solo en las masas de agua de la Resolución de 19 de diciembre de 2019. Hay listado en siete provincias.
+- **Dónde no**: en **Almería no hay ninguna**. Tampoco en los embalses que no salen en la lista, aunque estén al lado de uno que sí.
+- **Cuándo**: todo el año. Las especies exóticas no tienen veda (artículo 8.1 de la orden de 2023), dentro del horario hábil: de una hora antes de la salida del sol a una hora después de la puesta.
+- **Talla mínima**: no tiene.
+- **Si pica fuera de zona**: sacarlo del agua, sacrificarlo en el momento y transportarlo solo muerto (artículo 8.6).
+
+## Embalses delimitados para black bass, provincia por provincia
+
+Los que van con enlace tienen ficha en esta web. Los demás también están en la lista oficial, pero todavía no tienen ficha propia.
+
+### Sevilla
+
+- **Embalses**: [El Pintado](/sevilla/el-pintado), [José Torán](/sevilla/jose-toran), [Huesna](/sevilla/huesna), [Cala](/sevilla/cala), [Cazalla de la Sierra](/sevilla/cazalla-de-la-sierra), [Los Molinos](/sevilla/los-molinos) (Castilblanco de los Arroyos), [La Minilla](/sevilla/la-minilla), [Gergal](/sevilla/gergal), [Puebla de Cazalla](/sevilla/puebla-de-cazalla), [Torre del Águila](/sevilla/torre-del-aguila) y el embalse y contraembalse del [Agrio](/sevilla/agrio).
+- **Con condiciones**: [Retortillo](/sevilla/retortillo), fuera de su zona de refugio de pesca.
+- **Tramos de río**: el [Viar desde la presa de Melonares hasta Cantillana](/sevilla/viar-melonares-cantillana), el [Guadalquivir entre las presas de Cantillana y Alcalá del Río](/sevilla/guadalquivir-cantillana-alcala-del-rio) y el canal de Alfonso XIII con su brazo ciego.
+- **Fuera**: el [Guadaíra](/sevilla/guadaira-oromana). Un bass ahí se sacrifica.
+
+### Cádiz
+
+- **Los diez de la provincia**: [Zahara-El Gastor](/cadiz/zahara-el-gastor), [Almodóvar](/cadiz/almodovar), [Arcos](/cadiz/arcos-de-la-frontera), [Barbate](/cadiz/barbate), [Bornos](/cadiz/bornos), [Celemín](/cadiz/celemin), [Charco Redondo](/cadiz/charco-redondo), [Guadalcacín](/cadiz/guadalcacin), [Guadarranque](/cadiz/guadarranque) y [Los Hurones](/cadiz/los-hurones).
+
+### Córdoba
+
+- **Embalses**: [Yeguas](/cordoba/yeguas), Martín Gonzalo, [Guadalmellato](/cordoba/guadalmellato), [Sierra Boyera](/cordoba/sierra-boyera), [Puente Nuevo](/cordoba/puente-nuevo), [La Breña II](/cordoba/la-brena-ii), [Vadomojón](/cordoba/vadomojon) y Arenoso.
+- **Con condiciones**: San Rafael de Navallana y [Bembézar](/cordoba/bembezar), fuera de su zona de refugio de pesca; [Iznájar](/cordoba/iznajar), con las medidas excepcionales que fija la orden (por el siluro y el mejillón cebra, solo se pesca en sus tramos habilitados).
+- **Fuera**: [La Colada](/cordoba/la-colada).
+
+### Granada
+
+- **Embalses**: [Colomera](/granada/colomera), [Cubillas](/granada/cubillas), [Béznar](/granada/beznar) y [Negratín](/granada/negratin).
+- **Con condiciones**: [Bermejales](/granada/bermejales), con los condicionantes y medidas excepcionales que se establezcan.
+- **Fuera**: [Canales](/granada/canales), [Quéntar](/granada/quentar), [Rules](/granada/rules) y [El Portillo](/granada/el-portillo).
+
+### Huelva
+
+- **Con ficha**: [Aracena](/huelva/aracena), [Zufre](/huelva/zufre), [Chanza](/huelva/chanza), [Andévalo](/huelva/andevalo), [Piedras](/huelva/piedras), [Jarrama](/huelva/jarrama) y [Corumbel](/huelva/corumbel).
+- **El resto de la lista**: Candoncillo, Silillos I y II, Nerva (Charca la Isla), Zumajo, Beas, Odiel-Perejil, Campofrío, Asturiano-Olivarga, Sierra León (Puerto León), Cerro del Andévalo, Calabazar, San Miguel, San Bartolomé, La Joya, La Cueva de la Mora, Las Umbrías, Cabezas Rubias (Aguas Miel), Campanario, Los Machos, Tamujoso, Mina de Soloviejo, Campillo, Francisco Zorrero (Zalamea), Riscoso y los pantanos viejo y nuevo de Castillo de las Guardas.
+
+### Jaén
+
+- **Embalses**: [Tranco de Beas](/jaen/tranco-de-beas), [Guadalén](/jaen/guadalen), El Dañador, [Giribaile](/jaen/giribaile), [Guadalmena](/jaen/guadalmena), La Fernandina (Panzacola), [Rumblar](/jaen/rumblar), Zocueca, Encinarejo, [Jándula](/jaen/jandula) y Víboras.
+- **Fuera**: [Quiebrajano](/jaen/quiebrajano) y [La Bolera](/jaen/la-bolera). La Bolera es coto de trucha arcoíris, pero no área de black bass.
+
+### Málaga
+
+- **Embalses**: Conde de Guadalhorce, [Guadalhorce-Guadalteba](/malaga/guadalhorce-guadalteba), [Tajo de la Encantada](/malaga/tajo-de-la-encantada), [La Viñuela](/malaga/la-vinuela), [La Concepción](/malaga/la-concepcion), [Casasola](/malaga/casasola) y [El Limonero](/malaga/el-limonero)-Agujero.
+- **Ojo**: en el complejo del Guadalhorce y en La Viñuela hay mejillón cebra. Solo se pesca desde la orilla, en los tramos autorizados.
+
+### Almería
+
+- **Ninguna.** Ni [Benínar](/almeria/beninar) ni [Cuevas de Almanzora](/almeria/cuevas-de-almanzora), que además [está cerrado salvo un tramo de unos 1.970 m](/blog/cuevas-de-almanzora-mejillon-cebra-2026). Un black bass en Almería se sacrifica siempre.
+
+## Dónde merece más la pena
+
+La lista legal te dice dónde puedes. Esto es dónde suele haber más y mejor pez, según lo que recogemos en cada ficha:
+
+- **El de referencia en Sevilla**: [José Torán](/sevilla/jose-toran). Piedra, troncos y ramas sumergidas. Hay mucha competición, así que mira el calendario federativo.
+- **Agua clara y peces grandes**: [La Breña II](/cordoba/la-brena-ii), el [Tranco de Beas](/jaen/tranco-de-beas) y el [Guadalhorce-Guadalteba](/malaga/guadalhorce-guadalteba). Hilo fino y colores naturales.
+- **Con embarcación**: [Guadalcacín](/cadiz/guadalcacin) e [Iznájar](/cordoba/iznajar), siempre con la autorización de navegación en regla.
+- **Mucha orilla para moverse**: [Andévalo](/huelva/andevalo), [Guadalmena](/jaen/guadalmena) y [Giribaile](/jaen/giribaile).
+- **Madera en el agua**: [Barbate](/cadiz/barbate) y [Puente Nuevo](/cordoba/puente-nuevo).
+
+Si buscas lo más cercano a casa, en [pescar cerca de tu ciudad](/cerca-de) tienes cada embalse ordenado por distancia y con su situación legal.
+
+## Cuándo pescarlo
+
+No hay veda, pero el pez no come igual todo el año:
+
+- **Marzo a mayo**: la mejor época. El agua se templa, el bass sube a las orillas someras para frezar y está activo todo el día. Si ves un nido vigilado, déjalo en paz: el pez no come, solo defiende.
+- **Junio a septiembre**: madrugadas y últimas horas de luz. Con el sol alto se va a la sombra y al fondo. Recuerda que el horario hábil acaba una hora después de la puesta del sol.
+- **Octubre y noviembre**: segunda temporada buena. Persigue al alevín en las colas y en las puntas.
+- **Diciembre a febrero**: lento y profundo. Vinilo despacio pegado al fondo y paciencia.
+
+El detalle mes a mes, para Sevilla, está en [cuándo pescar en Sevilla](/blog/cuando-pescar-sevilla), y la nota del día en el [calendario solunar](/calendario).
+
+## Qué llevar en la caja
+
+- **Para empezar**: un [vinilo shad verde sandía](/aparejos/vinilo-shad-verde-sandia) en [cabeza plomada](/aparejos/cabeza-plomada). El comodín.
+- **Peces apáticos o con frío**: [senko negro](/aparejos/vinilo-senko-negro) o [senko sandía con purpurina](/aparejos/vinilo-senko-sandia-purpurina) en [texas rig](/aparejos/texas-rig), para meterlo entre ramas sin enganchar.
+- **Amanecer y atardecer de verano**: [popper](/aparejos/popper-superficie) o [paseante](/aparejos/paseante-superficie).
+- **Vegetación y ramas**: [spinnerbait blanco](/aparejos/spinnerbait-blanco).
+- **Para localizar peces rápido**: [crankbait pequeño](/aparejos/crankbait-pequeno).
+- **Agua turbia**: [shad chartreuse](/aparejos/vinilo-shad-chartreuse) o [shad blanco](/aparejos/vinilo-shad-blanco).
+
+Más detalle por especie y por estación en [mejores señuelos y cebos para los embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia). La ficha completa de la especie, en [black bass](/especies/black-bass).
+
+## Si pica fuera de zona delimitada
+
+Pasa más de lo que parece: un bass entra en un embalse que no está en la lista, o en un río que baja de uno que sí. Lo que dice la orden (artículo 8.6):
+
+1. No se devuelve al agua.
+2. Se sacrifica en el momento.
+3. Se retira del medio natural: puedes llevártelo para consumo propio o tirarlo a un contenedor de orgánico.
+4. Solo se transporta muerto. Llevar un bass vivo de un agua a otra es justo lo que la ley quiere evitar.
+
+Lo explicamos con más calma en [black bass en Andalucía: ¿lo devuelves o no?](/blog/especies-invasoras-que-hacer).
+
+## Antes de salir
+
+- **Licencia** de pesca continental andaluza en vigor: [cómo sacarla y cuánto cuesta](/blog/licencia-de-pesca-andalucia).
+- **Dos cañas como máximo** fuera de aguas trucheras, separadas un máximo de 10 metros (artículo 9.1).
+- **Sin sonda ni buscador de peces** en la embarcación o el pato: la orden los prohíbe (artículo 10.5). Patos, kayaks y barcas necesitan su inscripción y su autorización de navegación.
+- **Desinfecta el equipo** al cambiar de embalse: agua caliente a más de 60 ºC o 3-4 gotas de lejía por litro (artículo 11). Es lo que frena al mejillón cebra.
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Comprobado en diciembre de 2026. Las normas pueden cambiar: mira el portal oficial antes de cada salida.`,
+  },
+  {
+    slug: "donde-pescar-carpa-en-andalucia",
+    titulo: "Dónde pescar carpa en Andalucía: mejores embalses y normativa",
+    entradilla:
+      "Los mejores embalses andaluces para carpa común y royal, qué dice la orden de 2023 (sin cebar el agua ni pesca nocturna), cebos que funcionan y épocas.",
+    provincia: null,
+    especie: "carpa-comun",
+    diasAtras: 0,
+    contenido: `La carpa es el pez más repartido de Andalucía y el que menos complica la ley: **puede pescarse en casi cualquier embalse o río donde viva**, a diferencia del black bass o el lucio, que dependen de una lista cerrada de aguas. Aun así tiene sus reglas, y un par de ellas (cebar el agua y pescar de noche) chocan con lo que se ve en vídeos de carpfishing de otros países.
+
+## Lo esencial
+
+- **Dónde**: todas las aguas continentales de Andalucía donde está presente, salvo aguas trucheras, refugios de pesca y donde otra norma lo limite (Orden de 13 de enero de 2023, artículo 8.5).
+- **Variedades**: la Resolución de 2019 incluye a la carpa «en todas sus variedades». La royal o de espejo es la misma especie (Cyprinus carpio) y sigue las mismas reglas que la común.
+- **Cuándo**: todo el año, sin veda. Horario: de una hora antes de la salida del sol a una hora después de la puesta. **No hay pesca nocturna** fuera de las competiciones oficiales que la necesiten (artículo 4).
+- **Talla mínima**: no tiene.
+- **Cañas**: dos como máximo en aguas no trucheras, separadas un máximo de 10 metros (artículo 9.1).
+- **Cebar el agua: prohibido** salvo en competiciones oficiales de la Federación Andaluza (artículo 9.4).
+- **Transporte**: solo muerta. Nunca se suelta una carpa en otra agua.
+
+## Zona delimitada y no delimitada: qué cambia con la carpa
+
+Con el bass, estar o no en la lista lo decide todo. Con la carpa casi nunca, porque su área, fijada en la Resolución de 19 de diciembre de 2019 (apartado cuarto), es **toda el agua continental andaluza donde vive**, menos los cursos altos y fríos que no son aptos para ella.
+
+Las dos excepciones que sí importan:
+
+- **Aguas trucheras y refugios de pesca**: ahí no se pesca carpa. Hay una salvedad: en las aguas trucheras de los embalses de [Canales](/granada/canales), [Quéntar](/granada/quentar), [Bermejales](/granada/bermejales), [Béznar](/granada/beznar), [Tranco de Beas](/jaen/tranco-de-beas), Francisco Abellán, [La Bolera](/jaen/la-bolera) y San Clemente sí se puede, porque la carpa ya estaba antes de 2007.
+- **Normas de cada sitio**: un embalse cerrado (como [Cuevas de Almanzora](/blog/cuevas-de-almanzora-mejillon-cebra-2026), salvo su tramo oeste), una zona de protección de abastecimiento o las orillas autorizadas de los embalses con mejillón cebra mandan por encima.
+
+Y si en algún agua concreta la carpa no estuviera dentro de su área, la regla es la de cualquier invasora: se sacrifica y no se devuelve (artículo 8.6).
+
+## Los mejores embalses de Andalucía para carpa
+
+Según lo que recogemos en cada ficha, estos son los que tienen más carpa y mejor acceso desde la orilla:
+
+### Los de carpa segura
+
+- [Bornos](/cadiz/bornos) y [Arcos](/cadiz/arcos-de-la-frontera) (Cádiz): el Guadalete embalsado. Con maíz en el fondo no se vuelve de vacío.
+- [Guadalcacín](/cadiz/guadalcacin) (Cádiz): por todo el embalse y de buen tamaño en las colas.
+- [Iznájar](/cordoba/iznajar) (Córdoba): el pez de Iznájar. Ojo, solo se pesca desde los tramos habilitados por el siluro y el mejillón cebra.
+- [Torre del Águila](/sevilla/torre-del-aguila) (Sevilla): embalse de campiña, carpa por todas partes.
+- [El Pintado](/sevilla/el-pintado) (Sevilla): dominante junto con el barbo, en plena Sierra Norte.
+
+### Para carpa grande
+
+- [Negratín](/granada/negratin) (Granada): mucha orilla y ejemplares grandes.
+- [Bermejales](/granada/bermejales) (Granada): muy buscado por los carpistas, lejos de las playas de baño en verano. Tiene mejillón cebra: solo orilla y en los tramos autorizados.
+- [Guadalhorce-Guadalteba](/malaga/guadalhorce-guadalteba) (Málaga): grandes ejemplares en las bahías de poco fondo, también con mejillón cebra.
+
+### Cerca de casa
+
+- [Puebla de Cazalla](/sevilla/puebla-de-cazalla) y [Gergal](/sevilla/gergal) si sales de Sevilla.
+- [Piedras](/huelva/piedras) si sales de Huelva: el de la carpa más fácil de los del oeste.
+- [Guadalmellato](/cordoba/guadalmellato) si sales de Córdoba.
+- [Vadomojón](/cordoba/vadomojon) y [Sierra Boyera](/cordoba/sierra-boyera), mucha lámina y carpa de sobra.
+
+Desde cualquier otra ciudad, en [pescar cerca de tu ciudad](/cerca-de) tienes los embalses por distancia.
+
+## Cebos: qué poner en el anzuelo
+
+Como no se puede cebar el agua, **todo el trabajo lo hace lo que lleva el anzuelo**. Lo que mejor funciona en Andalucía:
+
+- [Maíz dulce](/aparejos/maiz-dulce): dos o tres granos. El cebo por excelencia y el que menos falla.
+- [Masilla de pan con matalahúva](/aparejos/masilla-pan-matalahuva): el clásico andaluz. El anís se nota en el agua.
+- [Pan](/aparejos/pan): corteza flotante para pescarlas en superficie en verano.
+- [Pellets de halibut](/aparejos/pellets-halibut): perforados y en pelo, como cebo de anzuelo. Para carpa grande.
+- **Boilies**: lo mismo, montados en pelo. Duran mucho en el agua y espantan a los peces pequeños.
+- [Lombriz](/aparejos/lombriz-de-tierra): funciona, aunque se la come antes cualquier otra especie.
+
+El montaje de siempre es el [montaje de fondo corredizo](/aparejos/montaje-fondo-corredizo): la carpa se lleva el cebo sin notar el plomo. Más sobre cebos en [qué cebo usar para la carpa](/blog/que-cebo-para-carpa).
+
+### Sobre el engodo
+
+La orden prohíbe «arrojar o incorporar a las aguas cualquier producto para atraer» a los peces y «cebar las aguas antes o durante la pesca», con la única excepción de las competiciones oficiales (artículo 9.4). Eso incluye echar puñados de engodo, de [cáñamo](/aparejos/canamo-tostado) o de pellets al agua, y también los barcos cebadores teledirigidos, que además prohíbe expresamente el artículo 10.5. Si compites en una prueba oficial, las bases dicen qué se permite.
+
+## Cuándo pescar carpa
+
+- **Abril a junio**: la mejor época. El agua se templa y la carpa come mucho antes y después de frezar.
+- **Verano**: primeras y últimas horas de luz y en superficie con pan. Al mediodía, sombra y fondo.
+- **Septiembre a noviembre**: segunda buena época. Comen para el invierno.
+- **Invierno**: lenta. Días soleados tras varios días estables y orillas que dan al sur.
+
+## Antes de salir
+
+- [Licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor.
+- **Manipulación**: moqueta o colchoneta, manos mojadas y vuelta rápida al agua. Cómo hacerlo bien, en [cómo devolver un pez al agua](/blog/devolver-un-pez-al-agua).
+- **Desinfección** del equipo entre embalses (artículo 11), sobre todo si vienes de uno con mejillón cebra.
+- La ficha de la especie, con su semáforo legal: [carpa común](/especies/carpa-comun).
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 4, 8, 9 y 10. Comprobado en diciembre de 2026. Mira el portal oficial antes de cada salida.`,
+  },
+  {
+    slug: "donde-pescar-lucio-en-andalucia",
+    titulo: "Dónde pescar lucio en Andalucía: las 15 aguas donde se puede",
+    entradilla:
+      "Solo 15 aguas andaluzas permiten pescar y devolver el lucio, y Sevilla, Huelva y Almería no tienen ninguna. La lista del BOJA, épocas y señuelos.",
+    provincia: null,
+    especie: "lucio",
+    diasAtras: 0,
+    contenido: `El lucio (Esox lucius) es el depredador más grande que se puede pescar en un embalse andaluz, y también la especie con la lista legal más corta: **solo hay 15 masas de agua en toda Andalucía donde se puede pescar y devolver al agua**. En el resto, un lucio capturado hay que sacrificarlo. En tres provincias enteras no hay ni una.
+
+Esta guía recoge esa lista completa, provincia por provincia, leída directamente de la Resolución de 19 de diciembre de 2019 (apartado tercero).
+
+## Lo esencial
+
+- **Dónde se puede**: solo en las 15 aguas de abajo, repartidas entre Cádiz, Córdoba, Granada, Jaén y Málaga.
+- **Dónde no hay ninguna**: **Sevilla, Huelva y Almería**.
+- **Cuándo**: todo el año, sin veda, de una hora antes de la salida del sol a una hora después de la puesta.
+- **Talla mínima**: no tiene.
+- **Captura y suelta**: dentro de su área delimitada, se puede devolver. Fuera, se saca del agua, se sacrifica en el momento y solo se transporta muerto (artículo 8.6 de la orden de 2023).
+
+## Las 15 aguas delimitadas para el lucio en Andalucía
+
+### Cádiz (1)
+
+- [Zahara-El Gastor](/cadiz/zahara-el-gastor). Es la única de la provincia. En los otros nueve embalses gaditanos, el lucio se sacrifica.
+
+### Córdoba (4)
+
+- [Puente Nuevo](/cordoba/puente-nuevo)
+- [La Breña II](/cordoba/la-brena-ii)
+- [Guadalmellato](/cordoba/guadalmellato)
+- San Rafael de Navallana, fuera de su zona de refugio de pesca
+
+Ni [Iznájar](/cordoba/iznajar), ni [Bembézar](/cordoba/bembezar), ni [Yeguas](/cordoba/yeguas), ni [Sierra Boyera](/cordoba/sierra-boyera) están en la lista del lucio, aunque sí en la del black bass.
+
+### Granada (1)
+
+- [Cubillas](/granada/cubillas). La única. En [Colomera](/granada/colomera), [Negratín](/granada/negratin), [Béznar](/granada/beznar) o [Bermejales](/granada/bermejales), un lucio se sacrifica.
+
+### Jaén (5)
+
+- [Guadalmena](/jaen/guadalmena)
+- La Fernandina (Panzacola)
+- [Giribaile](/jaen/giribaile)
+- Zocueca
+- [Rumblar](/jaen/rumblar)
+
+[Guadalén](/jaen/guadalen), el [Jándula](/jaen/jandula) y el [Tranco de Beas](/jaen/tranco-de-beas) están delimitados para el black bass, pero no para el lucio.
+
+### Málaga (4)
+
+- Conde de Guadalhorce
+- [Guadalhorce-Guadalteba](/malaga/guadalhorce-guadalteba)
+- [La Viñuela](/malaga/la-vinuela)
+- [La Concepción](/malaga/la-concepcion)
+
+El [Tajo de la Encantada](/malaga/tajo-de-la-encantada), [Casasola](/malaga/casasola) y [El Limonero](/malaga/el-limonero) no están. Y en el complejo del Guadalhorce y en La Viñuela hay mejillón cebra: solo se pesca desde la orilla, en los tramos autorizados.
+
+### Sevilla, Huelva y Almería (0)
+
+- **Sevilla**: ninguna. Aunque casi todos sus embalses estén delimitados para el black bass, el lucio no está en ninguno. Si cae uno en [Torre del Águila](/sevilla/torre-del-aguila), por ejemplo, se sacrifica.
+- **Huelva**: ninguna. Lo contamos en la [guía de Huelva](/blog/donde-pescar-en-huelva).
+- **Almería**: ninguna, ni para lucio ni para black bass.
+
+## Cuál elegir
+
+- **Si sales de Córdoba**: [Guadalmellato](/cordoba/guadalmellato), [La Breña II](/cordoba/la-brena-ii) y [Puente Nuevo](/cordoba/puente-nuevo) están a menos de una hora. Pocas capitales tienen tanto lucio cerca.
+- **Si sales de Jaén, Linares o Úbeda**: [Rumblar](/jaen/rumblar) y [Giribaile](/jaen/giribaile). [Guadalmena](/jaen/guadalmena) si no te importa conducir más.
+- **Si sales de Málaga o la Costa del Sol**: [La Concepción](/malaga/la-concepcion) desde Marbella o Estepona; el [Guadalhorce-Guadalteba](/malaga/guadalhorce-guadalteba) desde Málaga y Antequera.
+- **Si sales de Granada**: [Cubillas](/granada/cubillas), a veinte minutos por la autovía del norte.
+- **Si sales de Sevilla**: el lucio que se puede devolver más cercano es el de [Zahara-El Gastor](/cadiz/zahara-el-gastor) o los de Córdoba.
+
+## Cuándo pescar lucio
+
+- **Febrero a abril**: antes y durante la freza se mueve a las colas y a las zonas someras con vegetación. Es cuando caen los más grandes.
+- **Mayo y junio**: sigue activo en las colas, sobre todo con poca luz.
+- **Verano**: el agua caliente le sienta mal. Primeras horas, algo más profundo y lances cortos para no agotarlo.
+- **Octubre a diciembre**: segunda temporada buena, persiguiendo a los bancos de pez pequeño.
+
+## Señuelos para lucio
+
+- [Spinnerbait blanco](/aparejos/spinnerbait-blanco): su señuelo, entre vegetación.
+- [Vinilo shad blanco](/aparejos/vinilo-shad-blanco) grande en [cabeza plomada](/aparejos/cabeza-plomada).
+- [Shad chartreuse](/aparejos/vinilo-shad-chartreuse) si el agua está turbia.
+- [Paseante de superficie](/aparejos/paseante-superficie) sobre praderas de vegetación sumergida.
+
+**Bajo de acero o de fluorocarbono grueso siempre.** Sus dientes cortan el nailon normal en un segundo, y un lucio con el señuelo clavado y el hilo roto lo tiene muy mal. Usa pinzas largas para desanzuelar y no lo agarres por las agallas.
+
+## Si lo vas a devolver
+
+1. Sacadera de malla de goma, sin nudos.
+2. Manos mojadas. Sujétalo por debajo del vientre, sin apretar.
+3. Fuera del agua, lo justo para la foto.
+4. Devuélvelo sujetándolo en el agua hasta que se vaya solo.
+
+Lo explicamos con más detalle en [cómo devolver un pez al agua](/blog/devolver-un-pez-al-agua). Y si estás fuera de una de las 15 aguas, no lo devuelvas: sacrifícalo y retíralo del agua.
+
+## Antes de salir
+
+- [Licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor.
+- Desinfecta el equipo entre embalses (artículo 11 de la orden): agua a más de 60 ºC o 3-4 gotas de lejía por litro.
+- La ficha de la especie: [lucio](/especies/lucio).
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)), apartado tercero, y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 4, 8 y 11. Comprobado en diciembre de 2026. Mira el portal oficial antes de cada salida.`,
+  },
+  {
+    slug: "pescar-barbo-gitano-en-andalucia",
+    titulo: "Pescar barbo gitano en Andalucía: veda, normativa y mejores embalses",
+    entradilla:
+      "Captura y suelta obligatoria y veda del 26 de febrero al 30 de junio. Los mejores embalses para barbo, técnicas de fondo, feeder y mosca.",
+    provincia: null,
+    especie: "barbo",
+    diasAtras: 0,
+    contenido: `El barbo gitano o barbo andaluz (Luciobarbus sclateri) es el pez autóctono que más se pesca en Andalucía: está en casi todos los embalses y ríos de la cuenca del Guadalquivir, del Guadalete y del sur, pelea como pocos y no necesita viajar lejos. Y es justo lo contrario que el black bass en lo legal: **no es invasor, es nuestro, y por eso siempre se devuelve al agua**.
+
+## Lo esencial
+
+- **Captura y suelta obligatoria**: los barbos solo se pueden pescar en esa modalidad, con devolución inmediata al agua de cada ejemplar (Orden de 13 de enero de 2023, artículo 7.2). No te lo puedes llevar.
+- **Talla mínima**: no hay, porque no se puede retener ninguno, sea del tamaño que sea.
+- **Periodo hábil**: del **1 de julio al 25 de febrero**, ambos incluidos, todos los días de la semana (artículo 7.2 y 7.3).
+- **Veda**: del 26 de febrero al 30 de junio, que es cuando freza. En esas fechas no se pesca barbo.
+- **Horario**: de una hora antes de la salida del sol a una hora después de la puesta (artículo 4).
+- **Sin rejón**: si la devolución tiene que ser inmediata, no se guarda vivo en un rejón. La orden solo lo permite durante la veda en competiciones oficiales y en unas aguas concretas (Anexo V.3).
+
+La boga de río sigue las mismas reglas de captura y suelta, con su propio periodo hábil: del 1 de mayo al 31 de enero.
+
+## ¿Y si pica uno en veda?
+
+Pasa a menudo en primavera, pescando carpa con maíz o black bass con vinilo. Desanzuela con cuidado y devuélvelo al agua en el momento. Lo que no se puede es pescarlo a propósito en esas fechas: montar para barbo, en su puesto y con su cebo, es pescar una especie en veda.
+
+## Los mejores embalses de Andalucía para barbo
+
+Según lo que recogemos en cada ficha, estos son los que más barbo tienen:
+
+### Donde domina
+
+- [El Pintado](/sevilla/el-pintado) (Sevilla): el embalse de barbo por excelencia de la provincia.
+- [Zahara-El Gastor](/cadiz/zahara-el-gastor) (Cádiz): domina en agua limpia y con algo de corriente.
+- [Bembézar](/cordoba/bembezar) (Córdoba): agua limpia de Sierra Morena y barbo por todas partes. Ojo con su zona de refugio de pesca.
+- [Zufre](/huelva/zufre), [Aracena](/huelva/aracena) y [Jarrama](/huelva/jarrama) (Huelva): la sierra de Aracena, agua fresca y limpia.
+
+### Muy buenos
+
+- [Iznájar](/cordoba/iznajar): el Genil trae barbo en cantidad, sobre todo en las colas. Solo desde los tramos habilitados.
+- [Bornos](/cadiz/bornos), [Arcos](/cadiz/arcos-de-la-frontera), [Guadalcacín](/cadiz/guadalcacin) y [Los Hurones](/cadiz/los-hurones): toda la cuenca del Guadalete.
+- [Huesna](/sevilla/huesna): agua fría y buenos ejemplares.
+- [Negratín](/granada/negratin): el Guadiana Menor trae barbo.
+- [La Colada](/cordoba/la-colada) y el [Quiebrajano](/jaen/quiebrajano): el barbo es lo que más hay.
+
+### Ríos
+
+- [Guadalquivir entre Cantillana y Alcalá del Río](/sevilla/guadalquivir-cantillana-alcala-del-rio): ejemplares grandes en las tablas.
+- [Viar por debajo de Melonares](/sevilla/viar-melonares-cantillana): busca las tablas por debajo de las correderas.
+
+**Aguas trucheras**: algunos embalses de sierra son aguas trucheras, y ahí solo se pueden usar cebos artificiales sin muerte: cucharillas de un solo anzuelo sin arponcillo y hasta tres moscas en anzuelos simples sin arponcillo (artículo 9.2). Antes de montar con lombriz o maíz en un embalse de alta montaña, comprueba en su ficha si lo es.
+
+## Técnicas
+
+### Fondo
+
+La de toda la vida y la que más barbo saca. [Montaje de fondo corredizo](/aparejos/montaje-fondo-corredizo): el plomo corre por el hilo y el barbo se lleva el cebo sin notar resistencia. Anzuelo pequeño y fuerte, y bajo fino.
+
+- **Cebos**: [lombriz de tierra](/aparejos/lombriz-de-tierra), el mejor sin discusión; [maíz dulce](/aparejos/maiz-dulce), muy visible y aguanta el lance; [masilla de pan con matalahúva](/aparejos/masilla-pan-matalahuva), bien prensada para que aguante la corriente.
+- **Dónde**: entradas de ríos y arroyos, colas con algo de corriente, cambios de fondo de piedra a fango.
+
+### Feeder
+
+La caña de feeder, con su puntera sensible, es perfecta para el barbo porque marca la picada mejor que ninguna. Pero cuidado con el cestillo: **cargarlo de engodo es incorporar producto al agua para atraer a los peces, y eso está prohibido fuera de las competiciones oficiales** (artículo 9.4). Usa la caña con un plomo normal y el cebo en el anzuelo.
+
+### Mosca y vinilo pequeño
+
+En ríos y colas con corriente, el barbo entra a ninfas pesadas pescadas pegadas al fondo y a vinilos pequeños tipo gusano. Es la técnica más deportiva y la que menos daña al pez, porque casi siempre se clava en la boca. En aguas trucheras el vinilo no vale: solo moscas y cucharillas sin arponcillo.
+
+## Cuándo pescarlo
+
+- **Julio y agosto**: abre la temporada. Primeras y últimas horas, en las colas y en los ríos con algo de corriente.
+- **Septiembre a noviembre**: la mejor época del año. El agua baja de temperatura y el barbo come con ganas.
+- **Diciembre a febrero**: más lento, pero los días templados tras lluvias, en las entradas de agua, son muy buenos. El 25 de febrero se cierra.
+
+## Cómo devolverlo bien
+
+1. Manos mojadas antes de tocarlo.
+2. Nunca en tierra ni en piedra caliente: en la sacadera dentro del agua o sobre una moqueta mojada.
+3. Desanzuela rápido. Con anzuelos sin arponcillo, mucho mejor.
+4. Sujétalo en el agua, mirando a la corriente, hasta que se vaya solo.
+
+Más en [cómo devolver un pez al agua](/blog/devolver-un-pez-al-agua) y en [¿se puede comer el barbo?](/blog/se-puede-comer-el-barbo). La ficha de la especie: [barbo](/especies/barbo).
+
+> Según la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 2, 4, 7 y 9, y Anexo V.3. Comprobado en diciembre de 2026. Las fechas pueden cambiar con una nueva orden: mira el portal oficial antes de cada salida.`,
+  },
+  {
+    slug: "mejores-senuelos-y-cebos-embalses-andalucia",
+    titulo: "Mejores señuelos y cebos para embalses de Andalucía, por especie",
+    entradilla:
+      "Qué señuelo o cebo llevar para black bass, carpa, barbo y lucio en cada estación, con enlace a cómo se monta, y por qué la lucioperca no se busca.",
+    provincia: null,
+    diasAtras: 0,
+    contenido: `En los embalses andaluces se pescan sobre todo cuatro especies: black bass, carpa, barbo y, en pocas aguas, lucio. Cada una come una cosa distinta y cambia de comportamiento con la estación. Esta guía te dice qué llevar para cada una según la época, con enlace a la ficha de cada señuelo y cebo, donde explicamos cómo se monta paso a paso.
+
+Antes de nada, dos reglas de la orden de pesca que afectan a lo que llevas en la caja:
+
+- **Anzuelos**: un solo sedal y un solo anzuelo, o un anzuelo triple para masilla, cucharilla y peces artificiales (artículo 9.1). Dos cañas como máximo fuera de aguas trucheras.
+- **Prohibido cebar el agua** y echar cualquier producto para atraer a los peces, salvo en competiciones oficiales (artículo 9.4). Tampoco se puede usar como cebo, vivo o muerto, ninguna especie del catálogo de invasoras: ni cangrejo rojo, ni alburno, ni pez vivo de ningún tipo.
+
+## Black bass
+
+Solo se puede devolver en sus [aguas delimitadas](/blog/donde-pescar-black-bass-en-andalucia). Ficha de la especie: [black bass](/especies/black-bass).
+
+### Primavera (marzo a mayo)
+
+- [Vinilo shad verde sandía](/aparejos/vinilo-shad-verde-sandia) en [cabeza plomada](/aparejos/cabeza-plomada): el comodín cuando el pez sube a las orillas.
+- [Spinnerbait blanco](/aparejos/spinnerbait-blanco): para peinar orillas con vegetación nueva.
+- [Crankbait pequeño](/aparejos/crankbait-pequeno): para localizar peces activos rápido.
+
+### Verano (junio a septiembre)
+
+- [Popper](/aparejos/popper-superficie) y [paseante](/aparejos/paseante-superficie): solo al amanecer y al atardecer, pero cuando entra, entra fuerte.
+- [Senko sandía con purpurina](/aparejos/vinilo-senko-sandia-purpurina) en [texas rig](/aparejos/texas-rig): con el sol alto, metido en la sombra de ramas y piedras.
+
+### Otoño (octubre y noviembre)
+
+- [Vinilo shad blanco](/aparejos/vinilo-shad-blanco): imita a los alevines que persigue en las colas.
+- [Spinnerbait blanco](/aparejos/spinnerbait-blanco) y [crankbait](/aparejos/crankbait-pequeno) para cubrir agua.
+
+### Invierno (diciembre a febrero)
+
+- [Senko negro](/aparejos/vinilo-senko-negro) en [texas rig](/aparejos/texas-rig): caída lenta y mucha paciencia, pegado al fondo.
+- [Cabeza plomada](/aparejos/cabeza-plomada) con un shad pequeño, recogida muy lenta.
+
+**Agua turbia en cualquier época**: [shad chartreuse](/aparejos/vinilo-shad-chartreuse).
+
+## Carpa
+
+Se pesca en casi todas las aguas de Andalucía donde vive. Todo lo legal, en [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia). Ficha: [carpa común](/especies/carpa-comun).
+
+- **Primavera y otoño**: [maíz dulce](/aparejos/maiz-dulce) y [masilla de pan con matalahúva](/aparejos/masilla-pan-matalahuva) en [montaje de fondo corredizo](/aparejos/montaje-fondo-corredizo). Es cuando más come.
+- **Verano**: [pan](/aparejos/pan) en superficie con las primeras luces; maíz en sombra y fondo a mediodía.
+- **Para carpa grande**: [pellets de halibut](/aparejos/pellets-halibut) o boilies montados en pelo, como cebo de anzuelo.
+- **Invierno**: cebo pequeño y vistoso, un par de granos de maíz o una bolita de masilla, en orillas que dan al sur.
+
+## Barbo
+
+Siempre captura y suelta, y con veda del 26 de febrero al 30 de junio. Todo lo legal, en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia). Ficha: [barbo](/especies/barbo).
+
+- **Julio y agosto**: [lombriz de tierra](/aparejos/lombriz-de-tierra) en las colas con algo de corriente, primeras y últimas horas.
+- **Septiembre a noviembre**: lombriz, [maíz dulce](/aparejos/maiz-dulce) o [masilla](/aparejos/masilla-pan-matalahuva) a fondo con [montaje corredizo](/aparejos/montaje-fondo-corredizo). La mejor época.
+- **Diciembre a febrero**: lombriz en las entradas de agua tras las lluvias.
+- **En río**: ninfa o vinilo pequeño tipo gusano, pegado al fondo.
+
+El [engodo de barbo](/aparejos/engodo-de-barbo) y el [cáñamo tostado](/aparejos/canamo-tostado) van al agua, no al anzuelo: según la orden, solo se pueden usar en competiciones oficiales.
+
+## Lucio
+
+Solo se puede devolver en [15 aguas de Andalucía](/blog/donde-pescar-lucio-en-andalucia). Ficha: [lucio](/especies/lucio).
+
+- **Febrero a abril**: [spinnerbait blanco](/aparejos/spinnerbait-blanco) y [shad blanco](/aparejos/vinilo-shad-blanco) grande en las colas con vegetación.
+- **Verano**: [paseante](/aparejos/paseante-superficie) sobre las praderas de vegetación sumergida, con poca luz.
+- **Otoño e invierno**: shad grande en [cabeza plomada](/aparejos/cabeza-plomada), más profundo; [chartreuse](/aparejos/vinilo-shad-chartreuse) con agua turbia.
+
+Siempre con bajo de acero o fluorocarbono grueso.
+
+## Lucioperca: no se busca
+
+La lucioperca (Sander lucioperca) está en algunas aguas andaluzas, como el [Guadalquivir entre Cantillana y Alcalá del Río](/sevilla/guadalquivir-cantillana-alcala-del-rio), pero **no está entre las especies que se pueden pescar** en Andalucía: no aparece en la lista del artículo 2 de la orden, ni tiene área delimitada. No se puede salir a buscarla con señuelos pensados para ella.
+
+Si cae por accidente mientras buscas black bass con un vinilo, la regla es la de cualquier invasora fuera de su área: **no se devuelve al agua, se sacrifica en el momento y se retira** (artículo 8.6). Ficha: [lucioperca](/especies/lucioperca).
+
+## La caja mínima para un embalse andaluz
+
+Si solo puedes llevar diez cosas:
+
+1. [Vinilo shad verde sandía](/aparejos/vinilo-shad-verde-sandia)
+2. [Senko negro](/aparejos/vinilo-senko-negro)
+3. [Cabeza plomada](/aparejos/cabeza-plomada)
+4. [Texas rig](/aparejos/texas-rig)
+5. [Spinnerbait blanco](/aparejos/spinnerbait-blanco)
+6. [Popper](/aparejos/popper-superficie)
+7. [Maíz dulce](/aparejos/maiz-dulce)
+8. [Masilla de pan con matalahúva](/aparejos/masilla-pan-matalahuva)
+9. [Lombriz de tierra](/aparejos/lombriz-de-tierra)
+10. [Montaje de fondo corredizo](/aparejos/montaje-fondo-corredizo)
+
+Con eso cubres las cuatro especies en cualquier época. Todo lo demás está en [señuelos y cebos](/aparejos), y si estás empezando, en [qué comprar sin gastarte una fortuna](/blog/empezar-a-pescar-equipo-basico).
+
+> Según la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 2, 7, 8 y 9, y la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)). Comprobado en diciembre de 2026.`,
+  },
+];

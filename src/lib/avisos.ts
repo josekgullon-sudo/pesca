@@ -18,9 +18,14 @@ export const URL_PORTAL_CAZA_Y_PESCA =
 export const FECHA_DATOS_LEGALES = "julio de 2026";
 
 /**
- * Aguas de la provincia de Sevilla donde SÍ se pueden pescar las especies
- * exóticas invasoras catalogadas (black bass, lucio, carpa común y trucha
- * arcoíris). Fuera de ellas es obligatorio sacrificar la captura.
+ * Aguas de la provincia de Sevilla delimitadas para el BLACK BASS por la
+ * Resolución de 19 de diciembre de 2019 (BOJA nº 7 de 2020), apartado segundo.
+ *
+ * Solo el black bass. Durante meses este texto se presentó como la lista de
+ * las cuatro especies, y no lo es: el apartado tercero (lucio) no recoge
+ * ninguna agua de Sevilla, la trucha arcoíris solo se pesca en los cotos del
+ * Anexo II de la Orden de 13 de enero de 2023 (todos en Granada y Jaén) y la
+ * carpa tiene su propia área, que abarca casi todas las aguas de Andalucía.
  */
 export const TEXTO_AREAS_DELIMITADAS_EEI =
   "Embalses de Cazalla de la Sierra, Huesna, El Pintado, José Torán, Los " +
@@ -28,12 +33,16 @@ export const TEXTO_AREAS_DELIMITADAS_EEI =
   "de Cazalla, Torre del Águila, y embalse y contraembalse del Agrio. Tramo " +
   "del río Viar desde la presa de Melonares hasta Cantillana. Tramo del " +
   "Guadalquivir entre las presas de Cantillana y Alcalá del Río. Canal de " +
-  "Alfonso XIII.";
+  "Alfonso XIII y su brazo ciego. Embalse de Retortillo, fuera de su zona de " +
+  "refugio de pesca.";
 
 export const AVISO_FUERA_DE_AREA_DELIMITADA =
-  "Este sitio NO está dentro de las áreas delimitadas para especies exóticas " +
-  "invasoras. Si capturas black bass, lucio, carpa común o trucha arcoíris " +
-  "aquí, hay obligación de sacrificarlos y no devolverlos al agua.";
+  "Este sitio NO está dentro de las áreas delimitadas para black bass y " +
+  "lucio. Si capturas black bass, lucio o trucha arcoíris aquí, hay obligación " +
+  "de sacrificarlos y no devolverlos al agua. La carpa común es otro caso: su " +
+  "área abarca las aguas de Andalucía donde vive, salvo aguas trucheras, " +
+  "refugios de pesca y donde otra norma lo limite (Orden de 13 de enero de " +
+  "2023, artículo 8.5).";
 
 /**
  * Lo que se dice de un sitio cuyo estado EEI no ha comprobado nadie todavía.

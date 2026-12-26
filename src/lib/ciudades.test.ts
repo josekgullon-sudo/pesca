@@ -18,7 +18,7 @@ describe("ciudades", () => {
     // Las rutas cuelgan de /cerca-de, así que coincidir con una provincia
     // (malaga, granada, almeria) no pisa /malaga. Lo que no puede pasar es que
     // falte una de las ciudades pedidas.
-    for (const s of ["malaga", "granada", "almeria", "jerez-de-la-frontera", "marbella", "algeciras", "antequera", "ronda", "dos-hermanas", "ubeda", "linares", "ecija", "lucena"]) {
+    for (const s of ["malaga", "granada", "almeria", "jerez-de-la-frontera", "marbella", "algeciras", "antequera", "ronda", "dos-hermanas", "ubeda", "linares", "ecija", "lucena", "sevilla", "cordoba", "cadiz", "huelva", "jaen", "alcala-de-guadaira", "utrera", "carmona", "estepona", "fuengirola", "velez-malaga", "motril", "el-ejido"]) {
       assert.ok(ciudadPorSlug(s), s);
     }
   });
@@ -53,6 +53,17 @@ describe("ciudades", () => {
     assert.deepEqual(r.map((s) => s.slug), ["cerca", "medio"]);
     assert.ok(r[0].distanciaKm < r[1].distanciaKm);
     assert.ok(r[0].tiempoMin > 0);
+  });
+
+  it("están las ocho capitales de provincia", () => {
+    const capitales = ["almeria", "cadiz", "cordoba", "granada", "huelva", "jaen", "malaga", "sevilla"];
+    for (const s of capitales) {
+      const c = ciudadPorSlug(s);
+      assert.ok(c, s);
+      assert.equal(c.provincia, s, `${s} no está en su provincia`);
+    }
+    const consejos = CIUDADES.map((c) => c.consejo);
+    assert.equal(new Set(consejos).size, consejos.length, "dos ciudades con el mismo consejo");
   });
 
   it("las vecinas no incluyen a la propia ciudad", () => {

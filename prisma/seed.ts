@@ -59,10 +59,31 @@ import { distanciaKm, tiempoEnCocheAprox } from "../src/lib/ubicacion";
 const PRIMAVERA_Y_OTONO = [3, 4, 5, 6, 9, 10, 11];
 const TEMPORADA_LARGA = [3, 4, 5, 6, 7, 8, 9, 10];
 
+// Corregido en diciembre de 2026: decía que aquí «SÍ se pueden pescar black
+// bass, lucio, carpa común y trucha arcoíris», y en Sevilla el lucio no está
+// delimitado en ninguna agua (Resolución de 19/12/2019, apartado tercero) ni
+// hay cotos de trucha arcoíris (Anexo II de la Orden de 13/01/2023). Decir lo
+// contrario mandaba devolver al agua un pez que la ley obliga a sacrificar.
 const EN_AREA_DELIMITADA =
-  "Dentro del área delimitada para especies exóticas invasoras: aquí SÍ se " +
-  "pueden pescar black bass, lucio, carpa común y trucha arcoíris. " +
-  `Listado completo de aguas: ${TEXTO_AREAS_DELIMITADAS_EEI}`;
+  "Está dentro del área delimitada para black bass: aquí se puede pescar y " +
+  "devolver al agua. La carpa común, también: su área abarca las aguas de " +
+  "Andalucía donde vive, salvo aguas trucheras y refugios de pesca. El lucio " +
+  "no: en Sevilla no hay ninguna masa de agua delimitada para el lucio, así " +
+  "que si cae uno hay que sacarlo del agua y sacrificarlo. La trucha arcoíris, " +
+  "igual: solo se pesca en los cotos de trucha arcoíris de la orden, y en " +
+  "Sevilla no hay ninguno. Aguas delimitadas para el black bass en Sevilla: " +
+  TEXTO_AREAS_DELIMITADAS_EEI;
+
+const AREAS_DELIMITADAS_EEI_SEVILLA =
+  `Black bass: ${TEXTO_AREAS_DELIMITADAS_EEI} ` +
+  "Lucio: NINGUNA masa de agua de Sevilla. Cualquier lucio capturado en la " +
+  "provincia hay que sacarlo del agua y sacrificarlo. Carpa común: las masas y " +
+  "cursos de agua continentales de Andalucía donde esté presente, siempre que " +
+  "no sean aguas trucheras ni refugios de pesca. Trucha arcoíris: ninguna masa " +
+  "de agua de Sevilla; los cotos de trucha arcoíris de la orden están en " +
+  "Granada y Jaén. Fuera de esas zonas, los ejemplares capturados no se pueden " +
+  "devolver al agua: hay que extraerlos y sacrificarlos en el momento. Según la " +
+  "Resolución de 19 de diciembre de 2019 y la Orden de 13 de enero de 2023.";
 
 // ---------------------------------------------------------------------------
 // Provincias
@@ -111,7 +132,7 @@ const PROVINCIAS: ProvinciaSeed[] = [
       "campiña —Torre del Águila, Puebla de Cazalla— son de riego, con el nivel " +
       "muy variable y carpa por todas partes. Y luego está el Guadaíra, a veinte " +
       "minutos de la capital, que es donde se va cuando no hay tiempo para más.",
-    areasDelimitadasEEI: TEXTO_AREAS_DELIMITADAS_EEI,
+    areasDelimitadasEEI: AREAS_DELIMITADAS_EEI_SEVILLA,
     notasLegales:
       "Sevilla se rige por la orden de vedas de pesca continental de Andalucía. " +
       "Es obligatorio llevar licencia de pesca continental andaluza en vigor y " +
@@ -699,11 +720,49 @@ type EspecieSeed = {
   comoPescarla: string;
 };
 
+// Cada especie con su propia lista. Antes las cuatro compartían la del black
+// bass de Sevilla, y eso decía que el lucio y la trucha arcoíris se podían
+// devolver en aguas donde la ley obliga a sacrificarlos.
 const SOLO_EN_AREA =
-  "Especie exótica invasora catalogada. Solo se puede pescar dentro de las " +
-  "áreas delimitadas de la provincia. Fuera de ellas, si se captura, hay " +
-  "obligación de sacrificarla y no devolverla al agua. Áreas delimitadas en " +
-  `Sevilla: ${TEXTO_AREAS_DELIMITADAS_EEI}`;
+  "Especie exótica invasora catalogada. Solo se puede pescar dentro de sus " +
+  "áreas delimitadas, que cambian de una provincia a otra. Fuera de ellas, si " +
+  "se captura, hay obligación de sacrificarla y no devolverla al agua " +
+  "(Orden de 13 de enero de 2023, artículo 8.6). ";
+
+const NOTAS_LEGALES_BLACK_BASS =
+  SOLO_EN_AREA +
+  "Hay aguas delimitadas en Sevilla, Cádiz, Córdoba, Granada, Huelva, Jaén y " +
+  "Málaga, según la Resolución de 19 de diciembre de 2019; en Almería, " +
+  `ninguna. En Sevilla: ${TEXTO_AREAS_DELIMITADAS_EEI}`;
+
+const NOTAS_LEGALES_CARPA =
+  "Especie exótica invasora catalogada, pero con un área delimitada muy " +
+  "amplia: la Resolución de 19 de diciembre de 2019 la extiende a todas las " +
+  "aguas continentales de Andalucía donde vive, salvo los cursos altos y fríos " +
+  "que no son aptos para ella. Según la Orden de 13 de enero de 2023 (artículo " +
+  "8.5), se puede pescar en las aguas que no sean trucheras ni refugios de " +
+  "pesca, salvo que otra norma lo limite; y en las aguas trucheras de los " +
+  "embalses de Canales, Quéntar, Bermejales, Béznar, Tranco de Beas, Francisco " +
+  "Abellán, La Bolera y San Clemente, también. Todas sus variedades, la royal " +
+  "incluida. Solo se puede transportar muerta.";
+
+const NOTAS_LEGALES_LUCIO =
+  SOLO_EN_AREA +
+  "Aguas delimitadas para el lucio en toda Andalucía (Resolución de 19 de " +
+  "diciembre de 2019, apartado tercero): en Cádiz, el embalse de Zahara-El " +
+  "Gastor; en Córdoba, Puente Nuevo, La Breña II y Guadalmellato, y San Rafael " +
+  "de Navallana fuera de su refugio de pesca; en Granada, Cubillas; en Jaén, " +
+  "Guadalmena, La Fernandina (Panzacola), Giribaile, Zocueca y Rumblar; en " +
+  "Málaga, Conde de Guadalhorce, Guadalhorce-Guadalteba, La Viñuela y La " +
+  "Concepción. En Sevilla, Huelva y Almería no hay NINGUNA: un lucio capturado " +
+  "allí se sacrifica siempre.";
+
+const NOTAS_LEGALES_TRUCHA_ARCOIRIS =
+  "Especie exótica invasora catalogada. Solo se puede pescar en los cotos de " +
+  "trucha arcoíris del Anexo II de la Orden de 13 de enero de 2023, todos en " +
+  "Granada y Jaén, con el cupo y el periodo que fije cada coto. Todo ejemplar " +
+  "capturado fuera de ellos hay que sacarlo del agua y sacrificarlo en el " +
+  "momento (artículo 8.3).";
 
 const ESPECIES: EspecieSeed[] = [
   {
@@ -719,7 +778,7 @@ const ESPECIES: EspecieSeed[] = [
       "pocas espinas. Si lo capturas en un sitio donde es legal quedárselo, es " +
       "el que mejor va a la sartén.",
     notasLegales:
-      SOLO_EN_AREA +
+      NOTAS_LEGALES_BLACK_BASS +
       " Es la especie estrella de los embalses sevillanos precisamente porque " +
       "casi todos están dentro del área delimitada.",
     descripcion:
@@ -746,7 +805,7 @@ const ESPECIES: EspecieSeed[] = [
       "Muy espinosa y con sabor a fango, sobre todo la pescada en agua caliente " +
       "y quieta, que es casi toda la de aquí en verano. Se puede comer, pero no " +
       "compensa el trabajo.",
-    notasLegales: SOLO_EN_AREA,
+    notasLegales: NOTAS_LEGALES_CARPA,
     descripcion:
       "El pez más abundante de la provincia. Robusta, de escamas grandes y con " +
       "dos pares de barbillones en la boca. Come del fondo, hozando en el " +
@@ -754,7 +813,7 @@ const ESPECIES: EspecieSeed[] = [
       "ninguna otra, por eso está en todas partes.",
     comoPescarla:
       "Pesca de fondo con montaje corredizo y maíz dulce, masilla o lombriz. " +
-      "Cebar el puesto con antelación cambia el resultado por completo. Es la " +
+      "Cebar el agua está prohibido fuera de las competiciones oficiales (Orden de 13 de enero de 2023, artículo 9.4): todo el trabajo lo hace el cebo del anzuelo. Es la " +
       "captura más segura para no volver de vacío y la mejor para empezar.",
   },
   {
@@ -768,7 +827,7 @@ const ESPECIES: EspecieSeed[] = [
     notasComestibilidad:
       "Carne blanca y sabrosa, pero muy espinosa: tiene espinas en Y difíciles " +
       "de quitar. Se aprovecha mejor en quenelles o picado que en filete.",
-    notasLegales: SOLO_EN_AREA,
+    notasLegales: NOTAS_LEGALES_LUCIO,
     descripcion:
       "Depredador alargado, verdoso con manchas claras, hocico de pato y una " +
       "dentadura impresionante. Caza al acecho entre la vegetación de las colas " +
@@ -789,7 +848,7 @@ const ESPECIES: EspecieSeed[] = [
     notasComestibilidad:
       "Buena carne, la de siempre. Poco frecuente en aguas libres de Sevilla: " +
       "los ejemplares que aparecen suelen venir de sueltas o escapes.",
-    notasLegales: SOLO_EN_AREA,
+    notasLegales: NOTAS_LEGALES_TRUCHA_ARCOIRIS,
     descripcion:
       "Trucha de origen norteamericano, con la banda rosada característica en " +
       "el costado y el cuerpo cubierto de puntos negros. Necesita agua fría y " +
@@ -1567,7 +1626,7 @@ const ESPECIES_POR_SITIO: Record<string, FilaSitioEspecie[]> = {
     ["cangrejo-rojo-americano", 4, "alta", "", "No pescable. Y aquí, además, acumula metales pesados del sedimento."],
   ],
   "guadaira-oromana": [
-    ["carpa-comun", 4, "alta", "fondo", "Lo más abundante del tramo. OJO: fuera de área delimitada, hay obligación de sacrificarla."],
+    ["carpa-comun", 4, "alta", "fondo", "Lo más abundante del tramo. La carpa sí tiene área en casi toda Andalucía; respeta la zona municipal habilitada."],
     ["cangrejo-rojo-americano", 5, "alta", "", "Por todas partes. No pescable."],
     ["barbo", 3, "media", "feeder", "En las tablas con corriente junto a los molinos. Devolución obligatoria."],
     ["carpin", 3, "media", "fondo", "Frecuente en los remansos."],

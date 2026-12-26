@@ -12,6 +12,7 @@
  */
 
 import { ARTICULOS_2026 } from "./articulos-2026";
+import { ARTICULOS_GUIAS_2026 } from "./articulos-guias-2026";
 
 export type ArticuloSemilla = {
   slug: string;
@@ -972,4 +973,5 @@ Tienes la ficha completa en [barbo](/especies/barbo), con dónde está y con qu�
 > Las normas de veda, talla y devolución cambian con cada orden anual. Comprueba la vigente en el portal oficial antes de salir: es la única que manda.`,
   },
   ...ARTICULOS_2026,
+  ...ARTICULOS_GUIAS_2026,
 ];
