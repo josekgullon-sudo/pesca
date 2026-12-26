@@ -10,6 +10,8 @@ import { BarraAbundancia } from "@/components/BarraAbundancia";
 import { CapturasDelSitio } from "@/components/CapturasDelSitio";
 import { AvisoCierre } from "@/components/AvisoCierre";
 import { BandaSitio } from "@/components/BandaSitio";
+import { DatosClaveSitio } from "@/components/DatosClaveSitio";
+import { NormativaSitio } from "@/components/NormativaSitio";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { MejorEpoca } from "@/components/MejorEpoca";
 import { color, EtiquetaLegal } from "@/components/SemaforoLegal";
@@ -18,15 +20,12 @@ import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import {
   AVISO_ABUNDANCIAS_ESTIMADAS,
   AVISO_COORDENADAS_APROXIMADAS,
-  AVISO_EEI_SIN_COMPROBAR,
 } from "@/lib/avisos";
 import {
-  ETIQUETA_DIFICULTAD,
   ETIQUETA_PROBABILIDAD,
   ETIQUETA_TIPO_APAREJO,
   ETIQUETA_TIPO_SITIO,
   TIPOS_APAREJO,
-  type DificultadAcceso,
   type Probabilidad,
   type TipoAparejo,
   type TipoSitio,
@@ -256,7 +255,7 @@ export default async function FichaSitio({
           ficha empezaba con un título suelto sobre fondo beige y no se
           distinguía un embalse de otro. Si no hay foto entra la ilustración
           con el tono del tipo de agua. */}
-      <header className="relative isolate mb-8 overflow-hidden rounded-2xl">
+      <header className="relative isolate mb-3 overflow-hidden rounded-2xl sm:mb-6">
         <div aria-hidden className="absolute inset-0 -z-10">
           <BandaSitio
             tipo={sitio.tipo}
@@ -269,12 +268,12 @@ export default async function FichaSitio({
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </div>
 
-        <div className="flex min-h-[14rem] flex-col justify-end p-5 sm:min-h-[20rem] md:p-8">
+        <div className="flex min-h-[9.5rem] flex-col justify-end p-4 sm:min-h-[18rem] sm:p-5 md:p-8">
           {/* Las mismas migas que se declaran en JSON-LD: Google penaliza
               marcar una ruta de navegación que el visitante no ve. */}
           <nav
             aria-label="Migas de pan"
-            className="mb-3 flex flex-wrap items-center gap-x-2 text-sm"
+            className="mb-1 flex flex-wrap items-center gap-x-2 text-sm sm:mb-3"
           >
             <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-white/80 underline underline-offset-2">
               Inicio
@@ -300,7 +299,7 @@ export default async function FichaSitio({
           {/* El crédito de la foto: las de Commons son Creative Commons y
               obligan a atribuir. */}
           {sitio.imagenUrl && sitio.imagenAutor && (
-            <p className="mt-3 text-xs text-white/60">
+            <p className="mt-1.5 text-xs text-white/60 sm:mt-3">
               Foto: {sitio.imagenAutor}
               {sitio.imagenLicencia && ` · ${sitio.imagenLicencia}`}
               {sitio.imagenFuente && (
@@ -359,101 +358,50 @@ export default async function FichaSitio({
         </div>
       )}
 
-      {/* Qué hacer con este pez. Es lo que hace valer la web —la respuesta
-          equivocada manda a alguien a sacrificar un pez protegido o a devolver
-          uno invasor— y en el móvil estaba a seis pantallas, detrás de la nota
-          solunar y de los aparejos. Ahora va justo debajo de la cabecera.
-          Los textos son los mismos de siempre: las notas legales del sitio,
-          tal cual, y la etiqueta legal de cada especie. Aquí no se deduce nada. */}
-      <section
-        id="que-hacer"
-        aria-labelledby="que-hacer-titulo"
-        className="mb-8 scroll-mt-20 overflow-hidden rounded-2xl border border-borde bg-fondo-elevado shadow-tarjeta"
-      >
-        <div className="border-b border-borde bg-ambar-fondo px-4 py-3 text-ambar-texto sm:px-5">
-          <p className="text-xs font-bold uppercase tracking-wider">
-            Normativa de este sitio
-          </p>
-          <h2 id="que-hacer-titulo" className="text-xl font-semibold leading-tight sm:text-2xl">
-            Qué hacer con este pez aquí
-          </h2>
-        </div>
+      {/* Primero, lo que la gente viene a mirar: nivel, capacidad, actividad
+          de hoy, dónde está y qué especies hay. La normativa —que es lo que
+          hace valer la web— va justo debajo, resumida en etiquetas, con el
+          texto completo literal en un desplegable. Antes el texto entero, de
+          15-20 líneas, ocupaba la primera pantalla del móvil. */}
+      <DatosClaveSitio
+        sitio={sitio}
+        provincia={{ slug: provincia.slug, nombre: provincia.nombre }}
+        especies={sitio.especies.map((se) => ({
+          slug: se.especie.slug,
+          nombre: se.especie.nombreComun,
+          estadoLegal: se.especie.estadoLegal,
+          abundancia: se.abundancia,
+        }))}
+        hoy={hoy}
+        desdeMiCasa={
+          desdeMiCasaKm !== null && ubicacion
+            ? {
+                etiqueta: ubicacion.etiqueta,
+                km: formatearKm(desdeMiCasaKm),
+                tiempo: "aprox. " + formatearTiempo(tiempoEnCocheAprox(desdeMiCasaKm)),
+              }
+            : null
+        }
+      />
 
-        <div className="space-y-3 px-4 py-4 sm:px-5">
-          {/* El «no lo sabemos» va delante de todo lo demás y con esas
-              palabras. Callarlo dejaría que se leyera el silencio como un
-              «no está en el área», que es la respuesta que manda matar. */}
-          {!sitio.eeiComprobado && (
-            <p className="rounded-xl border-2 border-rojo-texto/30 bg-rojo-fondo p-3 font-semibold leading-relaxed text-rojo-texto">
-              {AVISO_EEI_SIN_COMPROBAR}
-            </p>
-          )}
-          {sitio.eeiComprobado && !sitio.esAreaDelimitadaEEI && (
-            <p className="inline-flex rounded-lg bg-ambar-fondo px-2.5 py-1 text-sm font-bold text-ambar-texto">
-              Fuera de área EEI
-            </p>
-          )}
-          {sitio.notasLegales && (
-            <p className="max-w-prose leading-relaxed">{sitio.notasLegales}</p>
-          )}
-
-          {especiesPorSemaforo.length > 0 && (
-            <ul aria-label="Situación legal de cada especie" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-              {especiesPorSemaforo.map((se) => (
-                <li key={se.especieId}>
-                  <Link
-                    href={`/especies/${se.especie.slug}`}
-                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-borde px-3 py-2 hover:border-acento"
-                  >
-                    <span className="font-semibold">{se.especie.nombreComun}</span>
-                    <EtiquetaLegal estado={se.especie.estadoLegal} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <p className="text-sm leading-relaxed text-texto-suave">
-            Las etiquetas son la situación general de cada especie; lo que
-            manda en este sitio es lo que dicen las notas de arriba.{" "}
-            <Link
-              href={`/${provincia.slug}`}
-              className="font-semibold text-acento underline underline-offset-2"
-            >
-              Normativa de {provincia.nombre}
-            </Link>
-          </p>
-        </div>
-      </section>
+      <NormativaSitio
+        sitio={sitio}
+        provincia={{
+          slug: provincia.slug,
+          nombre: provincia.nombre,
+          urlOrdenDeVedas: provincia.urlOrdenDeVedas ?? null,
+        }}
+        especies={especiesPorSemaforo.map((se) => ({
+          especieId: se.especieId,
+          nombreComun: se.especie.nombreComun,
+          slug: se.especie.slug,
+          estadoLegal: se.especie.estadoLegal,
+        }))}
+      />
 
       <div className="lg:grid lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-10">
       {/* Columna principal */}
       <div className="space-y-8">
-
-      <section className="lg:hidden">
-        <h2 className="sr-only">Datos generales</h2>
-        <dl className="grid grid-cols-2 gap-3">
-        {desdeMiCasaKm !== null ? (
-          <Dato titulo={`Desde ${ubicacion!.etiqueta}`}>
-            aprox. {formatearTiempo(tiempoEnCocheAprox(desdeMiCasaKm))} ·{" "}
-            {formatearKm(desdeMiCasaKm)}
-          </Dato>
-        ) : (
-          <Dato titulo="Municipio">{sitio.municipio}</Dato>
-        )}
-        <Dato titulo="Acceso">
-          {ETIQUETA_DIFICULTAD[sitio.dificultadAcceso as DificultadAcceso].replace(
-            "Acceso ",
-            "",
-          )}
-        </Dato>
-        <Dato titulo="Sombra">{sitio.tieneSombra ? "Sí" : "No"}</Dato>
-        <Dato titulo="Navegable">{sitio.navegable ? "Sí" : "No"}</Dato>
-        {sitio.capacidadHm3 !== null && (
-          <Dato titulo="Capacidad">{sitio.capacidadHm3} hm³</Dato>
-        )}
-        </dl>
-      </section>
 
       <section>
         <h2 className="mb-2 text-xl font-bold">Qué es</h2>
@@ -520,7 +468,7 @@ export default async function FichaSitio({
         <MejorEpoca json={sitio.mejorEpoca} />
       </section>
 
-      <section>
+      <section id="especies" className="scroll-mt-20">
         <h2 className="mb-1 text-xl font-bold">Qué hay</h2>
         <details className="mb-4">
           <summary className="cursor-pointer text-sm font-semibold text-texto-suave">
@@ -604,30 +552,6 @@ export default async function FichaSitio({
           en escritorio mientras se lee el resto. */}
       <aside className="mt-8 space-y-6 lg:mt-0 lg:sticky lg:top-6">
 
-      <section className="hidden lg:block">
-        <h2 className="sr-only">Datos generales</h2>
-        <dl className="grid grid-cols-2 gap-3">
-          {desdeMiCasaKm !== null ? (
-            <Dato titulo={`Desde ${ubicacion!.etiqueta}`}>
-              aprox. {formatearTiempo(tiempoEnCocheAprox(desdeMiCasaKm))} ·{" "}
-              {formatearKm(desdeMiCasaKm)}
-            </Dato>
-          ) : (
-          <Dato titulo="Municipio">{sitio.municipio}</Dato>
-        )}
-          <Dato titulo="Acceso">
-            {ETIQUETA_DIFICULTAD[
-              sitio.dificultadAcceso as DificultadAcceso
-            ].replace("Acceso ", "")}
-          </Dato>
-          <Dato titulo="Sombra">{sitio.tieneSombra ? "Sí" : "No"}</Dato>
-          <Dato titulo="Navegable">{sitio.navegable ? "Sí" : "No"}</Dato>
-          {sitio.capacidadHm3 !== null && (
-            <Dato titulo="Capacidad">{sitio.capacidadHm3} hm³</Dato>
-          )}
-        </dl>
-      </section>
-
       <section>
         <h2 className="mb-3 text-xl font-bold">Antes de ir</h2>
         <div className="space-y-3">
@@ -673,19 +597,3 @@ export default async function FichaSitio({
   );
 }
 
-function Dato({
-  titulo,
-  children,
-}: {
-  titulo: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="tarjeta p-3">
-      <dt className="text-xs font-bold uppercase tracking-wide text-texto-suave">
-        {titulo}
-      </dt>
-      <dd className="mt-0.5 font-semibold">{children}</dd>
-    </div>
-  );
-}
