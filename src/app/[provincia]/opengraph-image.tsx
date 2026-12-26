@@ -51,7 +51,7 @@ export default async function Imagen({
 
   const titulo = provincia
     ? `Dónde pescar en ${provincia.nombre}`
-    : "Dónde pescar en España";
+    : "Dónde pescar en Andalucía";
   const pie = provincia
     ? `${provincia._count.sitios} embalses y tramos de río, con sus especies y su normativa`
     : "Provincia a provincia";

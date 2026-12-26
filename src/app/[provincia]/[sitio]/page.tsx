@@ -11,8 +11,9 @@ import { CapturasDelSitio } from "@/components/CapturasDelSitio";
 import { BandaSitio } from "@/components/BandaSitio";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { MejorEpoca } from "@/components/MejorEpoca";
-import { EtiquetaLegal } from "@/components/SemaforoLegal";
+import { color, EtiquetaLegal } from "@/components/SemaforoLegal";
 import { SubirFoto } from "@/components/SubirFoto";
+import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import {
   AVISO_ABUNDANCIAS_ESTIMADAS,
   AVISO_COORDENADAS_APROXIMADAS,
@@ -97,7 +98,7 @@ export async function generateMetadata({
     tipo: "article",
     // La foto del embalse es lo que se ve al compartir el enlace. Sin ella,
     // WhatsApp y Twitter enseñan una tarjeta vacía y nadie la abre.
-    imagen: datos.imagenUrl,
+    imagen: datos.imagenUrl ?? `/${provincia}/opengraph-image`,
   });
 
   // De una provincia sin publicar solo ve la ficha un administrador; a Google
@@ -132,7 +133,7 @@ function FilaEspecie({
       <div className="flex items-start justify-between gap-3">
         <Link
           href={`/especies/${se.especie.slug}`}
-          className="text-lg font-bold leading-tight underline-offset-2 hover:underline"
+          className="inline-flex min-h-11 items-center text-lg font-bold leading-tight underline-offset-2 hover:underline"
         >
           {se.especie.nombreComun}
         </Link>
@@ -206,6 +207,15 @@ export default async function FichaSitio({
     NO_SE_PUEDEN_BUSCAR.has(se.especie.estadoLegal),
   );
 
+  // Para el bloque legal: primero lo rojo, luego lo ámbar y al final lo verde.
+  const ORDEN_SEMAFORO = { rojo: 0, ambar: 1, verde: 2 } as const;
+  const especiesPorSemaforo = [...sitio.especies].sort(
+    (a, b) =>
+      ORDEN_SEMAFORO[color(a.especie.estadoLegal)] -
+        ORDEN_SEMAFORO[color(b.especie.estadoLegal)] ||
+      a.especie.nombreComun.localeCompare(b.especie.nombreComun, "es"),
+  );
+
   // Los aparejos, agrupados por tipo y en el orden en que se usan: primero con
   // qué pescas, luego con qué lo montas, y al final con qué cebas.
   const aparejosPorTipo = TIPOS_APAREJO.map((tipo) => ({
@@ -216,7 +226,7 @@ export default async function FichaSitio({
   })).filter((g) => g.items.length > 0);
 
   return (
-    <article className="contenedor py-10 md:py-14">
+    <article className="contenedor py-4 md:py-10">
       <DatosEstructurados
         schema={[
           schemaSitio({
@@ -256,14 +266,14 @@ export default async function FichaSitio({
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </div>
 
-        <div className="flex min-h-[16rem] flex-col justify-end p-5 sm:min-h-[20rem] md:p-8">
+        <div className="flex min-h-[14rem] flex-col justify-end p-5 sm:min-h-[20rem] md:p-8">
           {/* Las mismas migas que se declaran en JSON-LD: Google penaliza
               marcar una ruta de navegación que el visitante no ve. */}
           <nav
             aria-label="Migas de pan"
             className="mb-3 flex flex-wrap items-center gap-x-2 text-sm"
           >
-            <Link href="/" className="text-white/75 underline underline-offset-2">
+            <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-white/80 underline underline-offset-2">
               Inicio
             </Link>
             <span aria-hidden className="text-white/60">
@@ -271,7 +281,7 @@ export default async function FichaSitio({
             </span>
             <Link
               href={`/${provincia.slug}`}
-              className="font-semibold text-white underline underline-offset-2"
+              className="inline-flex min-h-11 min-w-11 items-center font-semibold text-white underline underline-offset-2"
             >
               Pescar en {provincia.nombre}
             </Link>
@@ -337,6 +347,74 @@ export default async function FichaSitio({
         </section>
       )}
 
+
+      {/* Qué hacer con este pez. Es lo que hace valer la web —la respuesta
+          equivocada manda a alguien a sacrificar un pez protegido o a devolver
+          uno invasor— y en el móvil estaba a seis pantallas, detrás de la nota
+          solunar y de los aparejos. Ahora va justo debajo de la cabecera.
+          Los textos son los mismos de siempre: las notas legales del sitio,
+          tal cual, y la etiqueta legal de cada especie. Aquí no se deduce nada. */}
+      <section
+        id="que-hacer"
+        aria-labelledby="que-hacer-titulo"
+        className="mb-8 scroll-mt-20 overflow-hidden rounded-2xl border border-borde bg-fondo-elevado shadow-tarjeta"
+      >
+        <div className="border-b border-borde bg-ambar-fondo px-4 py-3 text-ambar-texto sm:px-5">
+          <p className="text-xs font-bold uppercase tracking-wider">
+            Normativa de este sitio
+          </p>
+          <h2 id="que-hacer-titulo" className="text-xl font-semibold leading-tight sm:text-2xl">
+            Qué hacer con este pez aquí
+          </h2>
+        </div>
+
+        <div className="space-y-3 px-4 py-4 sm:px-5">
+          {/* El «no lo sabemos» va delante de todo lo demás y con esas
+              palabras. Callarlo dejaría que se leyera el silencio como un
+              «no está en el área», que es la respuesta que manda matar. */}
+          {!sitio.eeiComprobado && (
+            <p className="rounded-xl border-2 border-rojo-texto/30 bg-rojo-fondo p-3 font-semibold leading-relaxed text-rojo-texto">
+              {AVISO_EEI_SIN_COMPROBAR}
+            </p>
+          )}
+          {sitio.eeiComprobado && !sitio.esAreaDelimitadaEEI && (
+            <p className="inline-flex rounded-lg bg-ambar-fondo px-2.5 py-1 text-sm font-bold text-ambar-texto">
+              Fuera de área EEI
+            </p>
+          )}
+          {sitio.notasLegales && (
+            <p className="max-w-prose leading-relaxed">{sitio.notasLegales}</p>
+          )}
+
+          {especiesPorSemaforo.length > 0 && (
+            <ul aria-label="Situación legal de cada especie" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {especiesPorSemaforo.map((se) => (
+                <li key={se.especieId}>
+                  <Link
+                    href={`/especies/${se.especie.slug}`}
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-borde px-3 py-2 hover:border-acento"
+                  >
+                    <span className="font-semibold">{se.especie.nombreComun}</span>
+                    <EtiquetaLegal estado={se.especie.estadoLegal} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <p className="text-sm leading-relaxed text-texto-suave">
+            Las etiquetas son la situación general de cada especie; lo que
+            manda en este sitio es lo que dicen las notas de arriba.{" "}
+            <Link
+              href={`/${provincia.slug}`}
+              className="font-semibold text-acento underline underline-offset-2"
+            >
+              Normativa de {provincia.nombre}
+            </Link>
+          </p>
+        </div>
+      </section>
+
       <div className="lg:grid lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-10">
       {/* Columna principal */}
       <div className="space-y-8">
@@ -350,9 +428,7 @@ export default async function FichaSitio({
             {formatearKm(desdeMiCasaKm)}
           </Dato>
         ) : (
-          <Dato titulo="Desde Dos Hermanas">
-            {sitio.tiempoCocheMin} min · {sitio.distanciaDesdeDosHermanasKm} km
-          </Dato>
+          <Dato titulo="Municipio">{sitio.municipio}</Dato>
         )}
         <Dato titulo="Acceso">
           {ETIQUETA_DIFICULTAD[sitio.dificultadAcceso as DificultadAcceso].replace(
@@ -509,6 +585,8 @@ export default async function FichaSitio({
         )}
       </section>
 
+      <HuecoAnuncio lugar="sitio" />
+
       </div>
 
       {/* Columna lateral: los datos duros y todo lo legal, siempre a la vista
@@ -524,10 +602,8 @@ export default async function FichaSitio({
               {formatearKm(desdeMiCasaKm)}
             </Dato>
           ) : (
-            <Dato titulo="Desde Dos Hermanas">
-              {sitio.tiempoCocheMin} min · {sitio.distanciaDesdeDosHermanasKm} km
-            </Dato>
-          )}
+          <Dato titulo="Municipio">{sitio.municipio}</Dato>
+        )}
           <Dato titulo="Acceso">
             {ETIQUETA_DIFICULTAD[
               sitio.dificultadAcceso as DificultadAcceso
@@ -544,20 +620,12 @@ export default async function FichaSitio({
       <section>
         <h2 className="mb-3 text-xl font-bold">Antes de ir</h2>
         <div className="space-y-3">
-          <div className="rounded-xl border-2 border-ambar-texto/25 bg-ambar-fondo p-4 text-ambar-texto">
-            <h3 className="font-bold">Normativa de este sitio</h3>
-            {/* El «no lo sabemos» va delante de todo lo demás y con esas
-                palabras. Callarlo dejaría que se leyera el silencio como un
-                «no está en el área», que es la respuesta que manda matar. */}
-            {!sitio.eeiComprobado && (
-              <p className="mt-1 font-semibold leading-relaxed">
-                {AVISO_EEI_SIN_COMPROBAR}
-              </p>
-            )}
-            {sitio.notasLegales && (
-              <p className="mt-1 leading-relaxed">{sitio.notasLegales}</p>
-            )}
-          </div>
+          <a
+            href="#que-hacer"
+            className="flex min-h-touch items-center rounded-xl border-2 border-ambar-texto/30 bg-ambar-fondo px-4 font-semibold text-ambar-texto"
+          >
+            Qué hacer con este pez aquí ↑
+          </a>
 
           {!avisoGrave && sitio.avisosSanitarios && (
             <div className="tarjeta p-4">

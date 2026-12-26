@@ -11,9 +11,11 @@ import {
 import { usuarioOpcional } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { metadatosDePagina } from "@/lib/marca";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { schemaMigas } from "@/lib/schema";
 
 export const metadata: Metadata = metadatosDePagina({
-  titulo: "Peces de agua dulce de España: qué se puede pescar y qué no",
+  titulo: "Peces de agua dulce de Andalucía: qué se puede pescar y qué no",
   descripcion:
     "Todas las especies de la guía con su situación legal: cuáles se pueden " +
     "pescar, cuáles hay que devolver y cuáles no se pueden devolver al agua.",
@@ -71,9 +73,15 @@ export default async function PaginaEspecies() {
 
   return (
     <div className="contenedor space-y-12 py-10 md:py-14">
+      <DatosEstructurados
+        schema={schemaMigas([
+          { nombre: "Inicio", ruta: "/" },
+          { nombre: "Especies", ruta: "/especies" },
+        ])}
+      />
       <div>
         <h1 className="titulo-pagina font-bold">
-          Peces de agua dulce de España
+          Peces de agua dulce de Andalucía
         </h1>
         <p className="mt-3 max-w-prose text-lg leading-relaxed text-texto-suave">
           Qué se puede pescar, qué hay que devolver al agua y qué no se toca. El

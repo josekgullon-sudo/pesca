@@ -46,6 +46,8 @@ export async function generateMetadata({
       p.descripcion.slice(0, 155) ||
       `Guía de pesca de la provincia de ${p.nombre}.`,
     ruta: `/${provincia}`,
+    // La tarjeta propia de la provincia (opengraph-image.tsx de esta carpeta).
+    imagen: `/${provincia}/opengraph-image`,
   });
 
   // Sin publicar solo la ve un administrador, así que Google recibe un 404 y
@@ -71,6 +73,9 @@ export default async function PaginaProvincia({
   const sinListadoEEI = provincia.areasDelimitadasEEI.trim().length < 30;
   const filtros = leerFiltros(await searchParams);
   const ubicacion = await ubicacionActual();
+  // Sin ubicación del visitante no hay desde dónde medir «a cuánto en coche»:
+  // el filtro se ignora en vez de medir desde un punto fijo.
+  if (!ubicacion) filtros.tiempo = undefined;
 
   const [sitiosBrutos, especies, articulos] = await Promise.all([
     prisma.sitio.findMany({
@@ -79,7 +84,9 @@ export default async function PaginaProvincia({
         provinciaId: provincia.id,
       },
       // Lo más cerca primero: casi siempre es el criterio que decide.
-      orderBy: { tiempoCocheMin: "asc" },
+      // Sin ubicación, orden alfabético por provincia y nombre: ordenar por
+      // minutos desde un punto fijo favorecía siempre lo cercano a Sevilla.
+      orderBy: [{ provincia: { nombre: "asc" } }, { nombre: "asc" }],
       select: {
         slug: true,
         nombre: true,
@@ -151,7 +158,7 @@ export default async function PaginaProvincia({
       )}
 
       <nav aria-label="Migas de pan" className="text-sm">
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
       </nav>
@@ -198,7 +205,7 @@ export default async function PaginaProvincia({
             Dónde pescar en {provincia.nombre}
           </h1>
           <p className="mt-1 text-lg text-texto-suave">
-            Embalses y ríos de la provincia, del más cercano al más lejano.
+            Embalses y ríos de la provincia. Di de dónde sales y se ordenan por cercanía.
           </p>
         </div>
         <Link
@@ -229,15 +236,15 @@ export default async function PaginaProvincia({
 
       {/* A ancho completo y antes de los filtros. Estaba en un enlace pequeño
           al lado del contador de sitios y no lo veía nadie, que es tanto como
-          no tenerlo: sin esto la lista se ordena desde Dos Hermanas, que a
-          quien viene de fuera no le dice nada. */}
+          no tenerlo: sin ubicación la lista va por orden alfabético y no se
+          enseñan distancias medidas desde un punto que no es el suyo. */}
       <SelectorUbicacion actual={ubicacion} variante="barra" />
 
       {/* En escritorio los filtros se quedan fijos a la izquierda mientras se
           recorre la lista; en móvil van arriba, plegados. */}
       <div className="md:grid md:grid-cols-[17rem_1fr] md:items-start md:gap-8">
         <div className="md:sticky md:top-6">
-          <FiltrosSitios base={`/${provincia.slug}`}
+          <FiltrosSitios conUbicacion={Boolean(ubicacion)} base={`/${provincia.slug}`}
             filtros={filtros}
             especies={especies} />
         </div>

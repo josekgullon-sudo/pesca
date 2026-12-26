@@ -15,12 +15,12 @@
 
 export const NOMBRE = "Mapa de Pesca";
 
-export const LEMA = "Dónde pescar en España, provincia a provincia";
+export const LEMA = "Guía de pesca continental de Andalucía, embalse a embalse";
 
 export const DESCRIPCION =
-  "Embalses y ríos de España con las especies de cada sitio, qué llevar para " +
-  "pescarlas y qué dice la ley de cada una. Con el diario de capturas y el " +
-  "ranking de la comunidad.";
+  "Guía de pesca continental de Andalucía: embalses y ríos con las especies " +
+  "de cada sitio, qué hacer con cada pez según la normativa de especies " +
+  "invasoras, qué llevar para pescarlas y el nivel del agua.";
 
 /** Dominio con esquema y sin barra final. */
 export const URL_BASE = (
@@ -66,7 +66,10 @@ export function metadatosDePagina({
       locale: "es_ES",
       title: titulo,
       description: descripcion,
-      ...(imagen ? { images: [{ url: imagen }] } : {}),
+      // Sin foto propia, la tarjeta de marca (app/opengraph-image.tsx). Al
+      // declarar `openGraph` aquí se pisa el de la raíz, y sin esto la página
+      // se compartía sin imagen.
+      images: [{ url: imagen || "/opengraph-image" }] as { url: string }[],
     },
   } as const;
 }

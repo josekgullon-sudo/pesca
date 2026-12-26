@@ -96,7 +96,7 @@ export default async function PaginaAparejos() {
       />
 
       <nav aria-label="Migas de pan" className="text-sm">
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
       </nav>

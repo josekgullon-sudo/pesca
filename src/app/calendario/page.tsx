@@ -103,7 +103,7 @@ export default async function PaginaCalendario({
     ? elegido.nombre
     : ubicacion
       ? ubicacion.etiqueta
-      : (provinciaPorDefecto?.nombre ?? "España");
+      : (provinciaPorDefecto?.nombre ?? "Andalucía");
 
   // Solo del punto de referencia, no de los 55: una llamada por embalse y por
   // visita sería abusar de un servicio gratuito, y encima para un dato que en

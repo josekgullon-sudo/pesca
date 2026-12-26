@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BandaSitio } from "@/components/BandaSitio";
+import { BuscadorSitios } from "@/components/BuscadorSitios";
 import { FotoEspecie } from "@/components/FotoEspecie";
 import { MapaSitios } from "@/components/MapaSitios";
 import { Portada } from "@/components/Portada";
@@ -30,6 +31,25 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
+
+/**
+ * Sin ubicación no hay «lo más cercano»: se reparte por turnos entre
+ * provincias para que los destacados no salgan todos de la misma.
+ */
+function porTurnos<T extends { provincia: { slug: string } }>(lista: T[]): T[] {
+  const grupos = new Map<string, T[]>();
+  for (const s of lista) {
+    const g = grupos.get(s.provincia.slug) ?? [];
+    g.push(s);
+    grupos.set(s.provincia.slug, g);
+  }
+  const salida: T[] = [];
+  const colas = [...grupos.values()];
+  for (let i = 0; salida.length < lista.length; i++) {
+    for (const cola of colas) if (cola[i]) salida.push(cola[i]);
+  }
+  return salida;
+}
 
 /** Mes actual, para saber qué sitios están en su mejor época. */
 function mesActual() {
@@ -68,7 +88,7 @@ export default async function Home() {
       // cuánto en coche», que también medía desde Dos Hermanas.
       prisma.sitio.findMany({
         where: { provincia: { publicada: true } },
-        orderBy: { tiempoCocheMin: "asc" },
+        orderBy: [{ provincia: { nombre: "asc" } }, { nombre: "asc" }],
         select: {
           slug: true,
           nombre: true,
@@ -82,7 +102,7 @@ export default async function Home() {
           imagenUrl: true,
           imagenAutor: true,
           imagenLicencia: true,
-          provincia: { select: { slug: true } },
+          provincia: { select: { slug: true, nombre: true } },
         },
       }),
       prisma.captura.findMany({
@@ -130,8 +150,18 @@ export default async function Home() {
       ? candidatos
           .map((s) => ({ ...s, distanciaUsuarioKm: distanciaKm(ubicacion, s) }))
           .sort((a, b) => a.distanciaUsuarioKm - b.distanciaUsuarioKm)
-      : candidatos.map((s) => ({ ...s, distanciaUsuarioKm: undefined }))
+      : porTurnos(candidatos).map((s) => ({ ...s, distanciaUsuarioKm: undefined }))
   ).slice(0, 3);
+
+  // Para el buscador de la portada: todo lo publicado, con su provincia.
+  const buscables = sitios.map((s) => ({
+    nombre: s.nombre,
+    municipio: s.municipio,
+    provincia: s.provincia.nombre,
+    ruta: `/${s.provincia.slug}/${s.slug}`,
+  }));
+  const totalSitios = sitios.length;
+  const totalEspecies = await prisma.especie.count();
 
   // Los puntos del mapa de la portada. Se pintan todos, no solo los
   // destacados: el mapa vale precisamente para ver el conjunto.
@@ -164,71 +194,113 @@ export default async function Home() {
       {/* La foto va de fondo y el contenido manda en la altura: con altura fija
           y el texto colocado encima en absoluto, en un móvil estrecho el
           titular crecía hacia arriba y se salía por encima de la cabecera. */}
-      <section className="relative isolate">
-        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-          {/* Si algún sitio tiene ya su foto, la portada la usa; si no, la
-              ilustración. Así la web mejora sola según se van bajando fotos. */}
+      <section className="relative isolate overflow-hidden bg-ribera-950">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          {/* La foto real de uno de los sitios en temporada. Si no hubiera
+              ninguna, la ilustración: la portada nunca queda vacía. */}
           {fotoPortada ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={fotoPortada.imagenUrl ?? ""}
               alt=""
+              width={1600}
+              height={900}
               fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           ) : (
             <Portada className="h-full w-full" />
           )}
-
-          {/* Oscurecido de arriba abajo: abajo para que se lea el texto, arriba
-              para que la cabecera pegajosa no se pierda sobre una foto clara. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
+          {/* Oscurecido para que el texto cumpla contraste (≥ 4,5:1) sobre
+              cualquier foto, más fuerte abajo, donde va el texto. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-ribera-950/95 via-ribera-950/60 to-ribera-950/35" />
         </div>
 
-        {fotoPortada?.imagenAutor && (
-          <p className="absolute top-3 right-4 text-[0.7rem] text-white/55">
-            {fotoPortada.nombre} · {fotoPortada.imagenAutor}
-            {fotoPortada.imagenLicencia && ` · ${fotoPortada.imagenLicencia}`}
+        <div className="contenedor flex min-h-[34rem] flex-col justify-end pt-16 pb-8 sm:min-h-[36rem] md:pb-14 lg:min-h-[40rem]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-ribera-200">
+            {usuario ? `Hola, ${usuario.nombre}` : "Guía de pesca continental · Andalucía"}
           </p>
-        )}
-
-        <div className="contenedor flex min-h-[22rem] flex-col justify-end py-12 sm:min-h-[26rem] md:py-16 lg:min-h-[32rem]">
-          <p className="text-sm font-bold uppercase tracking-widest text-white/85 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
-            {usuario ? `Hola, ${usuario.nombre}` : "Guía de pesca continental"}
-          </p>
-          <h1 className="titulo-hero mt-2 max-w-3xl font-bold text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.5)]">
-            {usuario ? "¿Nos vamos a pescar?" : "Dónde pescar en España"}
+          <h1 className="titulo-hero mt-3 max-w-4xl text-white">
+            {usuario ? "¿Nos vamos a pescar?" : "Dónde pescar en Andalucía"}
           </h1>
 
-          {!usuario && (
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85 [text-shadow:0_1px_6px_rgb(0_0_0/0.5)] md:text-xl">
-              Embalses y ríos con sus especies, qué llevar para pescarlas y qué
-              dice la ley de cada una, provincia por provincia. Se consulta sin
-              cuenta.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl">
+            {totalSitios} embalses y ríos con sus especies, el nivel del agua y
+            qué hacer con cada pez según la normativa de especies invasoras.
+          </p>
+
+          <div className="mt-6">
+            <BuscadorSitios sitios={buscables} />
+          </div>
+
+          {/* Acceso directo a cada provincia: un toque y estás en su listado. */}
+          <nav aria-label="Provincias" className="mt-5">
+            <ul className="flex flex-wrap gap-2">
+              {provincias.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+                  >
+                    {p.nombre}
+                    <span className="cifras text-sm font-normal text-white/75">
+                      {p._count.sitios}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/especies"
+                  className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-semibold text-ribera-900 hover:bg-ribera-50"
+                >
+                  Qué hacer con cada pez →
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          {fotoPortada?.imagenAutor && (
+            <p className="mt-6 text-xs text-white/70">
+              Foto: {fotoPortada.nombre} · {fotoPortada.imagenAutor}
+              {fotoPortada.imagenLicencia && ` · ${fotoPortada.imagenLicencia}`}
             </p>
           )}
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={rutaSitios}
-              className="inline-flex min-h-touch items-center justify-center rounded-xl bg-acento px-8 text-lg font-bold text-acento-texto shadow-elevada hover:brightness-110"
-            >
-              Ver dónde ir
-            </Link>
-            <Link
-              href={usuario ? "/capturas/nueva" : "/ranking"}
-              className="inline-flex min-h-touch items-center justify-center rounded-xl border-2 border-white/40 bg-white/10 px-8 text-lg font-bold text-white backdrop-blur-sm hover:bg-white/20"
-            >
-              {usuario ? "Registrar captura" : "Ver el ranking"}
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* --- De dónde sale quien mira. Va pegado a la portada y no enterrado
-          más abajo: es lo que convierte una lista genérica de embalses en «lo
-          que tengo yo a mano», y si no se ve, no se usa. --- */}
-      <div className="contenedor pt-6">
+      {/* Lo que tiene cada ficha, en tres líneas. Es lo que distingue esta guía
+          de un listado de embalses. */}
+      <section aria-label="Qué encontrarás" className="border-b border-borde bg-fondo-elevado">
+        <ul className="contenedor grid gap-px py-0 sm:grid-cols-3">
+          <li className="flex gap-3 py-4 sm:py-6">
+            <span aria-hidden className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ambar-fondo font-bold text-ambar-texto">!</span>
+            <p className="leading-snug">
+              <strong className="block">Qué hacer con el pez</strong>
+              <span className="text-texto-suave">Devolver, sacrificar o área delimitada, sitio a sitio.</span>
+            </p>
+          </li>
+          <li className="flex gap-3 py-4 sm:py-6">
+            <span aria-hidden className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-agua-100 font-bold text-agua-800">%</span>
+            <p className="leading-snug">
+              <strong className="block">Nivel del agua con fecha</strong>
+              <span className="text-texto-suave">Del boletín hidrológico, con el día en que se midió.</span>
+            </p>
+          </li>
+          <li className="flex gap-3 py-4 sm:py-6">
+            <span aria-hidden className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-verde-fondo font-bold text-verde-texto">✓</span>
+            <p className="leading-snug">
+              <strong className="block">{totalEspecies} especies, con foto</strong>
+              <span className="text-texto-suave">Para identificarlas antes de decidir.</span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      {/* --- De dónde sale quien mira: con eso se ordenan las fichas por
+          cercanía. Voluntario: sin él no se enseñan distancias. --- */}
+      <div className="contenedor pt-8">
         <SelectorUbicacion actual={ubicacion} variante="barra" />
       </div>
 
@@ -253,9 +325,11 @@ export default async function Home() {
               <li key={p.slug}>
                 <Link
                   href={`/${p.slug}`}
-                  className="tarjeta tarjeta-enlace group flex h-full flex-col overflow-hidden"
+                  className="tarjeta tarjeta-enlace group flex h-full min-h-28 flex-row overflow-hidden sm:flex-col"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden">
+                  {/* En el móvil, foto a la izquierda y texto al lado: cinco
+                      tarjetas a pantalla completa eran 2.400 px de scroll. */}
+                  <div className="relative w-28 shrink-0 overflow-hidden sm:aspect-[16/9] sm:w-auto">
                     <BandaSitio
                       tipo="embalse"
                       imagenUrl={p.imagenUrl}
@@ -268,8 +342,8 @@ export default async function Home() {
                       className="foto-zoom absolute inset-0 h-full w-full"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-xl font-bold leading-tight">
+                  <div className="flex flex-1 flex-col justify-center p-4 sm:justify-start sm:p-6">
+                  <h3 className="text-xl font-semibold leading-tight">
                     Pescar en {p.nombre}
                   </h3>
                   <p className="mt-1 text-sm font-semibold text-acento">
@@ -280,14 +354,14 @@ export default async function Home() {
                   </p>
                   {p.descripcion && (
                     <p
-                      className={`mt-3 leading-relaxed text-texto-suave ${
+                      className={`mt-3 hidden leading-relaxed text-texto-suave sm:block ${
                         provincias.length > 1 ? "line-clamp-4" : ""
                       }`}
                     >
                       {p.descripcion}
                     </p>
                   )}
-                  <span className="mt-4 font-semibold text-acento underline underline-offset-4">
+                  <span className="mt-4 hidden font-semibold text-acento underline underline-offset-4 sm:inline">
                     Ver los sitios de {p.nombre}
                   </span>
                   </div>
@@ -314,7 +388,7 @@ export default async function Home() {
               {rutaSitios !== "/" && (
                 <Link
                   href={`${rutaSitios}/mapa`}
-                  className="font-semibold text-acento underline underline-offset-4"
+                  className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-4"
                 >
                   Abrir el mapa completo
                 </Link>
@@ -353,7 +427,7 @@ export default async function Home() {
               </div>
               <Link
                 href={rutaSitios}
-                className="font-semibold text-acento underline underline-offset-4"
+                className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-4"
               >
                 Verlos todos
               </Link>
@@ -387,21 +461,15 @@ export default async function Home() {
                         </p>
                       </div>
                     </div>
-                    <p className="p-4 font-bold tabular-nums text-acento">
-                      {s.distanciaUsuarioKm !== undefined ? (
-                        <>
-                          A aprox.{" "}
-                          {formatearTiempo(
-                            tiempoEnCocheAprox(s.distanciaUsuarioKm),
-                          )}{" "}
-                          <span className="font-normal text-texto-suave">
-                            ({formatearKm(s.distanciaUsuarioKm)} en línea recta)
-                          </span>
-                        </>
-                      ) : (
-                        <>A {s.tiempoCocheMin} min en coche</>
-                      )}
-                    </p>
+                    {s.distanciaUsuarioKm !== undefined && (
+                      <p className="px-4 pb-4 font-bold tabular-nums text-acento">
+                        A aprox.{" "}
+                        {formatearTiempo(tiempoEnCocheAprox(s.distanciaUsuarioKm))}{" "}
+                        <span className="font-normal text-texto-suave">
+                          ({formatearKm(s.distanciaUsuarioKm)} en línea recta)
+                        </span>
+                      </p>
+                    )}
                   </Link>
                 </li>
               ))}
@@ -426,7 +494,7 @@ export default async function Home() {
               </div>
               <Link
                 href="/capturas"
-                className="font-semibold text-acento underline underline-offset-4"
+                className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-4"
               >
                 Ver el ranking
               </Link>
@@ -480,7 +548,7 @@ export default async function Home() {
               </div>
               <Link
                 href="/blog"
-                className="font-semibold text-acento underline underline-offset-4"
+                className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-4"
               >
                 Ver el blog
               </Link>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Public_Sans } from "next/font/google";
 import Link from "next/link";
 import { Analitica } from "@/components/Analitica";
 import { Anuncios } from "@/components/Anuncios";
@@ -16,9 +17,22 @@ import { rutaDeSitios } from "@/lib/provincias";
 import { schemaWebSite } from "@/lib/schema";
 import "./globals.css";
 
-// No usamos fuentes web a propósito: la app se abre sin cobertura y con una
-// pila de fuentes del sistema el texto aparece al instante y sin descargas.
-// Además así el build del VPS no depende de que Google Fonts responda.
+// Fuentes propias, servidas desde nuestro dominio por next/font: se descargan
+// en el build y no hay peticiones a Google en el navegador. Fraunces (serif de
+// guía de campo) para titulares y Public Sans para el texto y las cifras, con
+// `tabular-nums` en los datos. `display: swap` y el ajuste de métricas de
+// next/font evitan el salto de texto (CLS) mientras cargan.
+const fuenteTitulares = Fraunces({
+  subsets: ["latin"],
+  variable: "--fuente-titulares",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
+});
+const fuenteTexto = Public_Sans({
+  subsets: ["latin"],
+  variable: "--fuente-texto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   // Sin esto, las URLs de Open Graph y las canónicas salen relativas y ni
@@ -62,7 +76,7 @@ export default async function RootLayout({
   const preguntarCookies = hayQuePreguntar();
 
   return (
-    <html lang="es">
+    <html lang="es" className={`${fuenteTitulares.variable} ${fuenteTexto.variable}`}>
       <body className="antialiased">
         <DatosEstructurados schema={schemaWebSite()} />
         <Analitica />
@@ -83,7 +97,7 @@ export default async function RootLayout({
             <div className="contenedor">
               <div className="grid gap-8 lg:grid-cols-[minmax(0,42rem)_1fr]">
                 <div>
-                  <p className="text-lg font-bold tracking-tight">{NOMBRE}</p>
+                  <p className="font-titulares text-2xl font-semibold tracking-tight">{NOMBRE}</p>
                   <p className="mt-1 text-texto-suave">{LEMA}</p>
                   <div className="mt-4">
                     <AvisoLegal />
@@ -98,34 +112,34 @@ export default async function RootLayout({
                     <p className="text-sm font-bold uppercase tracking-wide text-texto-suave">
                       La guía
                     </p>
-                    <ul className="mt-2 space-y-1.5">
+                    <ul className="mt-2">
                       <li>
-                        <Link href={rutaSitios} className="hover:text-acento">
+                        <Link href={rutaSitios} className="enlace-pie">
                           Dónde pescar
                         </Link>
                       </li>
                       <li>
-                        <Link href="/calendario" className="hover:text-acento">
+                        <Link href="/calendario" className="enlace-pie">
                           Calendario solunar
                         </Link>
                       </li>
                       <li>
-                        <Link href="/especies" className="hover:text-acento">
+                        <Link href="/especies" className="enlace-pie">
                           Especies
                         </Link>
                       </li>
                       <li>
-                        <Link href="/ranking" className="hover:text-acento">
+                        <Link href="/ranking" className="enlace-pie">
                           Ranking
                         </Link>
                       </li>
                       <li>
-                        <Link href="/capturas" className="hover:text-acento">
+                        <Link href="/capturas" className="enlace-pie">
                           Capturas
                         </Link>
                       </li>
                       <li>
-                        <Link href="/blog" className="hover:text-acento">
+                        <Link href="/blog" className="enlace-pie">
                           Blog
                         </Link>
                       </li>
@@ -136,19 +150,19 @@ export default async function RootLayout({
                     <p className="text-sm font-bold uppercase tracking-wide text-texto-suave">
                       Legal
                     </p>
-                    <ul className="mt-2 space-y-1.5">
+                    <ul className="mt-2">
                       <li>
-                        <Link href="/normas" className="hover:text-acento">
+                        <Link href="/normas" className="enlace-pie">
                           Normas de uso
                         </Link>
                       </li>
                       <li>
-                        <Link href="/aviso-legal" className="hover:text-acento">
+                        <Link href="/aviso-legal" className="enlace-pie">
                           Aviso legal y privacidad
                         </Link>
                       </li>
                       <li>
-                        <Link href="/creditos-fotos" className="hover:text-acento">
+                        <Link href="/creditos-fotos" className="enlace-pie">
                           Créditos de las fotos
                         </Link>
                       </li>

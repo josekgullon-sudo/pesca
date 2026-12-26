@@ -39,6 +39,9 @@ export default async function PaginaMapaGeneral({
 }) {
   const filtros = leerFiltros(await searchParams);
   const ubicacion = await ubicacionActual();
+  // Sin ubicación del visitante no hay desde dónde medir «a cuánto en coche»:
+  // el filtro se ignora en vez de medir desde un punto fijo.
+  if (!ubicacion) filtros.tiempo = undefined;
 
   const [publicadas, sitios, especies] = await Promise.all([
     prisma.provincia.findMany({
@@ -54,7 +57,9 @@ export default async function PaginaMapaGeneral({
         tiempoAparte: Boolean(ubicacion),
         soloPublicadas: true,
       }),
-      orderBy: { tiempoCocheMin: "asc" },
+      // Sin ubicación, orden alfabético por provincia y nombre: ordenar por
+      // minutos desde un punto fijo favorecía siempre lo cercano a Sevilla.
+      orderBy: [{ provincia: { nombre: "asc" } }, { nombre: "asc" }],
       select: {
         slug: true,
         nombre: true,
@@ -120,7 +125,7 @@ export default async function PaginaMapaGeneral({
 
       <div className="md:grid md:grid-cols-[17rem_1fr] md:items-start md:gap-8">
         <div className="order-2 mt-6 md:order-1 md:mt-0 md:sticky md:top-6">
-          <FiltrosSitios
+          <FiltrosSitios conUbicacion={Boolean(ubicacion)}
             base="/mapa"
             filtros={filtros}
             especies={especies}

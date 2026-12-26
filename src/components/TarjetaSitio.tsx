@@ -105,30 +105,20 @@ export function TarjetaSitio({
                 {nombreProvincia && ` · ${nombreProvincia}`}
               </p>
             </div>
-            {/* Si el visitante ha dicho de dónde sale, manda su tiempo. El de
-                Dos Hermanas solo tiene sentido para quien vive allí. */}
-            <p className="shrink-0 rounded-lg bg-black/45 px-2.5 py-1 text-right backdrop-blur-sm">
-              {sitio.distanciaUsuarioKm !== undefined ? (
-                <>
-                  <span className="block font-bold tabular-nums text-white">
-                    aprox.{" "}
-                    {formatearTiempo(tiempoEnCocheAprox(sitio.distanciaUsuarioKm))}
-                  </span>
-                  <span className="block text-xs tabular-nums text-white/75">
-                    {formatearKm(sitio.distanciaUsuarioKm)} en línea recta
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="block font-bold tabular-nums text-white">
-                    {sitio.tiempoCocheMin} min
-                  </span>
-                  <span className="block text-xs tabular-nums text-white/75">
-                    {sitio.distanciaDesdeDosHermanasKm} km
-                  </span>
-                </>
-              )}
-            </p>
+            {/* La distancia solo cuando el visitante ha dicho de dónde sale.
+                Medida desde un punto fijo (antes, Dos Hermanas) no le sirve
+                a nadie que no viva allí. */}
+            {sitio.distanciaUsuarioKm !== undefined && (
+              <p className="shrink-0 rounded-lg bg-black/45 px-2.5 py-1 text-right backdrop-blur-sm">
+                <span className="block font-bold tabular-nums text-white">
+                  aprox.{" "}
+                  {formatearTiempo(tiempoEnCocheAprox(sitio.distanciaUsuarioKm))}
+                </span>
+                <span className="block text-xs tabular-nums text-white/75">
+                  {formatearKm(sitio.distanciaUsuarioKm)} en línea recta
+                </span>
+              </p>
+            )}
           </div>
         </div>
 

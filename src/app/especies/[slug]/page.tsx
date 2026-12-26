@@ -135,7 +135,7 @@ export default async function FichaEspecie({
         aria-label="Migas de pan"
         className="mb-4 flex flex-wrap items-center gap-x-2 text-sm"
       >
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
         <span aria-hidden className="text-texto-suave">
@@ -143,7 +143,7 @@ export default async function FichaEspecie({
         </span>
         <Link
           href="/especies"
-          className="font-semibold text-acento underline underline-offset-2"
+          className="inline-flex min-h-11 min-w-11 items-center font-semibold text-acento underline underline-offset-2"
         >
           Especies
         </Link>
@@ -261,8 +261,7 @@ export default async function FichaEspecie({
                               {se.sitio.nombre}
                             </h3>
                             <p className="text-sm text-texto-suave">
-                              {ETIQUETA_TIPO_SITIO[se.sitio.tipo as TipoSitio]}{" "}
-                              · a {se.sitio.tiempoCocheMin} min
+                              {ETIQUETA_TIPO_SITIO[se.sitio.tipo as TipoSitio]}
                             </p>
                           </div>
                           <BarraAbundancia valor={se.abundancia} />

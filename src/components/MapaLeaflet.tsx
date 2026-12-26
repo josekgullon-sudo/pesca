@@ -39,13 +39,17 @@ function icono(sitio: SitioMapa) {
 
   return L.divIcon({
     className: "",
+    // La chincheta se ve de 22 px, pero la zona que se toca mide 44×44 (la
+    // mínima para un dedo, y más con las manos mojadas): el resto es
+    // transparente y rodea la chincheta.
     html: `<span style="
+      position:absolute;left:11px;top:11px;
       display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;
       transform:rotate(-45deg);background:${color};
       border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)"></span>`,
-    iconSize: [22, 22],
-    iconAnchor: [11, 22],
-    popupAnchor: [0, -20],
+    iconSize: [44, 44],
+    iconAnchor: [22, 33],
+    popupAnchor: [0, -28],
   });
 }
 
@@ -94,11 +98,13 @@ export default function MapaLeaflet({ sitios }: { sitios: SitioMapa[] }) {
             <span className="block text-sm">
               {ETIQUETA_TIPO_SITIO[s.tipo as TipoSitio]} · {s.municipio}
             </span>
-            <span className="block text-sm">
-              {s.tiempoUsuarioMin !== undefined
-                ? `A aprox. ${formatearTiempo(s.tiempoUsuarioMin)} en coche`
-                : `A ${s.tiempoCocheMin} min en coche`}
-            </span>
+            {/* El tiempo solo si quien mira ha dicho de dónde sale: medido
+                desde un punto fijo no le sirve a nadie más. */}
+            {s.tiempoUsuarioMin !== undefined && (
+              <span className="block text-sm tabular-nums">
+                A aprox. {formatearTiempo(s.tiempoUsuarioMin)} en coche
+              </span>
+            )}
             {s.avisoGrave && (
               <span className="mt-1 block text-sm font-bold text-[#b3261e]">
                 ⚠ Aviso sanitario grave
@@ -106,7 +112,7 @@ export default function MapaLeaflet({ sitios }: { sitios: SitioMapa[] }) {
             )}
             <a
               href={`/${s.provincia}/${s.slug}`}
-              className="mt-2 inline-block font-bold underline"
+              className="mt-1 inline-flex min-h-11 items-center font-bold underline"
             >
               Ver la ficha
             </a>

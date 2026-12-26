@@ -6,6 +6,7 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { articulo, articulosRelacionados, imagenDe } from "@/lib/blog";
 import { formatearFecha } from "@/lib/formato";
 import { Markdown } from "@/lib/markdown";
+import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { metadatosDePagina, NOMBRE, urlAbsoluta } from "@/lib/marca";
 import { schemaMigas } from "@/lib/schema";
 
@@ -72,7 +73,7 @@ export default async function FichaArticulo({
           aria-label="Migas de pan"
           className="mb-6 flex flex-wrap items-center gap-x-2 text-sm"
         >
-          <Link href="/" className="text-texto-suave underline underline-offset-2">
+          <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
             Inicio
           </Link>
           <span aria-hidden className="text-texto-suave">
@@ -80,7 +81,7 @@ export default async function FichaArticulo({
           </span>
           <Link
             href="/blog"
-            className="font-semibold text-acento underline underline-offset-2"
+            className="inline-flex min-h-11 min-w-11 items-center font-semibold text-acento underline underline-offset-2"
           >
             Blog
           </Link>
@@ -93,7 +94,7 @@ export default async function FichaArticulo({
                 Pesca en {a.provincia.nombre}
               </Link>
             ) : (
-              "Toda España"
+              "Toda Andalucía"
             )}
             {a.publicadaEl && ` · ${formatearFecha(a.publicadaEl)}`}
           </p>
@@ -137,6 +138,8 @@ export default async function FichaArticulo({
         </header>
 
         <Markdown>{a.contenido}</Markdown>
+
+        <HuecoAnuncio lugar="articulo" />
 
         {/* Todo artículo que roce la normativa acaba en el mismo sitio: lo que
             manda es el boletín, no nosotros. */}

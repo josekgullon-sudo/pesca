@@ -61,7 +61,7 @@ export async function DondeEstaCadaEspecie({ ambito = {} }: { ambito?: Ambito })
                     <li key={s.slug}>
                       <Link
                         href={`/${s.provincia}/${s.slug}`}
-                        className="flex items-center gap-3 p-3 hover:bg-chip-fondo"
+                        className="flex min-h-11 items-center gap-3 p-3 hover:bg-chip-fondo"
                       >
                         <span className="w-6 shrink-0 text-center font-bold tabular-nums text-texto-suave">
                           {i + 1}
@@ -76,9 +76,6 @@ export async function DondeEstaCadaEspecie({ ambito = {} }: { ambito?: Ambito })
                             ] ?? s.probabilidadCaptura}
                             {s.mejorTecnica && ` · a ${s.mejorTecnica}`}
                           </span>
-                        </span>
-                        <span className="shrink-0 text-sm font-semibold tabular-nums text-texto-suave">
-                          {s.tiempoCocheMin} min
                         </span>
                       </Link>
                     </li>

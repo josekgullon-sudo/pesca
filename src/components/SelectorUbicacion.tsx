@@ -160,14 +160,14 @@ export function SelectorUbicacion({
             <button
               type="button"
               onClick={() => setAbierto(true)}
-              className="font-semibold text-acento underline underline-offset-2"
+              className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-2"
             >
               Cambiar
             </button>
             <button
               type="button"
               onClick={borrar}
-              className="text-texto-suave underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-texto-suave underline underline-offset-2"
             >
               Quitar
             </button>
@@ -176,7 +176,7 @@ export function SelectorUbicacion({
           <button
             type="button"
             onClick={() => setAbierto(true)}
-            className="font-semibold text-acento underline underline-offset-2"
+            className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-2"
           >
             📍 Pon tu código postal y verás cuánto tardas
           </button>
@@ -193,7 +193,7 @@ export function SelectorUbicacion({
           type="button"
           onClick={() => setAbierto(false)}
           aria-label="Cerrar"
-          className="text-texto-suave hover:text-texto"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center text-texto-suave hover:text-texto"
         >
           ✕
         </button>

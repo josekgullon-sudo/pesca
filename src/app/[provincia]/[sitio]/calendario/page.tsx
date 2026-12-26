@@ -51,6 +51,7 @@ export async function generateMetadata({
       `Salida y puesta de sol y de luna, fase lunar y periodos solunares en ${s.nombre}. ` +
       "Los mejores días del mes y a qué hora salir.",
     ruta: `/${provincia}/${sitio}/calendario`,
+    imagen: `/${provincia}/opengraph-image`,
   });
 
   return s.provincia.publicada
@@ -97,17 +98,17 @@ export default async function CalendarioSitio({
       />
 
       <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-x-2 text-sm">
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
         <span aria-hidden className="text-texto-suave">›</span>
-        <Link href={`/${provincia.slug}`} className="text-texto-suave underline underline-offset-2">
+        <Link href={`/${provincia.slug}`} className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           {provincia.nombre}
         </Link>
         <span aria-hidden className="text-texto-suave">›</span>
         <Link
           href={`/${provincia.slug}/${sitio.slug}`}
-          className="font-semibold text-acento underline underline-offset-2"
+          className="inline-flex min-h-11 min-w-11 items-center font-semibold text-acento underline underline-offset-2"
         >
           {sitio.nombre}
         </Link>

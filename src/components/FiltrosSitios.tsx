@@ -75,9 +75,16 @@ export function FiltrosSitios({
   filtros,
   especies,
   provincias,
+  conUbicacion = false,
 }: {
   base: string;
   filtros: Filtros;
+  /**
+   * El filtro de «a cuánto en coche» solo tiene sentido si el visitante ha
+   * dicho de dónde sale. Sin eso se medía desde un punto fijo que no era el
+   * suyo, así que el grupo no se pinta.
+   */
+  conUbicacion?: boolean;
   especies: { slug: string; nombreComun: string }[];
   /**
    * Solo lo pasa el listado común de `/sitios`. Dentro de una provincia la
@@ -113,7 +120,9 @@ export function FiltrosSitios({
       </summary>
 
       <div className="space-y-4 border-t border-borde p-4 md:border-t-0">
-      {GRUPOS_FILTRO.map((grupo) => (
+      {GRUPOS_FILTRO.filter(
+        (grupo) => conUbicacion || !grupo.opciones.some((o) => o.clave === "tiempo"),
+      ).map((grupo) => (
         <fieldset key={grupo.titulo}>
           <legend className="mb-2 text-sm font-bold text-texto-suave uppercase tracking-wide">
             {grupo.titulo}

@@ -19,10 +19,10 @@ export async function Cabecera() {
       <div className="contenedor flex items-center justify-between gap-6 py-3">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 text-cabecera-texto"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 text-cabecera-texto"
         >
           <Marca className="h-8 w-8 text-ribera-300" />
-          <span className="text-xl font-bold tracking-tight md:text-2xl">
+          <span className="font-titulares text-xl font-semibold tracking-tight md:text-2xl">
             {NOMBRE}
           </span>
         </Link>

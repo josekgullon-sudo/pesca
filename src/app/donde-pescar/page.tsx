@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { FiltrosSitios } from "@/components/FiltrosSitios";
+import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { SelectorUbicacion } from "@/components/SelectorUbicacion";
 import { TarjetaSitio } from "@/components/TarjetaSitio";
 import { AVISO_ABUNDANCIAS_ESTIMADAS } from "@/lib/avisos";
@@ -34,14 +35,43 @@ import { ubicacionActual } from "@/lib/ubicacion-servidor";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  return metadatosDePagina({
-    titulo: "Dónde pescar: todos los embalses y ríos de la guía",
+/** Fichas por página. Con todas a la vez eran 474 KB de HTML y 17.650 px de
+ * scroll en un iPhone; de doce en doce se recorre cómodo y pesa un tercio. */
+const POR_PAGINA = 12;
+
+function numeroPagina(valor: string | string[] | undefined): number {
+  const n = Number(Array.isArray(valor) ? valor[0] : valor);
+  return Number.isInteger(n) && n > 1 ? n : 1;
+}
+
+function textoBusqueda(valor: string | string[] | undefined): string {
+  return (Array.isArray(valor) ? valor[0] : valor)?.trim().slice(0, 60) ?? "";
+}
+
+function normalizar(texto: string) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<ParamsBusqueda>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const pagina = numeroPagina(params.pagina);
+  const base = metadatosDePagina({
+    titulo:
+      pagina > 1
+        ? `Dónde pescar en Andalucía: embalses y ríos (página ${pagina})`
+        : "Dónde pescar en Andalucía: todos los embalses y ríos de la guía",
     descripcion:
-      "Listado completo de embalses, ríos y canales con especies, acceso, " +
-      "nivel del agua y a cuánto están en coche.",
-    ruta: "/donde-pescar",
+      "Listado completo de embalses, ríos y canales de Andalucía con sus " +
+      "especies, el acceso, el nivel del agua y qué hacer con cada pez.",
+    // Cada página del listado es canónica de sí misma; los filtros y la
+    // búsqueda no (canónica a la limpia, y sus enlaces van con nofollow).
+    ruta: pagina > 1 ? `/donde-pescar?pagina=${pagina}` : "/donde-pescar",
   });
+  return base;
 }
 
 export default async function PaginaSitios({
@@ -49,8 +79,14 @@ export default async function PaginaSitios({
 }: {
   searchParams: Promise<ParamsBusqueda>;
 }) {
-  const filtros = leerFiltros(await searchParams);
+  const params = await searchParams;
+  const filtros = leerFiltros(params);
+  const q = textoBusqueda(params.q);
+  const paginaPedida = numeroPagina(params.pagina);
   const ubicacion = await ubicacionActual();
+  // Sin ubicación del visitante no hay desde dónde medir «a cuánto en coche»:
+  // el filtro se ignora en vez de medir desde un punto fijo.
+  if (!ubicacion) filtros.tiempo = undefined;
 
   const publicadas = await prisma.provincia.findMany({
     where: { publicada: true },
@@ -68,7 +104,9 @@ export default async function PaginaSitios({
         tiempoAparte: Boolean(ubicacion),
         soloPublicadas: true,
       }),
-      orderBy: { tiempoCocheMin: "asc" },
+      // Sin ubicación, orden alfabético por provincia y nombre: ordenar por
+      // minutos desde un punto fijo favorecía siempre lo cercano a Sevilla.
+      orderBy: [{ provincia: { nombre: "asc" } }, { nombre: "asc" }],
       select: {
         slug: true,
         nombre: true,
@@ -107,7 +145,7 @@ export default async function PaginaSitios({
 
   // Igual que en la provincia: con ubicación manda la distancia a su punto, y
   // el filtro de tiempo se aplica aquí. Ver `construirWhere`.
-  const sitios = ubicacion
+  const ordenados = ubicacion
     ? sitiosBrutos
         .map((s) => {
           const distanciaUsuarioKm = distanciaKm(ubicacion, s);
@@ -121,6 +159,27 @@ export default async function PaginaSitios({
         .sort((a, b) => a.distanciaUsuarioKm - b.distanciaUsuarioKm)
     : sitiosBrutos;
 
+  // La búsqueda de la portada (sin JavaScript llega aquí como ?q=).
+  const partes = normalizar(q).split(/\s+/).filter(Boolean);
+  const todos = partes.length
+    ? ordenados.filter((s) => {
+        const clave = normalizar(`${s.nombre} ${s.municipio} ${s.provincia.nombre}`);
+        return partes.every((p) => clave.includes(p));
+      })
+    : ordenados;
+
+  const totalPaginas = Math.max(1, Math.ceil(todos.length / POR_PAGINA));
+  const pagina = Math.min(paginaPedida, totalPaginas);
+  const sitios = todos.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+  const conParametros = hayFiltros(filtros) || q !== "";
+  const urlPagina = (n: number) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(filtros)) if (v !== undefined && v !== "") p.set(k, String(v));
+    if (q) p.set("q", q);
+    if (n > 1) p.set("pagina", String(n));
+    const c = p.toString();
+    return c ? `/donde-pescar?${c}` : "/donde-pescar";
+  };
   return (
     <div className="contenedor space-y-6 py-10 md:py-14">
       <DatosEstructurados
@@ -131,18 +190,18 @@ export default async function PaginaSitios({
       />
 
       <nav aria-label="Migas de pan" className="text-sm">
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
       </nav>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="titulo-pagina font-bold">Dónde pescar</h1>
+          <h1 className="titulo-pagina font-bold">Dónde pescar en Andalucía</h1>
           <p className="mt-1 text-lg text-texto-suave">
             {publicadas.length === 1
-              ? "Embalses y ríos de la guía, del más cercano al más lejano."
-              : `Embalses y ríos de ${publicadas.length} provincias, del más cercano al más lejano.`}
+              ? "Embalses y ríos de la guía de Andalucía."
+              : `Embalses y ríos de ${publicadas.length} provincias andaluzas. Di de dónde sales y se ordenan por cercanía.`}
           </p>
         </div>
         <Link
@@ -157,7 +216,7 @@ export default async function PaginaSitios({
 
       <div className="md:grid md:grid-cols-[17rem_1fr] md:items-start md:gap-8">
         <div className="md:sticky md:top-6">
-          <FiltrosSitios
+          <FiltrosSitios conUbicacion={Boolean(ubicacion)}
             base="/donde-pescar"
             filtros={filtros}
             especies={especies}
@@ -168,8 +227,14 @@ export default async function PaginaSitios({
         <div className="mt-6 md:mt-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="font-semibold text-texto-suave">
-              {sitios.length === 1 ? "1 sitio" : `${sitios.length} sitios`}
+              <span className="cifras">
+                {todos.length === 1 ? "1 sitio" : `${todos.length} sitios`}
+              </span>
+              {q && <> con «{q}»</>}
               {ubicacion && ", del más cercano al más lejano"}
+              {totalPaginas > 1 && (
+                <span className="cifras"> · página {pagina} de {totalPaginas}</span>
+              )}
             </p>
             {ubicacion && (
               <p className="text-sm text-texto-suave">
@@ -178,10 +243,10 @@ export default async function PaginaSitios({
             )}
           </div>
 
-          {sitios.length === 0 ? (
+          {todos.length === 0 ? (
             <p className="tarjeta p-4 leading-relaxed">
               No hay ningún sitio que cumpla eso.{" "}
-              {hayFiltros(filtros) && (
+              {conParametros && (
                 <Link
                   href="/donde-pescar"
                   className="font-semibold text-acento underline underline-offset-2"
@@ -208,6 +273,53 @@ export default async function PaginaSitios({
               ))}
             </ul>
           )}
+
+          {totalPaginas > 1 && (
+            <nav aria-label="Páginas del listado" className="mt-8">
+              <ul className="flex flex-wrap items-center justify-center gap-2">
+                {pagina > 1 && (
+                  <li>
+                    <Link
+                      href={urlPagina(pagina - 1)}
+                      rel={conParametros ? "nofollow prev" : "prev"}
+                      className="inline-flex min-h-touch items-center rounded-xl border-2 border-borde bg-fondo-elevado px-4 font-semibold hover:border-acento"
+                    >
+                      ← Anterior
+                    </Link>
+                  </li>
+                )}
+                {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((n) => (
+                  <li key={n}>
+                    <Link
+                      href={urlPagina(n)}
+                      rel={conParametros ? "nofollow" : undefined}
+                      aria-current={n === pagina ? "page" : undefined}
+                      className={`cifras inline-flex min-h-touch min-w-touch items-center justify-center rounded-xl border-2 px-3 font-semibold ${
+                        n === pagina
+                          ? "border-acento bg-acento text-acento-texto"
+                          : "border-borde bg-fondo-elevado hover:border-acento"
+                      }`}
+                    >
+                      {n}
+                    </Link>
+                  </li>
+                ))}
+                {pagina < totalPaginas && (
+                  <li>
+                    <Link
+                      href={urlPagina(pagina + 1)}
+                      rel={conParametros ? "nofollow next" : "next"}
+                      className="inline-flex min-h-touch items-center rounded-xl border-2 border-borde bg-fondo-elevado px-4 font-semibold hover:border-acento"
+                    >
+                      Siguiente →
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          )}
+
+          <HuecoAnuncio lugar="listado" />
 
           {/* Las normas cambian de una provincia a otra, y aquí salen
               mezcladas. El sitio donde eso se explica bien es la página de

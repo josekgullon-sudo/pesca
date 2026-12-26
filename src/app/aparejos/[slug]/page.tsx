@@ -121,13 +121,13 @@ export default async function PaginaAparejo({
       />
 
       <nav aria-label="Migas de pan" className="text-sm">
-        <Link href="/" className="text-texto-suave underline underline-offset-2">
+        <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
         {" · "}
         <Link
           href="/aparejos"
-          className="text-texto-suave underline underline-offset-2"
+          className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2"
         >
           Señuelos y cebos
         </Link>

@@ -96,13 +96,13 @@ export function EditorArticulo({
           />
         </Campo>
 
-        <Campo etiqueta="Provincia" ayuda="Déjalo en blanco si el artículo vale para toda España.">
+        <Campo etiqueta="Provincia" ayuda="Déjalo en blanco si el artículo vale para toda Andalucía.">
           <select
             name="provinciaId"
             defaultValue={articulo?.provinciaId ?? ""}
             className="min-h-touch w-full rounded-xl border-2 border-borde bg-fondo-elevado px-4"
           >
-            <option value="">Toda España</option>
+            <option value="">Toda Andalucía</option>
             {provincias.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.nombre}

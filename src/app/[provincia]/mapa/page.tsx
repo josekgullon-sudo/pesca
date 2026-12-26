@@ -35,6 +35,7 @@ export async function generateMetadata({
     titulo: `Mapa de pesca de ${p?.nombre ?? "la provincia"}`,
     descripcion: `Dónde están los embalses y ríos de ${p?.nombre ?? "la provincia"} para pescar.`,
     ruta: `/${provincia}/mapa`,
+    imagen: `/${provincia}/opengraph-image`,
   });
 
   // Una provincia sin publicar solo la ve un administrador. Ver page.tsx.
@@ -52,6 +53,9 @@ export default async function PaginaMapa({
   const provincia = await cargarProvincia(slugProvincia);
   const filtros = leerFiltros(await searchParams);
   const ubicacion = await ubicacionActual();
+  // Sin ubicación del visitante no hay desde dónde medir «a cuánto en coche»:
+  // el filtro se ignora en vez de medir desde un punto fijo.
+  if (!ubicacion) filtros.tiempo = undefined;
 
   const [sitios, especies] = await Promise.all([
     prisma.sitio.findMany({
@@ -59,7 +63,9 @@ export default async function PaginaMapa({
         ...construirWhere(filtros, { tiempoAparte: Boolean(ubicacion) }),
         provinciaId: provincia.id,
       },
-      orderBy: { tiempoCocheMin: "asc" },
+      // Sin ubicación, orden alfabético por provincia y nombre: ordenar por
+      // minutos desde un punto fijo favorecía siempre lo cercano a Sevilla.
+      orderBy: [{ provincia: { nombre: "asc" } }, { nombre: "asc" }],
       select: {
         slug: true,
         nombre: true,
@@ -132,7 +138,7 @@ export default async function PaginaMapa({
 
       <div className="md:grid md:grid-cols-[17rem_1fr] md:items-start md:gap-8">
         <div className="order-2 mt-6 md:order-1 md:mt-0 md:sticky md:top-6">
-          <FiltrosSitios
+          <FiltrosSitios conUbicacion={Boolean(ubicacion)}
             base={`/${provincia.slug}/mapa`}
             filtros={filtros}
             especies={especies}

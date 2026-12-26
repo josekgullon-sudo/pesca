@@ -21,7 +21,7 @@ export default async function NuevaCaptura({
       // existen en la base de datos pero no tienen página: dejar registrar una
       // captura en uno de ellos crearía una ficha que enlaza a un 404.
       where: { provincia: { publicada: true } },
-      orderBy: { tiempoCocheMin: "asc" },
+      orderBy: { nombre: "asc" },
       select: {
         id: true,
         slug: true,

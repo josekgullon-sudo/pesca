@@ -3,6 +3,8 @@ import Link from "next/link";
 import { articulosPublicados, imagenDe } from "@/lib/blog";
 import { formatearFecha } from "@/lib/formato";
 import { metadatosDePagina } from "@/lib/marca";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { schemaMigas } from "@/lib/schema";
 
 export const metadata: Metadata = metadatosDePagina({
   titulo: "Blog de pesca: licencias, normativa y consejos",
@@ -19,6 +21,12 @@ export default async function PaginaBlog() {
 
   return (
     <div className="contenedor py-10 md:py-14">
+      <DatosEstructurados
+        schema={schemaMigas([
+          { nombre: "Inicio", ruta: "/" },
+          { nombre: "Blog", ruta: "/blog" },
+        ])}
+      />
       <div className="max-w-prose">
         <h1 className="titulo-pagina font-bold">Blog</h1>
         <p className="mt-3 text-lg leading-relaxed text-texto-suave">
@@ -55,7 +63,7 @@ export default async function PaginaBlog() {
                 })()}
                 <div className="flex flex-auto flex-col p-6">
                 <p className="text-sm font-semibold text-acento">
-                  {a.provincia ? a.provincia.nombre : "Toda España"}
+                  {a.provincia ? a.provincia.nombre : "Toda Andalucía"}
                   {a.publicadaEl && ` · ${formatearFecha(a.publicadaEl)}`}
                 </p>
                 <h2 className="mt-2 text-xl font-bold leading-tight">

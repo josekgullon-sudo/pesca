@@ -22,6 +22,7 @@ export async function generateMetadata({
     titulo: `Ranking de pesca de ${nombre}: las capturas más grandes`,
     descripcion: `Las piezas más grandes pescadas en ${nombre}, el récord de cada especie y quién va ganando.`,
     ruta: `/${provincia}/ranking`,
+    imagen: `/${provincia}/opengraph-image`,
   });
 }
 
