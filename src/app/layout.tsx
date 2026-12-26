@@ -127,6 +127,21 @@ export default async function RootLayout({
                         </Link>
                       </li>
                       <li>
+                        <Link href="/mapa" className="enlace-pie">
+                          Mapa
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/alojamientos" className="enlace-pie">
+                          Alojamientos y campings
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/tiendas" className="enlace-pie">
+                          Tiendas de pesca
+                        </Link>
+                      </li>
+                      <li>
                         <Link href="/especies" className="enlace-pie">
                           Especies
                         </Link>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FiltrosSitios } from "@/components/FiltrosSitios";
-import { MapaSitios } from "@/components/MapaSitios";
+import { MapaCapas } from "@/components/MapaCapas";
+import { ALOJAMIENTOS, TIENDAS, distanciaKm as distanciaDirectorio } from "@/lib/directorio";
 import { SelectorUbicacion } from "@/components/SelectorUbicacion";
 import { AVISO_COORDENADAS_APROXIMADAS } from "@/lib/avisos";
 import {
@@ -26,8 +27,8 @@ export function generateMetadata(): Metadata {
   return metadatosDePagina({
     titulo: "Mapa de pesca: embalses y ríos",
     descripcion:
-      "Dónde están los embalses, ríos y canales de la guía, con el tiempo " +
-      "en coche desde donde estés.",
+      "Dónde están los embalses, ríos y canales de la guía, con los " +
+      "alojamientos, campings y tiendas de pesca cercanos.",
     ruta: "/mapa",
   });
 }
@@ -35,15 +36,17 @@ export function generateMetadata(): Metadata {
 export default async function PaginaMapaGeneral({
   searchParams,
 }: {
-  searchParams: Promise<ParamsBusqueda>;
+  searchParams: Promise<ParamsBusqueda & { capa?: string }>;
 }) {
-  const filtros = leerFiltros(await searchParams);
+  const parametros = await searchParams;
+  const filtros = leerFiltros(parametros);
+  const capaInicial = typeof parametros.capa === "string" ? parametros.capa : undefined;
   const ubicacion = await ubicacionActual();
   // Sin ubicación del visitante no hay desde dónde medir «a cuánto en coche»:
   // el filtro se ignora en vez de medir desde un punto fijo.
   if (!ubicacion) filtros.tiempo = undefined;
 
-  const [publicadas, sitios, especies] = await Promise.all([
+  const [publicadas, sitios, especies, todosLosSitios] = await Promise.all([
     prisma.provincia.findMany({
       where: { publicada: true },
       orderBy: { nombre: "asc" },
@@ -77,7 +80,56 @@ export default async function PaginaMapaGeneral({
       orderBy: { nombreComun: "asc" },
       select: { slug: true, nombreComun: true },
     }),
+    // Para enlazar cada alojamiento con sus embalses, aunque los filtros del
+    // mapa estén ocultando alguno.
+    prisma.sitio.findMany({
+      where: { provincia: { publicada: true } },
+      select: {
+        slug: true,
+        nombre: true,
+        latitud: true,
+        longitud: true,
+        provincia: { select: { slug: true } },
+      },
+    }),
   ]);
+
+  const porSlug = new Map(todosLosSitios.map((s) => [s.slug, s]));
+  const alojamientosMapa = ALOJAMIENTOS.map((a) => ({
+    slug: a.slug,
+    nombre: a.nombre,
+    tipo: a.tipo,
+    provincia: a.provincia,
+    municipio: a.municipio,
+    lat: a.lat,
+    lng: a.lng,
+    web: a.web,
+    aPieDeAgua: a.aPieDeAgua,
+    servicios: a.servicios,
+    sitios: a.sitiosCercanos.flatMap((slug) => {
+      const s = porSlug.get(slug);
+      if (!s) return [];
+      return [
+        {
+          slug: s.slug,
+          nombre: s.nombre,
+          provincia: s.provincia.slug,
+          distanciaKm: distanciaDirectorio(a, { lat: s.latitud, lng: s.longitud }),
+        },
+      ];
+    }),
+  }));
+  const tiendasMapa = TIENDAS.map((t) => ({
+    slug: t.slug,
+    nombre: t.nombre,
+    provincia: t.provincia,
+    municipio: t.municipio,
+    direccion: t.direccion,
+    lat: t.lat,
+    lng: t.lng,
+    web: t.web,
+    especialidades: t.especialidades,
+  }));
 
   const puntos = sitios
     .map((s) => ({
@@ -134,25 +186,12 @@ export default async function PaginaMapaGeneral({
         </div>
 
         <div className="order-1 md:order-2">
-          <div className="h-[60vh] min-h-80 overflow-hidden rounded-xl border border-borde md:h-[70vh]">
-            <MapaSitios sitios={puntos} />
-          </div>
-
-          <ul className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
-            <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#33633d]" /> Embalse
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#416f87]" /> Río
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#857659]" /> Canal
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-[#b3261e]" /> Aviso
-              sanitario
-            </li>
-          </ul>
+          <MapaCapas
+            sitios={puntos}
+            alojamientos={alojamientosMapa}
+            tiendas={tiendasMapa}
+            capaInicial={capaInicial}
+          />
         </div>
       </div>
 

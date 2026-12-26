@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
  */
 
 /** Rutas que tienen su propia pestaña. Lo demás cuelga de una provincia. */
-const RUTAS_PROPIAS = ["/calendario", "/especies", "/aparejos", "/capturas", "/ranking", "/blog", "/entrar", "/registro", "/cuenta", "/normas", "/aviso-legal"];
+const RUTAS_PROPIAS = ["/alojamientos", "/tiendas", "/calendario", "/especies", "/aparejos", "/capturas", "/ranking", "/blog", "/entrar", "/registro", "/cuenta", "/normas", "/aviso-legal"];
 
 /** El destino del mapa lo decide el servidor, igual que el de los sitios. */
 const MARCA_MAPA = "__mapa__";

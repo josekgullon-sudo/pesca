@@ -8,6 +8,7 @@ import { ResumenSolunar } from "@/components/ResumenSolunar";
 import { NivelDelAgua } from "@/components/NivelDelAgua";
 import { BarraAbundancia } from "@/components/BarraAbundancia";
 import { CapturasDelSitio } from "@/components/CapturasDelSitio";
+import { CercaDelSitio } from "@/components/CercaDelSitio";
 import { AvisoCierre } from "@/components/AvisoCierre";
 import { BandaSitio } from "@/components/BandaSitio";
 import { DatosClaveSitio } from "@/components/DatosClaveSitio";
@@ -463,6 +464,16 @@ export default async function FichaSitio({
         </a>
       </section>
 
+      <CercaDelSitio
+        sitio={{
+          slug: sitio.slug,
+          nombre: sitio.nombre,
+          latitud: sitio.latitud,
+          longitud: sitio.longitud,
+          provincia: provincia.slug,
+        }}
+      />
+
       <section>
         <h2 className="mb-3 text-xl font-bold">Mejor época</h2>
         <MejorEpoca json={sitio.mejorEpoca} />
@@ -559,7 +570,7 @@ export default async function FichaSitio({
             href="#que-hacer"
             className="flex min-h-touch items-center rounded-xl border-2 border-ambar-texto/30 bg-ambar-fondo px-4 font-semibold text-ambar-texto"
           >
-            Qué hacer con este pez aquí ↑
+            Reglas de pesca en este sitio ↑
           </a>
 
           {!avisoGrave && sitio.avisosSanitarios && (

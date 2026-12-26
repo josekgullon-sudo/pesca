@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { urlAbsoluta } from "@/lib/marca";
 import { CIUDADES } from "@/lib/ciudades";
+import { FECHA_DIRECTORIO } from "@/lib/directorio";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +50,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sevilla» es la de Sevilla, no esta.
     { url: urlAbsoluta("/donde-pescar"), changeFrequency: "weekly", priority: 0.7 },
     { url: urlAbsoluta("/mapa"), changeFrequency: "weekly", priority: 0.5 },
+    // Alojamientos y campings cerca de los embalses, y tiendas de pesca.
+    {
+      url: urlAbsoluta("/alojamientos"),
+      lastModified: new Date(`${FECHA_DIRECTORIO}T00:00:00Z`),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: urlAbsoluta("/tiendas"),
+      lastModified: new Date(`${FECHA_DIRECTORIO}T00:00:00Z`),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     { url: urlAbsoluta("/especies"), changeFrequency: "monthly", priority: 0.8 },
     { url: urlAbsoluta("/aparejos"), changeFrequency: "monthly", priority: 0.8 },
     // Cambia de nota cada día, y es de las páginas a las que la gente vuelve.

@@ -49,7 +49,7 @@ export function NormativaSitio({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-b border-borde px-4 py-2.5 sm:px-5">
         <h2 id="que-hacer-titulo" className="text-base font-bold leading-tight sm:text-lg">
-          Qué hacer con este pez aquí
+          Reglas de pesca en este sitio
         </h2>
         <p className="text-[0.7rem] font-bold uppercase tracking-wider text-texto-suave">
           Normativa de este sitio

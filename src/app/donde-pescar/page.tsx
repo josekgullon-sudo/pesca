@@ -328,6 +328,40 @@ export default async function PaginaSitios({
           <EnlacesCiudades className="mt-8 tarjeta p-5" />
 
           <section className="mt-8 tarjeta p-5">
+            <h2 className="text-lg font-bold">Dónde dormir y dónde comprar material</h2>
+            <p className="mt-2 max-w-prose leading-relaxed text-texto-suave">
+              Campings y alojamientos cerca de los embalses, y tiendas de pesca
+              en las ocho provincias. También están en el mapa.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              <li>
+                <Link
+                  href="/alojamientos"
+                  className="inline-flex min-h-touch items-center rounded-xl border-2 border-borde bg-fondo-elevado px-4 font-semibold hover:border-acento"
+                >
+                  Alojamientos y campings
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/tiendas"
+                  className="inline-flex min-h-touch items-center rounded-xl border-2 border-borde bg-fondo-elevado px-4 font-semibold hover:border-acento"
+                >
+                  Tiendas de pesca
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/mapa"
+                  className="inline-flex min-h-touch items-center rounded-xl border-2 border-borde bg-fondo-elevado px-4 font-semibold hover:border-acento"
+                >
+                  Verlos en el mapa
+                </Link>
+              </li>
+            </ul>
+          </section>
+
+          <section className="mt-8 tarjeta p-5">
             <h2 className="text-lg font-bold">Normas por provincia</h2>
             <p className="mt-2 max-w-prose leading-relaxed text-texto-suave">
               Las vedas, las tallas y las áreas donde se puede pescar black
