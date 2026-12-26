@@ -23,6 +23,7 @@ import { prisma } from "@/lib/prisma";
 import { articulosDe } from "@/lib/blog";
 import { cargarProvincia } from "@/lib/provincias";
 import { schemaMigas } from "@/lib/schema";
+import { resumenSitios } from "@/lib/descripcion";
 import { distanciaKm, tiempoEnCocheAprox } from "@/lib/ubicacion";
 import { ubicacionActual } from "@/lib/ubicacion-servidor";
 
@@ -36,18 +37,33 @@ export async function generateMetadata({
   const { provincia } = await params;
   const p = await prisma.provincia.findUnique({
     where: { slug: provincia },
-    select: { nombre: true, descripcion: true, publicada: true },
+    select: {
+      nombre: true,
+      descripcion: true,
+      publicada: true,
+      sitios: { select: { tipo: true } },
+    },
   });
   if (!p) return { title: "Provincia" };
+
+  // Las cifras salen de la base de datos, no de un texto escrito a mano: si
+  // mañana se añade un embalse, el título lo cuenta solo y nunca miente.
+  const conteo: Record<string, number> = {};
+  for (const s of p.sitios) conteo[s.tipo] = (conteo[s.tipo] ?? 0) + 1;
+  const resumen = resumenSitios(conteo);
 
   // Cada combinación de filtros genera una URL distinta con el mismo contenido:
   // la canónica que pone `metadatosDePagina` es lo que evita que Google las
   // indexe todas y se repartan la fuerza entre decenas de copias.
   const meta = metadatosDePagina({
-    titulo: `Dónde pescar en ${p.nombre}: embalses, ríos y especies`,
-    descripcion:
-      p.descripcion.slice(0, 155) ||
-      `Guía de pesca de la provincia de ${p.nombre}.`,
+    // «Dónde pescar en Sevilla» y «pesca agua dulce sevilla» son las dos
+    // consultas con las que llegaba la gente (Search Console, ago-dic 2026).
+    titulo: resumen
+      ? `Dónde pescar en ${p.nombre}: ${resumen} de agua dulce`
+      : `Dónde pescar en ${p.nombre}: embalses, ríos y especies`,
+    descripcion: resumen
+      ? `Pesca de agua dulce en ${p.nombre}: ${resumen} con sus especies, el nivel del agua y qué hacer con el black bass según el BOJA.`
+      : p.descripcion || `Guía de pesca de la provincia de ${p.nombre}.`,
     ruta: `/${provincia}`,
     // La tarjeta propia de la provincia (opengraph-image.tsx de esta carpeta).
     imagen: `/${provincia}/opengraph-image`,

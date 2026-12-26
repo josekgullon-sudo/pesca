@@ -76,7 +76,7 @@ export async function generateMetadata({
       : `${especie.nombreComun}: cómo pescarla y qué dice la ley`,
     descripcion: noSePuede
       ? `${especie.nombreComun} (${especie.nombreCientifico}): su pesca no está autorizada. Qué dice la ley, por qué, y qué hacer si engancha una.`
-      : especie.descripcion.slice(0, 155) ||
+      : especie.descripcion ||
         `${especie.nombreComun} (${especie.nombreCientifico}): dónde está, cómo pescarla y su situación legal.`,
     ruta: `/especies/${slug}`,
     tipo: "article",

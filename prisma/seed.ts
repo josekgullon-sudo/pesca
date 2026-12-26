@@ -104,7 +104,7 @@ const PROVINCIAS: ProvinciaSeed[] = [
     longitud: -5.8,
     publicada: true,
     descripcion:
-      "La provincia de Sevilla tiene doce embalses grandes y tres tramos de río " +
+      "La provincia de Sevilla tiene doce embalses y tres tramos de río " +
       "abiertos a la pesca, repartidos entre la Sierra Norte y la campiña. Los " +
       "de la sierra —El Pintado, José Torán, Huesna, Cala, Retortillo— llevan agua limpia y " +
       "fría, con mucho barbo y el mejor black bass de la provincia. Los de la " +

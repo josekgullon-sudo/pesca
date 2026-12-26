@@ -94,7 +94,7 @@ export async function generateMetadata({
   const meta = metadatosDePagina({
     titulo: `${datos.nombre}: qué se pesca y cómo llegar`,
     descripcion:
-      datos.descripcion.slice(0, 155) ||
+      datos.descripcion ||
       `Pesca en ${datos.nombre}, ${datos.municipio} (${datos.provincia.nombre}).`,
     ruta: `/${provincia}/${sitio}`,
     tipo: "article",

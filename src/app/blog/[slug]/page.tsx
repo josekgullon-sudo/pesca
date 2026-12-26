@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   return metadatosDePagina({
     titulo: a.titulo,
-    descripcion: a.entradilla.slice(0, 155),
+    descripcion: a.entradilla,
     ruta: `/blog/${slug}`,
     tipo: "article",
     imagen: imagenDe(a)?.url ?? null,

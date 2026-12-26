@@ -13,14 +13,15 @@
  * generan las URLs absolutas.
  */
 
+import { recortarDescripcion } from "./descripcion";
+
 export const NOMBRE = "Mapa de Pesca";
 
 export const LEMA = "Guía de pesca continental de Andalucía, embalse a embalse";
 
 export const DESCRIPCION =
-  "Guía de pesca continental de Andalucía: embalses y ríos con las especies " +
-  "de cada sitio, qué hacer con cada pez según la normativa de especies " +
-  "invasoras, qué llevar para pescarlas y el nivel del agua.";
+  "Guía de pesca continental de Andalucía: embalses y ríos con sus especies, " +
+  "el nivel del agua y qué hacer con cada pez según la normativa de invasoras.";
 
 /** Dominio con esquema y sin barra final. */
 export const URL_BASE = (
@@ -53,6 +54,9 @@ export function metadatosDePagina({
   tipo?: "website" | "article";
   imagen?: string | null;
 }) {
+  // Recorte limpio aquí y no en cada página: así ninguna vuelve a enseñar en
+  // Google una descripción partida a mitad de palabra.
+  descripcion = recortarDescripcion(descripcion);
   return {
     title: titulo,
     description: descripcion,

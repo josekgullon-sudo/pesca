@@ -12,6 +12,18 @@ import type { NextAuthConfig } from "next-auth";
 export const RUTA_LOGIN = "/entrar";
 
 /**
+ * Rutas por las que pasa el middleware (ver src/middleware.ts). Todo lo demás
+ * es público y no debe recibir cookies de sesión en cada visita.
+ */
+export const RUTAS_MIDDLEWARE = [
+  "/admin/:path*",
+  "/cuenta/:path*",
+  "/capturas/nueva",
+  "/entrar",
+  "/registro",
+] as const;
+
+/**
  * La web se ve entera sin entrar: guía, mapa, especies, diario y ranking.
  * Solo hace falta sesión para escribir, y eso son estas rutas. Las acciones de
  * servidor (guardar y borrar capturas) comprueban la sesión por su cuenta,

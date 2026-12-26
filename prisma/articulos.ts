@@ -11,6 +11,8 @@
  * la orden de vedas; aquí va el enlace.
  */
 
+import { ARTICULOS_2026 } from "./articulos-2026";
+
 export type ArticuloSemilla = {
   slug: string;
   titulo: string;
@@ -35,9 +37,9 @@ export const ARTICULOS: ArticuloSemilla[] = [
     // pesca andalucía 2026»— y además obliga a acordarse: si el año del título
     // no coincide con el de las tarifas de abajo, el artículo está caducado y
     // se nota de un vistazo.
-    titulo: "Licencia de pesca en Andalucía 2026: precio, duración y cómo sacarla",
+    titulo: "Licencia de pesca en Andalucía 2026: precio, cómo sacarla y multas",
     entradilla:
-      "Desde 8,14 € al año, y se puede sacar por 1, 3 o 5 años. Hace falta también seguro de responsabilidad civil, que va aparte. Precios, exenciones y qué pasa si te pillan sin ella.",
+      "8,14 € al año, por 1, 3 o 5 años, y el seguro obligatorio va aparte. Precios de 2026, exenciones, cómo sacarla paso a paso y qué pasa si pescas sin ella.",
     provincia: "sevilla",
     diasAtras: 21,
     contenido: `Sí. Para pescar en aguas continentales de Andalucía —embalses, ríos, canales— hace falta la **licencia de pesca continental** en vigor, y hay que llevarla encima. No vale con haberla sacado: si no la puedes enseñar, es como no tenerla.
@@ -82,9 +84,18 @@ Esto es lo que más gente se salta. El seguro de responsabilidad civil **no est�
 
 La Junta no publica ninguna tarifa porque no es una tasa suya. Como orientación, los seguros específicos de pesca suelen andar **entre 10 y 20 € al año** según coberturas y compañía —eso es un precio de mercado aproximado, no una cifra oficial—.
 
-## Dónde se saca
+## Cómo sacarla, paso a paso
 
-La licencia la expide la Junta de Andalucía y se tramita por internet o en las oficinas de la Delegación Territorial, desde el [Portal de Caza y Pesca](https://www.juntadeandalucia.es/organismos/sostenibilidadmedioambienteyeconomiaazul/areas/flora-fauna-silvestres/caza-pesca.html).
+La licencia la expide la Junta de Andalucía. Así es el trámite según el propio [Portal de Caza y Pesca](https://www.juntadeandalucia.es/medioambiente/portal/web/caza-y-pesca/licencias-tasas/licencias-caza-pesca/obtencion):
+
+1. **Consigue tu NIR** (Número de Inscripción Registral) si no lo tienes. Es tu alta en el Registro Andaluz de Caza y Pesca Continental y no exige examen ni curso. Con **certificado digital** se obtiene en el mismo formulario de la licencia. Sin certificado, se pide en el registro de la Delegación Territorial de tu provincia (con copia del DNI) o por presentación electrónica general, y te lo comunican.
+2. **Contrata el seguro de responsabilidad civil** del pescador, porque te pedirán sus datos.
+3. **Entra en el trámite de expedición de licencias** con tu certificado electrónico, o con el de un representante: una gestoría, una tienda de pesca, un familiar.
+4. **Elige el tipo de licencia, la fecha de inicio y el periodo** (1, 3 o 5 años).
+5. **Indica los datos del seguro**, procesa la solicitud y **paga la tasa**. Los mayores de 65 años no pagan y la licencia se les expide por el periodo máximo.
+6. **Descarga y guarda la licencia** y el justificante de pago. Es lo que enseñarás si te la piden.
+
+Los menores de 14 años no pueden sacar el NIR por la vía telemática: hace falta la autorización y el DNI del tutor legal.
 
 ## Qué necesitas llevar cuando sales
 
@@ -124,10 +135,11 @@ Las tres se evitan mirando dos cosas antes de salir: qué especie tienes delante
   },
   {
     slug: "especies-invasoras-que-hacer",
-    titulo: "Has pescado un black bass: ¿lo devuelves o no?",
+    titulo: "Black bass en Andalucía: ¿lo devuelves o no? Mapa por provincias",
     entradilla:
-      "Depende del agua en la que estés, y la respuesta correcta en un embalse es delito en el de al lado. Cómo funcionan las áreas delimitadas.",
-    provincia: "sevilla",
+      "Depende del embalse: en uno se devuelve y en el de al lado hay que sacrificarlo. Las aguas delimitadas del BOJA en las ocho provincias andaluzas.",
+    // Toda Andalucía: desde 2026 lleva el mapa de las ocho provincias.
+    provincia: null,
     especie: "black-bass",
     diasAtras: 15,
     contenido: `Es la pregunta que más se hace y la que peor se responde en los foros, porque la respuesta correcta en un embalse es una infracción en el de al lado.
@@ -149,6 +161,33 @@ El listado de aguas delimitadas **lo fija cada comunidad autónoma** y puede cam
 En esta web, cada [ficha de sitio](/sevilla) lo dice arriba del todo: si el embalse está en el listado, sale marcado; si no, aparece la etiqueta «Fuera de área EEI». Y en la página de la provincia está el listado completo tal cual figura en la orden.
 
 Aun así, **compruébalo en el boletín antes de salir**. Nosotros lo repasamos, pero el que responde delante de un agente eres tú.
+
+## El mapa de Andalucía, provincia a provincia
+
+Esto es lo que dice la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)), que es la que fija las áreas delimitadas a las que se remite la orden de vedas de 2023. Dentro de estas aguas, el black bass y el lucio se pescan y se devuelven. Fuera, se sacrifican.
+
+**[Almería](/almeria).** Black bass: **ninguna** masa de agua. Lucio: **ninguna**. Cualquier black bass o lucio que saques en Almería se sacrifica. Además, [Cuevas de Almanzora está cerrado por mejillón cebra](/blog/cuevas-de-almanzora-mejillon-cebra-2026) salvo un tramo de unos 1.970 m.
+
+**[Cádiz](/cadiz).** Black bass: embalses de Zahara-El Gastor, Almodóvar, Arcos, Barbate, Bornos, Celemín, Charco Redondo, Guadalcacín, Guadarranque y Los Hurones. Lucio: solo [Zahara-El Gastor](/cadiz/zahara-el-gastor).
+
+**[Córdoba](/cordoba).** Black bass: embalses de Yeguas, Martín Gonzalo, Guadalmellato, Sierra Boyera, Puente Nuevo, La Breña II, Vadomojón y Arenoso; San Rafael de Navallana y [Bembézar](/cordoba/bembezar) fuera de su zona de refugio de pesca; e Iznájar con sus condicionantes. Lucio: Puente Nuevo, La Breña II y Guadalmellato, y San Rafael de Navallana fuera del refugio. [La Colada](/cordoba/la-colada) no está en ninguna lista.
+
+**[Granada](/granada).** Black bass: embalses de Colomera, Cubillas, Béznar y Negratín, y Bermejales con sus condicionantes. Lucio: solo [Cubillas](/granada/cubillas). Canales, Quéntar, El Portillo y Rules no están en ninguna lista.
+
+**[Huelva](/huelva).** Black bass: una lista larga de embalses, entre ellos Aracena, Zufre, Chanza, Andévalo, Piedras, Jarrama, Corumbel, Beas, Candoncillo y Silillos I y II. Lucio: **ninguna** masa de agua.
+
+**[Jaén](/jaen).** Black bass: embalses de El Tranco de Beas, Guadalén, El Dañador, Giribaile, Guadalmena, La Fernandina (Panzacola), Rumblar, Zocueca, Encinarejo, Jándula y Víboras. Lucio: Guadalmena, La Fernandina, Giribaile, Zocueca y Rumblar.
+
+**[Málaga](/malaga).** Black bass: embalses de Conde de Guadalhorce, Guadalhorce-Guadalteba, Tajo de la Encantada, La Viñuela, La Concepción, Casasola y El Limonero-Agujero. Lucio: Conde de Guadalhorce, Guadalhorce-Guadalteba, La Viñuela y La Concepción.
+
+**[Sevilla](/sevilla).** Black bass: embalses de Cazalla de la Sierra, Huesna, El Pintado, José Torán, Los Molinos de Castilblanco de los Arroyos, La Minilla, Cala, Gergal, Puebla de Cazalla, Torre del Águila, y embalse y contraembalse del Agrio; Retortillo fuera de su refugio de pesca; el río Viar desde la presa de Melonares hasta Cantillana, el Guadalquivir entre las presas de Cantillana y Alcalá del Río, y el canal de Alfonso XIII. Lucio: **ninguna** masa de agua.
+
+Y las otras dos invasoras que se pescan:
+
+- **Carpa común**: su área abarca todas las aguas continentales de Andalucía donde está presente, salvo las aguas trucheras y los refugios de pesca. La orden exceptúa varios embalses en aguas trucheras donde sí se pesca: Canales, Quéntar, Bermejales, Béznar, Tranco de Beas, Francisco Abellán, La Bolera y San Clemente.
+- **Trucha arcoíris**: solo en los cotos que recoge la orden de vedas.
+
+Las guías de cada provincia lo cuentan con sus embalses: [Cádiz](/blog/donde-pescar-en-cadiz), [Córdoba](/blog/donde-pescar-en-cordoba), [Granada](/blog/donde-pescar-en-granada), [Huelva](/blog/donde-pescar-en-huelva), [Jaén](/blog/donde-pescar-en-jaen), [Málaga](/blog/donde-pescar-en-malaga) y, para Sevilla, [dónde pescar black bass en Sevilla](/blog/black-bass-sevilla).
 
 ## Por qué existe esta norma
 
@@ -487,7 +526,11 @@ Está detallado en [cuándo pescar en Sevilla](/blog/cuando-pescar-sevilla).
 
 ## Cómo se pesca aquí
 
-Peinando estructura, no agua abierta. El bass está pegado a algo: piedra, troncos, vegetación, una pared. Lanza al borde de eso y trabaja despacio. Si en media hora no pasa nada, cambia de punto antes que de señuelo.`,
+Peinando estructura, no agua abierta. El bass está pegado a algo: piedra, troncos, vegetación, una pared. Lanza al borde de eso y trabaja despacio. Si en media hora no pasa nada, cambia de punto antes que de señuelo.
+
+## ¿Y fuera de Sevilla?
+
+El listado cambia por completo de una provincia a otra: en Almería no hay ni una sola agua delimitada, en Málaga lo están los seis embalses de la guía y en Granada se quedan fuera Canales, Quéntar, El Portillo y Rules. El mapa de las ocho provincias, tal cual lo recoge el BOJA, está en [black bass en Andalucía: ¿lo devuelves o no?](/blog/especies-invasoras-que-hacer).`,
   },
 
   {
@@ -540,7 +583,7 @@ Y elige sitio de acceso fácil. En la [guía](/sevilla) están marcados: no llev
     slug: "donde-pescar-en-cadiz",
     titulo: "Dónde pescar en Cádiz: guía de embalses",
     entradilla:
-      "Nueve embalses, tres paisajes distintos y un viento que decide la jornada. Cuál elegir según lo que busques y de dónde salgas.",
+      "Diez embalses, tres paisajes distintos y un viento que decide la jornada. Cuál elegir según lo que busques y de dónde salgas.",
     provincia: "cadiz",
     diasAtras: 2,
     contenido: `La pesca continental de Cádiz se entiende con un mapa y dos ríos. Todo lo demás son detalles.
@@ -560,6 +603,8 @@ Por el Majaceite, afluente del Guadalete, cuelgan otros dos: [Guadalcacín](/cad
 Al sur el paisaje cambia por completo. El [embalse del Barbate](/cadiz/barbate) y el [Celemín](/cadiz/celemin) están metidos en el alcornocal, y eso significa dos cosas.
 
 La primera, sombra de verdad en verano, que en esta provincia no la hay en casi ningún sitio. La segunda, y más importante para pescar: donde el monte llega a la orilla, mete troncos y ramas en el agua. Esa estructura sumergida es exactamente lo que busca el black bass. **Pesca los bordes, no el centro.**
+
+Más escondido todavía, el [embalse de Almodóvar](/cadiz/almodovar), cerca de Facinas: pequeño, con el alcornocal hasta la orilla y lejos de cualquier pueblo. Para un día sin nadie cerca.
 
 A cambio, el entorno es parque natural: hay normativa propia de acceso, circulación y fuego además de la de pesca.
 
@@ -597,9 +642,9 @@ Ese listado va por provincia y cambia con la orden de vedas. **Míralo en el bol
     // nombre de la especie; este artículo, con la pregunta que se hace la
     // gente y con lo que solo cuenta él: que llevárselo vivo se sanciona
     // aparte, y que la mitad de lo que se lee por ahí está desfasado.
-    titulo: "¿Se pueden coger cangrejos rojos? Lo que cambió y qué se sanciona",
+    titulo: "¿Se puede pescar cangrejo rojo? Isla Mayor y lo que se sanciona",
     entradilla:
-      "Su pesca no está abierta en Andalucía, y llevárselo vivo es otra infracción distinta. Las dos cosas se sancionan por separado, y buena parte de lo que circula por internet viene de cuando las normas eran otras.",
+      "En Andalucía solo lo capturan controladores autorizados, como en las marismas de Isla Mayor. Qué es pesca deportiva, qué no, y qué hacer si te cae uno.",
     provincia: null,
     especie: "cangrejo-rojo-americano",
     diasAtras: 0,
@@ -643,6 +688,20 @@ Su captura **sí estuvo autorizada** en Andalucía para pesca deportiva en deter
 
 **Comprueba siempre la orden de vedas vigente** en el [Portal de Caza y Pesca de la Junta de Andalucía](https://www.juntadeandalucia.es/organismos/sostenibilidadmedioambienteyeconomiaazul/areas/flora-fauna-silvestres/caza-pesca.html). Es el único sitio donde está lo que está en vigor hoy.
 
+## Isla Mayor: por qué allí sí y tú no
+
+Isla Mayor, en plenas Marismas del Guadalquivir, es el pueblo del cangrejo rojo: arrozales, canales llenos de cangrejo y plantas donde se recibe, se cuece, se pela y se envasa. Es normal ver nasas en los canales y camiones cargados en temporada, y de ahí viene la confusión de mucha gente. Lo que se ve allí **no es pesca deportiva**, y la diferencia es legal, no de tamaño.
+
+**La captura comercial es una medida de control, con autorización.** El cangrejo rojo es especie exótica invasora, y la ley solo permite extraerlo en las zonas donde ya estaba antes de 2007 como forma de gestión, control o erradicación. En las marismas eso se organiza con el **Plan de Control del Cangrejo Rojo en las Marismas del Guadalquivir**, aprobado por la **Orden de 3 de agosto de 2016**. Quien captura dentro de ese plan lo hace con autorización expresa, y lo que sale de ahí pasa por plantas con su control sanitario antes de llegar a la mesa.
+
+**La pesca deportiva no está abierta.** La orden de vedas vigente (Orden de 13 de enero de 2023, artículo 8.7) lo dice sin rodeos: el cangrejo rojo **únicamente podrá pescarse, siempre por controladores autorizados**, en el ámbito de ese plan de control y en las áreas que la Dirección General autorice por resolución motivada. Una licencia de pesca continental **no** te convierte en controlador autorizado, ni en Isla Mayor ni en ningún otro sitio.
+
+En la práctica:
+
+- Que veas capturar cangrejo en los canales de Isla Mayor no significa que puedas hacerlo tú con tu licencia.
+- Comprarlo en el pueblo, cocido o pelado, es comprar un producto de esa explotación regulada: eso sí, sin problema.
+- Si quieres saber más de la actividad en sí —la temporada, las empresas, la «captura sostenible»—, eso depende de la autorización del plan, no de la orden de vedas ni de esta guía.
+
 ## ¿Y comerlos?
 
 Se comen, y en Andalucía se comen mucho: el arroz con cangrejos es de aquí. Pero el que llega a la mesa sale de esa explotación regulada, con su control sanitario.
@@ -653,15 +712,17 @@ El que pescas tú en un embalse cualquiera no. Y hay un motivo concreto: **el ca
 
 Pescando a fondo con maíz o lombriz te van a robar el cebo una y otra vez, sobre todo al atardecer. Es lo normal en casi cualquier embalse andaluz.
 
-- **Devuélvelo al agua ahí mismo**, en el sitio donde lo has sacado. No es una especie que se pueda soltar en otro lado, ni llevarse.
+- **No lo devuelvas al agua.** La orden de vedas (artículo 8.6) es clara: fuera de las áreas delimitadas, cualquier ejemplar de especie exótica invasora capturado de forma fortuita no puede devolverse al agua y hay que sacrificarlo en el momento. El cangrejo rojo no tiene ningún área delimitada para la pesca deportiva.
+- **Retíralo del medio**: la orden permite depositarlo en un contenedor de residuos orgánicos. Si te lo llevas, **solo muerto**: el transporte de ejemplares vivos está prohibido.
 - Si te está haciendo la jornada imposible, sube el cebo del fondo o cámbiate de puesto. Suelen estar concentrados.
 - Si vas a por carpa o barbo, un anzuelo algo mayor y cebo más duro te los quita de encima bastante.
 
 ## En resumen
 
-- **Pescarlo deportivamente**: no está abierto.
-- **Llevártelo vivo**: prohibido, y es una infracción aparte de la anterior.
-- **Devolverlo al agua donde lo pescaste**: sí.
+- **Pescarlo deportivamente**: no está abierto. Solo lo capturan controladores autorizados.
+- **Lo de Isla Mayor**: es captura de control autorizada, no pesca deportiva.
+- **Llevártelo vivo**: prohibido, y es una infracción aparte.
+- **Devolverlo al agua si cae por accidente**: tampoco; se sacrifica y se retira.
 - **Soltarlo en otra charca**: prohibido, y es exactamente lo que ha extendido la plaga por España.
 - **Fiarte de una guía de hace cinco años**: no.
 
@@ -910,4 +971,5 @@ Tienes la ficha completa en [barbo](/especies/barbo), con dónde está y con qu�
 
 > Las normas de veda, talla y devolución cambian con cada orden anual. Comprueba la vigente en el portal oficial antes de salir: es la única que manda.`,
   },
+  ...ARTICULOS_2026,
 ];

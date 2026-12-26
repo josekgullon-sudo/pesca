@@ -69,11 +69,14 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const preguntarCookies = hayQuePreguntar();
+  // Sin AdSense no hay nada que consentir: no se lee la cookie. Leerla sin
+  // necesidad convierte en dinámica cada página solo por mirar una cookie
+  // que no se va a usar.
   const [rutaSitios, consentimiento] = await Promise.all([
     rutaDeSitios(),
-    consentimientoActual(),
+    preguntarCookies ? consentimientoActual() : Promise.resolve(null),
   ]);
-  const preguntarCookies = hayQuePreguntar();
 
   return (
     <html lang="es" className={`${fuenteTitulares.variable} ${fuenteTexto.variable}`}>

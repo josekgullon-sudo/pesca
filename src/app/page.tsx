@@ -12,6 +12,7 @@ import { AVISO_COORDENADAS_APROXIMADAS } from "@/lib/avisos";
 import { formatearFechaCorta, formatearPeso } from "@/lib/formato";
 import { ETIQUETA_TIPO_SITIO, type TipoSitio } from "@/lib/enums";
 import { prisma } from "@/lib/prisma";
+import { recortarDescripcion } from "@/lib/descripcion";
 import { articulosPublicados } from "@/lib/blog";
 import { provinciasPublicadas, rutaDeSitios } from "@/lib/provincias";
 import {
@@ -26,10 +27,27 @@ import { ubicacionActual } from "@/lib/ubicacion-servidor";
 // plantilla «%s · Mapa de Pesca» dejaría el nombre dos veces—, así que solo
 // hace falta la canónica, para que las visitas con ?utm_... no cuenten como
 // otra portada distinta.
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/" },
-};
+//
+// La portada sí lleva título propio (absoluto, sin plantilla): es la URL con
+// más impresiones de las genéricas —«sitios de pesca», «mapa de pesca»,
+// «pantanos para pescar»— y el título de marca no decía nada de eso. Las
+// cifras salen de la base de datos para que nunca mientan.
+export async function generateMetadata(): Promise<Metadata> {
+  const [sitios, provincias] = await Promise.all([
+    prisma.sitio.count({ where: { provincia: { publicada: true } } }),
+    prisma.provincia.count({ where: { publicada: true } }),
+  ]);
+  const titulo = "Mapa de Pesca: sitios y pantanos para pescar en Andalucía";
+  const descripcion = recortarDescripcion(
+    `Dónde pescar en Andalucía: ${sitios} embalses y ríos en ${provincias} provincias, con sus especies, el nivel del agua y qué hacer con cada pez según el BOJA.`,
+  );
+  return {
+    title: { absolute: titulo },
+    description: descripcion,
+    alternates: { canonical: "/" },
+    openGraph: { url: "/", title: titulo, description: descripcion },
+  };
+}
 
 export const dynamic = "force-dynamic";
 

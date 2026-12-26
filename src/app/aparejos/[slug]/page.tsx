@@ -76,7 +76,7 @@ export async function generateMetadata({
     titulo: a.comoMontar
       ? `${a.nombre}: para qué sirve y cómo se monta`
       : `${a.nombre}: para qué sirve`,
-    descripcion: a.descripcion.slice(0, 155),
+    descripcion: a.descripcion,
     ruta: `/aparejos/${a.slug}`,
     imagen: a.imagenUrl,
   });
