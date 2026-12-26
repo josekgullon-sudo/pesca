@@ -582,16 +582,14 @@ Y elige sitio de acceso fácil. En la [guía](/sevilla) están marcados: no llev
   },
   {
     slug: "donde-pescar-en-cadiz",
-    titulo: "Dónde pescar en Cádiz: guía de embalses",
+    titulo: "Dónde pescar en Cádiz: guía de los diez embalses",
     entradilla:
-      "Diez embalses, tres paisajes distintos y un viento que decide la jornada. Cuál elegir según lo que busques y de dónde salgas.",
+      "Diez embalses, del Guadalete a Los Alcornocales. Dónde se devuelve el black bass, por qué el lucio solo vale en Zahara y dónde hay mejillón cebra.",
     provincia: "cadiz",
     diasAtras: 2,
-    contenido: `La pesca continental de Cádiz se entiende con un mapa y dos ríos. Todo lo demás son detalles.
+    contenido: `La pesca continental de Cádiz se entiende con un mapa y dos ríos. El Guadalete baja de Grazalema y deja embalses por el camino; al sur, Los Alcornocales y el Campo de Gibraltar tienen los suyos. Esta guía repasa los **diez embalses** de la provincia y lo que dice el BOJA en cada uno: dónde se devuelve el black bass, por qué el lucio solo vale en un embalse y qué cinco embalses tienen mejillón cebra.
 
 ## El Guadalete: de la sierra a la campiña
-
-El Guadalete baja de Grazalema y deja embalses por el camino, y no se parecen en nada entre el primero y el último.
 
 Arriba está [Zahara-El Gastor](/cadiz/zahara-el-gastor), con el pueblo y su castillo colgados encima. Agua clara de sierra, orillas de piedra. Que se vea el fondo cambia la pesca: el pez te ve venir, así que afina el bajo y trabaja despacio. Es también el más bonito de la provincia, y eso cuenta.
 
@@ -615,23 +613,54 @@ A cambio, el entorno es parque natural: hay normativa propia de acceso, circulac
 
 Y tienen un factor que en el resto de la provincia es una molestia y aquí es el que decide la jornada: **el levante**. Con viento fuerte del este la orilla oeste se hace impescable y el lance se va a paseo. Si sopla, cámbiate de lado antes de montar el equipo, no después.
 
+## Lo legal, embalse a embalse
+
+**Black bass.** La Resolución de 19 de diciembre de 2019 delimita en Cádiz los embalses de **Zahara-El Gastor, Almodóvar, Arcos, Barbate, Bornos, Celemín, Charco Redondo, Guadalcacín, Guadarranque y Los Hurones**. Es decir, los diez de esta guía: en todos se devuelve con normalidad.
+
+**Lucio.** Solo en el embalse de **Zahara-El Gastor**. Un lucio capturado en Bornos, Arcos, Guadalcacín, Los Hurones, Barbate, Celemín, Almodóvar, Guadarranque o Charco Redondo **no se devuelve**: hay que sacrificarlo y retirarlo, y solo se transporta muerto.
+
+**Carpa.** Su área es prácticamente toda Andalucía, salvo aguas trucheras y refugios de pesca.
+
+**Trucha arcoíris.** La orden no recoge ningún coto de trucha arcoíris en Cádiz. La resolución de 2019 cita el tramo de El Bosque, en el río Majaceite, entre las aguas donde se soltó trucha arcoíris antes de 2007, pero eso no lo convierte en un coto: fuera de los cotos del Anexo II, una trucha arcoíris se sacrifica.
+
+**Refugios de pesca.** Dentro no se pesca. En Cádiz hay varios, entre ellos el **río Majaceite desde su nacimiento en Benamahoma hasta la confluencia con el arroyo de la Almaja**, aguas arriba de Los Hurones, y muchas lagunas, como la de Medina o la de Los Tollos.
+
+**Mejillón cebra.** El Anexo V.1 de la orden incluye los embalses de **Zahara-El Gastor, Arcos, Bornos, Los Hurones y Guadalcacín**. Allí solo se pesca desde la orilla en los tramos autorizados, con estas reglas:
+
+- Sin meterse en el agua, y la silla sin tocarla.
+- En el agua solo el sedal, el anzuelo con su flotador o boya y la sacadera.
+- Pesca entre la salida y la puesta del sol.
+- Embarcaciones y patos, solo con autorización de navegación.
+- Desinfecta el equipo después: agua caliente a presión a más de 60 ºC o lejía diluida. Es lo que evita llevar el mejillón a Barbate, al Celemín o a otro embalse.
+
+## Normas que valen en toda la provincia
+
+- **No cebes el puesto.** El artículo 9.4 prohíbe cebar las aguas antes o durante la pesca, salvo en competiciones oficiales.
+- **Horario.** De una hora antes de la salida del sol a una hora después de la puesta (artículo 4).
+- **Ni sonda ni barco cebador.** Prohibidos los sónares y buscadores de peces, los drones y las embarcaciones teledirigidas (artículo 10.5).
+- **Cangrejo rojo y lucioperca.** El cangrejo rojo solo lo pescan controladores autorizados (artículo 8.7), y la lucioperca no está entre las especies pescables.
+- **Barbo gitano.** Solo captura y suelta, del 1 de julio al 25 de febrero (artículo 7.2). Más detalle en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia).
+- **Presas.** No se pesca a menos de 200 m de una presa ni de una escala para peces (artículo 6).
+
 ## Cómo elegir
 
 - **Primera vez, sin complicaciones**: Bornos o Arcos. Acceso fácil, carpa segura.
 - **A por black bass**: Barbate o Guadalcacín.
-- **Un día bonito**: Zahara-El Gastor.
+- **Y si además quieres lucio**: Zahara-El Gastor, el único donde se devuelve.
 - **Sombra en verano**: Barbate, Celemín o Charco Redondo.
-- **Con barca**: Guadalcacín.
+- **Con barca**: Guadalcacín, aunque allí hay mejillón cebra y la embarcación depende de la autorización de navegación.
 
-En la [guía de Cádiz](/cadiz) tienes cada uno con sus especies, su acceso y a cuánto te pilla desde tu código postal.
+## Según de dónde salgas
 
-## Dos cosas antes de salir
+Tienes las distancias reales a cada embalse desde [Cádiz capital](/cerca-de/cadiz), [Jerez de la Frontera](/cerca-de/jerez-de-la-frontera) y [Algeciras](/cerca-de/algeciras). Y en la [guía de Cádiz](/cadiz), cada embalse con sus especies, su acceso y cuánta agua lleva hoy.
 
-**La licencia.** Hace falta licencia de pesca continental andaluza en vigor, y seguro de responsabilidad civil. Lo tienes explicado en [este artículo](/blog/licencia-de-pesca-andalucia).
+Para profundizar por especie: [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia), [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia), [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia) y [mejores señuelos y cebos para embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
 
-**Y las especies invasoras.** Esta es la importante y la que más gente se salta. En Andalucía, el black bass, el lucio, la carpa común y la trucha arcoíris solo se pueden devolver al agua dentro de unas aguas concretas, las llamadas *áreas delimitadas*. Fuera de ellas hay obligación de sacrificarlos.
+## Antes de salir
 
-Ese listado va por provincia y cambia con la orden de vedas. **Míralo en el boletín antes de ir**, no te fíes de lo que valga en la provincia de al lado. Está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer), y el enlace al portal oficial lo tienes en la propia página de la provincia.`,
+Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Lo de las áreas delimitadas está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer).
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
   },
   {
     slug: "cangrejo-rojo-americano",
@@ -745,167 +774,243 @@ Tienes la ficha completa, con dónde está y su situación legal, en [cangrejo r
   // -------------------------------------------------------------------------
   {
     slug: "donde-pescar-en-cordoba",
-    titulo: "Dónde pescar en Córdoba: guía de los siete embalses",
+    titulo: "Dónde pescar en Córdoba: Iznájar, La Breña II y los nueve embalses",
     entradilla:
-      "Del mayor de Andalucía a los pequeños de Los Pedroches. Cuál elegir según lo que busques, y el que se queda fuera del área del black bass.",
+      "Nueve embalses, de Iznájar a La Colada. Dónde se devuelve el black bass y el lucio, las normas propias de Iznájar y dónde hay mejillón cebra.",
     provincia: "cordoba",
     diasAtras: 4,
-    contenido: `Córdoba se entiende con dos ríos y una excepción. El Guadiato baja por Sierra Morena dejando embalses, el Guadalquivir recoge lo demás, y en el sur, aparte de todo, está Iznájar.
+    contenido: `Córdoba se entiende con dos ríos y varias excepciones legales. El Guadiato baja por Sierra Morena dejando embalses, el Guadalquivir recoge lo demás, y en el sur, aparte de todo, está Iznájar. Esta guía repasa los **nueve embalses** de la provincia que tiene la web y lo que dice el BOJA en cada uno.
 
 ## Iznájar, que juega en otra liga
 
-[Iznájar](/cordoba/iznajar) es el embalse más grande de Andalucía: 920 hm³ sobre el Genil, en el punto donde se tocan Córdoba, Granada y Málaga. Le llaman el lago de Andalucía y se le nota nada más llegar.
+[Iznájar](/cordoba/iznajar) es el embalse más grande de Andalucía, sobre el Genil, en el punto donde se tocan Córdoba, Granada y Málaga. Le llaman el lago de Andalucía y se le nota nada más llegar.
 
-Eso tiene una consecuencia práctica que conviene entender antes de ir: **con esa lámina, desde orilla solo tocas una parte mínima**. Es sitio de barca. Si vas a pie, elige un brazo concreto y trabájalo, en vez de intentar abarcar.
+Con esa lámina, **desde orilla solo tocas una parte mínima**: elige un brazo concreto y trabájalo. Carpa por todas partes, barbo en las colas del Genil y black bass en las paredes de roca.
 
-Carpa por todas partes, barbo en las colas del Genil y black bass en las paredes de roca y en los brazos largos. Y viento con facilidad, que en una lámina así se nota.
+Pero Iznájar es, ante todo, un embalse con **normas propias**. Por el siluro y el mejillón cebra, el Anexo V de la Orden de 13 de enero de 2023 solo permite la pesca libre **desde las zonas habilitadas de la orilla**, en siete tramos delimitados por coordenadas, y desde embarcación autorizada únicamente en los 150 m frente a esos tramos. Además:
 
-## El Guadiato: los de bass y lucio
+- Solo se pesca entre la salida y la puesta del sol.
+- Las líneas no pueden pasar de 100 m ni de 0,25 mm, y no valen trenzados, bajos de acero ni de kevlar.
+- Los cebos tienen que ser vegetales, de masilla o, excepcionalmente, asticot. **Nada de lombriz**, y prohibido cebar las aguas o usar pellets y boilies salvo en competición oficial.
+- Nada de cucharillas ni de peces artificiales tipo shad; los señuelos, como máximo de 9 cm.
+- Todo siluro capturado se extrae y se sacrifica en el momento.
+- Los tramos 4 y 5 se cierran si el embalse baja del 65 %.
 
-Aquí están los tres que interesan a quien va buscando depredador.
+## El Guadiato: los de black bass y lucio
 
-[La Breña II](/cordoba/la-brena-ii) es el segundo más grande de la provincia y el más particular: muy profundo, con paredes casi verticales y agua clara. Eso obliga a cambiar el chip —bajar la presentación, afinar el bajo— y deja pocas orillas tendidas donde pescar cómodo a fondo.
+[La Breña II](/cordoba/la-brena-ii), bajo el castillo de Almodóvar del Río, es muy profundo, con paredes casi verticales y agua clara. Obliga a bajar la presentación y afinar el bajo, y deja pocas orillas tendidas para pescar a fondo.
 
-[Puente Nuevo](/cordoba/puente-nuevo) y [Guadalmellato](/cordoba/guadalmellato) son los otros dos. El segundo es el más cómodo si sales de Córdoba capital, y no por eso está peor.
+[Puente Nuevo](/cordoba/puente-nuevo), entre Espiel y Villaviciosa de Córdoba, y [Guadalmellato](/cordoba/guadalmellato), entre Adamuz y Villafranca, completan el trío. Guadalmellato es el más cómodo desde Córdoba capital.
 
-Los tres tienen algo que en el resto de la provincia no se puede hacer: **el lucio está delimitado**, así que ahí sí se puede pescar y devolver al agua. En los otros cuatro embalses, no.
+Los tres tienen algo que en el resto de la provincia no se puede hacer: **el lucio está delimitado**, así que ahí sí se puede pescar y devolver al agua.
 
-## Los Pedroches y la sierra
+## Sierra Morena oriental y el sur
 
-[Sierra Boyera](/cordoba/sierra-boyera) y [La Colada](/cordoba/la-colada) son pequeños y están arriba, en el norte. Sierra Boyera es poco profundo y en cuanto baja el nivel se complica mucho: mira cuánta agua lleva antes de hacer los kilómetros.
+[El Yeguas](/cordoba/yeguas), entre Montoro y Marmolejo, está entre dos parques naturales de Sierra Morena. Agua de sierra y orillas de monte.
 
-[Bembézar](/cordoba/bembezar) es otra cosa. Está metido en el parque natural de Hornachuelos, con agua limpia de Sierra Morena, y es un embalse de **barbo** antes que de bass. Si te gusta el feeder, este es el sitio.
+[Vadomojón](/cordoba/vadomojon), sobre el Guadajoz entre Baena y Alcaudete, en la raya con Jaén, es un embalse grande de campiña con carpa y black bass. Los dos están en la lista del black bass de 2019, pero **no en la del lucio**.
 
-## Lo que hay que saber de La Colada
+## Los Pedroches y Hornachuelos
 
-Y aquí va lo importante, porque es de las cosas que no se ven venir.
+[Sierra Boyera](/cordoba/sierra-boyera) y [La Colada](/cordoba/la-colada) son pequeños y están arriba, en el norte. Sierra Boyera es poco profundo y en cuanto baja el nivel se complica mucho.
 
-De los siete embalses de esta guía, seis están dentro del área delimitada para el black bass. **[La Colada](/cordoba/la-colada) no.** No aparece en ninguna de las listas de la resolución.
+[Bembézar](/cordoba/bembezar), en el parque natural de la Sierra de Hornachuelos, es un embalse de **barbo** antes que de black bass.
 
-Eso cambia por completo qué hacer con una captura: un black bass pescado en La Colada **no se puede devolver al agua**. Hay obligación de sacarlo y sacrificarlo. En los otros seis, se devuelve con normalidad.
+## Lo legal, embalse a embalse
 
-Y en [Bembézar](/cordoba/bembezar) hay un matiz parecido: está dentro del área, **pero fuera de su zona declarada Refugio de Pesca**. Dentro del refugio no vale, y los límites del refugio no son los del embalse.
+**Black bass.** La Resolución de 19 de diciembre de 2019 delimita en Córdoba los embalses de **Yeguas, Martín Gonzalo, Guadalmellato, Sierra Boyera, Puente Nuevo, La Breña II, Vadomojón y Arenoso**; **San Rafael de Navallana y Bembézar, fuera de su zona declarada refugio de pesca**; e **Iznájar**, con los condicionantes del Anexo V. De los nueve de esta guía, **[La Colada](/cordoba/la-colada) es el único que no aparece**. Un black bass pescado allí no se puede devolver al agua: hay que sacarlo, sacrificarlo y retirarlo, y solo se transporta muerto.
+
+**Bembézar, con lupa.** El refugio de pesca del Bembézar es, según el Anexo IV de la orden, **todo el embalse excepto un tramo de 1,5 km de la margen izquierda a partir de la presa**. Dentro de un refugio no se pesca, así que la zona donde se puede pescar —y devolver el black bass— es muy pequeña. Mira bien dónde te colocas.
+
+**Lucio.** Solo en **Puente Nuevo, La Breña II y Guadalmellato**, y en San Rafael de Navallana fuera del refugio. En Iznájar, Yeguas, Vadomojón, Sierra Boyera, Bembézar y La Colada, un lucio se sacrifica.
+
+**Carpa.** Su área es prácticamente toda Andalucía, salvo aguas trucheras y refugios de pesca. En Córdoba hay refugios en Cordobilla, Malpasillo, casi todo el Bembézar y una zona de San Rafael de Navallana.
+
+**Trucha arcoíris.** La orden no recoge ningún coto de trucha arcoíris en Córdoba. Fuera de los cotos del Anexo II, una trucha arcoíris se sacrifica.
+
+**Mejillón cebra.** Además de Iznájar, el Anexo V.1 incluye **La Breña II** y el tramo del Guadiato desde su presa hasta el Guadalquivir. Allí solo se pesca desde la orilla en los tramos autorizados, y con estas reglas:
+
+- Sin meterse en el agua, y la silla sin tocarla.
+- En el agua solo el sedal, el anzuelo con su flotador o boya y la sacadera.
+- Pesca entre la salida y la puesta del sol.
+- Embarcaciones y patos, solo con autorización de navegación.
+- En La Breña II, además, no se pesca ni se navega en las colas de los ríos Cabrilla y Guadiato.
+- Desinfecta el equipo después: agua caliente a presión a más de 60 ºC o lejía diluida.
+
+## Normas que valen en toda la provincia
+
+- **No cebes el puesto.** El artículo 9.4 prohíbe cebar las aguas antes o durante la pesca y arrojar cualquier producto para atraer a los peces, salvo en competiciones oficiales.
+- **Horario.** De una hora antes de la salida del sol a una hora después de la puesta (artículo 4).
+- **Ni sonda ni barco cebador.** El artículo 10.5 prohíbe sónares y buscadores de peces, drones y embarcaciones teledirigidas.
+- **Cangrejo rojo y lucioperca.** El cangrejo rojo solo lo pescan controladores autorizados (artículo 8.7), y la lucioperca no está entre las especies pescables.
+- **Barbo gitano.** Solo captura y suelta, del 1 de julio al 25 de febrero (artículo 7.2). Tienes la guía completa en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia).
+- **Presas.** No se pesca a menos de 200 m de una presa ni de una escala para peces (artículo 6).
 
 ## Cómo elegir
 
 - **A por black bass**: La Breña II, Puente Nuevo o Guadalmellato.
-- **Y si además quieres lucio**: esos mismos tres, que son los únicos donde se devuelve.
-- **Barbo**: Bembézar, sin discusión.
-- **Con barca**: Iznájar.
-- **Cerca de la capital**: Guadalmellato.
-- **Un día tranquilo y de carpa**: Sierra Boyera, si lleva agua.
+- **Y si además quieres lucio**: esos mismos tres, que son los únicos de la guía donde se devuelve.
+- **Barbo**: Bembézar, fuera del refugio.
+- **Carpa**: Iznájar, respetando sus tramos.
+- **Cerca de la capital**: La Breña II o Guadalmellato.
+- **Un día tranquilo**: Sierra Boyera, si lleva agua.
 
-En la [guía de Córdoba](/cordoba) tienes cada uno con sus especies, su acceso, cuánta agua lleva hoy y a cuánto te pilla desde tu código postal.
+## Según de dónde salgas
+
+Tienes las distancias reales a cada embalse, ordenadas de más cerca a más lejos, desde [Córdoba capital](/cerca-de/cordoba) y [Lucena](/cerca-de/lucena). Y en la [guía de Córdoba](/cordoba), cada embalse con sus especies, su acceso y cuánta agua lleva hoy.
+
+Por especie: [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia), [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia), [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia) y [mejores señuelos y cebos para embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
 
 ## Antes de salir
 
-Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil.
+Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Lo de las áreas delimitadas está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer).
 
-Y lo de las áreas delimitadas, que es lo que más gente se salta y lo que peor sale: el listado va por provincia, cambia con la orden de vedas y **no se parece al de la provincia de al lado**. Está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer), y el enlace al portal oficial está en la propia página de la provincia.`,
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
   },
   {
     slug: "donde-pescar-en-jaen",
-    titulo: "Dónde pescar en Jaén: los seis embalses y la trampa de la trucha",
+    titulo: "Dónde pescar en Jaén: del Tranco de Beas a Giribaile y la trampa de la trucha",
     entradilla:
-      "Del Tranco de Beas en plena Cazorla a los embalses del olivar. Cuál elegir, dónde se devuelve el lucio, y por qué una lista de 2007 que circula por internet dice lo contrario de lo que parece.",
+      "Ocho embalses, de Cazorla al olivar. Dónde se devuelve el black bass y el lucio, los cotos de trucha arcoíris y la lista de 2007 que se lee al revés.",
     provincia: "jaen",
     diasAtras: 3,
-    contenido: `Jaén se parte en dos mundos y no se parecen en nada. Al este, la sierra de Cazorla, Segura y Las Villas: agua fría, pinares y barbo. Al oeste, el olivar y los embalses del Guadalquivir y sus afluentes, que son los de black bass y lucio.
+    contenido: `Jaén se parte en dos mundos que no se parecen en nada. Al este, la sierra de Cazorla, Segura y Las Villas: agua fría, pinares y barbo. Al oeste y al norte, el olivar y los embalses del Guadalquivir y sus afluentes, que son los de black bass y lucio. Esta guía repasa los **ocho embalses** de Jaén que tiene la web y lo que dice el BOJA en cada uno.
 
 ## La sierra
 
-[El Tranco de Beas](/jaen/tranco-de-beas) es el grande de la sierra —506 hm³— y de los embalses de black bass más conocidos de Andalucía. Está metido en el parque natural, con agua clara entre pinares.
+[El Tranco de Beas](/jaen/tranco-de-beas) es el grande de la sierra y uno de los embalses de black bass más conocidos de Andalucía. Está metido en el parque natural, con agua clara entre pinares.
 
-Que el agua sea clara no es un detalle bonito: **cambia cómo hay que pescar**. El pez te ve venir, así que afina el bajo, baja el tamaño del señuelo y trabaja despacio. Lo que te funciona en un embalse turbio de campiña aquí no vale.
+Que el agua sea clara no es un detalle bonito: **cambia cómo hay que pescar**. El pez te ve venir, así que afina el bajo, baja el tamaño del señuelo y trabaja despacio. Lo que te funciona en un embalse turbio de campiña aquí no vale. El Tranco es además agua truchera, aunque la orden permite pescar allí la carpa porque ya estaba presente antes de 2007.
 
-[La Bolera](/jaen/la-bolera), en Pozo Alcón, es más pequeño y es un embalse de **barbo**. Agua fría y limpia, y poco más que buscar. Y [Quiebrajano](/jaen/quiebrajano), en la Sierra Sur, es el de casa de la capital: pequeño, cómodo y con barbo también.
+[La Bolera](/jaen/la-bolera), en Pozo Alcón, es más pequeño y es un embalse de **barbo**. Agua fría y limpia. Y [Quiebrajano](/jaen/quiebrajano), en la Sierra Sur, es el de casa de la capital: pequeño, cómodo y con barbo también.
 
-## El olivar
+## El olivar y el norte
 
-[Giribaile](/jaen/giribaile) es el grande de esta parte —491 hm³ sobre el Guadalimar—, con mucha orilla y mucha estructura. De los mejores de la provincia para el bass.
+[Giribaile](/jaen/giribaile), sobre el Guadalimar entre Vilches y Úbeda, es el grande de esta parte, con mucha orilla y mucha estructura. De los mejores de la provincia para el black bass.
 
-[Guadalén](/jaen/guadalen) y [Rumblar](/jaen/rumblar) completan el trío. El Rumblar, sobre Baños de la Encina, tiene orillas de piedra donde la estructura está a la vista, que para quien empieza con el spinning es de agradecer.
+[Guadalén](/jaen/guadalen) y [Rumblar](/jaen/rumblar) completan el grupo. El Rumblar, sobre Baños de la Encina, tiene orillas de piedra donde la estructura está a la vista, algo de agradecer si empiezas con el spinning.
 
-## Dónde se devuelve el lucio
+[El Guadalmena](/jaen/guadalmena), entre la Sierra de Segura y el Condado, es otro de los grandes, con brazos largos entre pinar y olivar. Lejos de todo, y por eso tranquilo. Y [el Jándula](/jaen/jandula), dentro del parque natural de la Sierra de Andújar, es un embalse profundo de sierra, con black bass, barbo y boga.
 
-En Jaén el lucio está delimitado en cinco masas de agua de la provincia, y de las nuestras solo en dos: **[Giribaile](/jaen/giribaile) y [Rumblar](/jaen/rumblar)**. Ahí se pesca y se devuelve.
+## Lo legal, embalse a embalse
 
-En el resto —Tranco, Guadalén, La Bolera, Quiebrajano— un lucio hay que sacarlo del agua y sacrificarlo.
+**Black bass.** La Resolución de 19 de diciembre de 2019 delimita en Jaén los embalses de **El Tranco de Beas, Guadalén, El Dañador, Giribaile, Guadalmena, La Fernandina (Panzacola), Rumblar, Zocueca, Encinarejo, Jándula y Víboras**. De los ocho de esta guía, **[La Bolera](/jaen/la-bolera) y [Quiebrajano](/jaen/quiebrajano) no están**. Un black bass pescado allí no se devuelve: hay que sacarlo, sacrificarlo y retirarlo.
 
-Y con el black bass, ojo con dos: **[La Bolera](/jaen/la-bolera) y [Quiebrajano](/jaen/quiebrajano) no están dentro del área delimitada**. Un bass pescado ahí tampoco se devuelve.
+**Lucio.** Solo en **Guadalmena, La Fernandina (Panzacola), Giribaile, Zocueca y Rumblar**. De esta guía, por tanto, en Guadalmena, Giribaile y Rumblar. En el Tranco, Guadalén, el Jándula, La Bolera y Quiebrajano, un lucio se sacrifica.
 
-## La trampa de la trucha arcoíris
+**Carpa.** Se puede pescar donde esté presente, salvo en aguas trucheras y refugios de pesca. La excepción son algunos embalses trucheros donde ya estaba antes de 2007, y entre ellos están **el Tranco de Beas y La Bolera**.
 
-Esta merece su propio apartado porque es la que más fácil se malinterpreta, y he visto la lista circulando.
+**Trucha arcoíris.** Solo se puede pescar en los cotos del Anexo II de la orden. En Jaén son diez: **Don Marcos, Aguadero Hondo (embalse de Aguascebas), el embalse de La Bolera, Peralta, Cañamares, Velillos, Guadalbullón, San Juan, El Carrizal y Cambil**, cada uno con sus límites, su permiso y su cupo. Fuera de esos cotos, una trucha arcoíris se saca del agua y se sacrifica.
 
-La resolución de 2019 publica una relación de aguas de Jaén donde **se soltó** trucha arcoíris antes de 2007: La Bolera, Peralta, La Toba, Cañamares y unas cuantas más. Esa lista sigue publicada y se encuentra sin esfuerzo.
+## La trampa de la lista de 2007
 
-Leerla sola lleva a la conclusión contraria a la correcta. **No es una lista de aguas donde se puede pescar trucha arcoíris.** Es dónde se soltó hace veinte años.
+La resolución de 2019 publica una relación de aguas de Jaén donde **se soltó** trucha arcoíris antes de diciembre de 2007: La Bolera, Peralta, La Toba, Cañamares y unas cuantas más. Esa lista sigue publicada y se encuentra sin esfuerzo.
 
-Lo que manda es la orden vigente, y esa solo permite pescarla en los cotos de trucha arcoíris de su Anexo II. En Jaén son diez: **Don Marcos, Aguadero Hondo (embalse de Aguascebas), el embalse de [La Bolera](/jaen/la-bolera), Peralta, Cañamares, Velillos, Guadalbullón, San Juan, El Carrizal y Cambil**, cada uno con sus límites, su permiso y su cupo. Fuera de esos cotos, una trucha arcoíris capturada hay que sacarla del agua y sacrificarla, diga lo que diga aquella lista.
+Leerla sola lleva a la conclusión contraria a la correcta. **No es una lista de aguas donde se puede pescar trucha arcoíris.** Es dónde se soltó hace casi veinte años. Lo que manda es la orden vigente y sus cotos.
 
 ## Aguas trucheras y refugios
 
-Jaén es la provincia de Andalucía con más tramos declarados aguas trucheras o refugios de pesca: hay en el Guadalquivir, el Guadalentín, el Segura, el Zumeta y el Madera, entre otros.
+Jaén es la provincia de Andalucía con más tramos declarados aguas trucheras o refugios de pesca: hay en el Guadalquivir, el Guadalentín, el Segura, el Zumeta y el Madera, entre otros. En las aguas trucheras no se pesca la carpa, salvo las excepciones citadas.
 
-Dentro de un refugio no se pesca. Y los límites de un refugio **no coinciden con los del embalse ni con los del término municipal**, así que no basta con saber a qué pantano vas: hay que saber en qué tramo estás.
+Dentro de un refugio no se pesca. Y los límites de un refugio **no coinciden con los del embalse ni con los del término municipal**, así que no basta con saber a qué pantano vas: hay que saber en qué tramo estás. El río Valdearazos, por ejemplo, es refugio desde su nacimiento hasta 1.500 m aguas abajo de la cota del embalse del Quiebrajano.
+
+**Mejillón cebra.** En Jaén, el Anexo V.1 de la orden cita el embalse de **La Fernandina (Panzacola)**, que no está en esta guía. Si vas allí, solo se pesca desde la orilla en los tramos autorizados y hay que desinfectar el equipo.
+
+## Normas que valen en toda la provincia
+
+- **No cebes el puesto.** El artículo 9.4 prohíbe cebar las aguas antes o durante la pesca, salvo en competiciones oficiales.
+- **Horario.** De una hora antes de la salida del sol a una hora después de la puesta (artículo 4).
+- **Ni sonda ni barco cebador.** Prohibidos los sónares y buscadores de peces, los drones y las embarcaciones teledirigidas (artículo 10.5).
+- **Cangrejo rojo y lucioperca.** El cangrejo rojo solo lo pescan controladores autorizados (artículo 8.7), y la lucioperca no está entre las especies pescables.
+- **Barbo gitano.** Solo captura y suelta, del 1 de julio al 25 de febrero (artículo 7.2). Más detalle en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia).
+- **Presas.** No se pesca a menos de 200 m de una presa ni de una escala para peces (artículo 6).
 
 ## Cómo elegir
 
 - **A por black bass**: Giribaile o el Tranco de Beas.
-- **Y si además quieres lucio**: Giribaile o Rumblar, los únicos donde se devuelve.
+- **Y si además quieres lucio**: Giribaile, Rumblar o Guadalmena.
 - **Barbo**: La Bolera o Quiebrajano.
 - **Un día bonito**: el Tranco, en pleno Cazorla.
 - **Cerca de la capital**: Quiebrajano.
+- **Tranquilidad**: Guadalmena.
 
-En la [guía de Jaén](/jaen) tienes cada uno con sus especies, su acceso, cuánta agua lleva hoy y a cuánto te pilla.
+## Según de dónde salgas
+
+Tienes las distancias reales a cada embalse desde [Jaén capital](/cerca-de/jaen), [Úbeda](/cerca-de/ubeda) y [Linares](/cerca-de/linares). Y en la [guía de Jaén](/jaen), cada embalse con sus especies, su acceso y cuánta agua lleva hoy.
+
+Para profundizar por especie: [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia), [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia), [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia) y [mejores señuelos y cebos para embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
 
 ## Antes de salir
 
-[Licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Y el listado de áreas delimitadas, que en esta provincia tiene más letra pequeña que en ninguna: está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer).`,
+Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Y el listado de áreas delimitadas, que en esta provincia tiene más letra pequeña que en ninguna: está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer).
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
   },
   {
     slug: "donde-pescar-en-huelva",
-    titulo: "Dónde pescar en Huelva: la sierra de Aracena y el Andévalo",
+    titulo: "Dónde pescar en Huelva: la sierra de Aracena, el Andévalo y el Corumbel",
     entradilla:
-      "Seis embalses en dos paisajes que no se parecen. Cuál elegir según lo que busques, y por qué en Huelva la respuesta sobre el lucio no depende del embalse.",
+      "Siete embalses en dos paisajes que no se parecen. Cuál elegir según lo que busques y por qué en Huelva ningún lucio se puede devolver al agua.",
     provincia: "huelva",
     diasAtras: 2,
-    contenido: `Huelva tiene dos zonas de pesca continental y no se parecen en nada: la sierra de Aracena al norte, y el Andévalo al oeste. Elegir entre una y otra es la primera decisión, y cambia más la jornada que el señuelo que lleves.
+    contenido: `Huelva tiene dos zonas de pesca continental y no se parecen en nada: la sierra de Aracena al norte, y el Andévalo y el Condado al oeste y al sur. Elegir entre una y otra es la primera decisión, y cambia más la jornada que el señuelo que lleves. Esta guía repasa los **siete embalses** de la provincia que tiene la web y lo que dice el BOJA: por qué en Huelva la respuesta sobre el lucio no depende del embalse.
 
 ## La sierra de Aracena
 
 Agua limpia, encinar, dehesa y **barbo por todas partes**. Es la zona de Huelva que más se parece a la Sierra Norte de Sevilla, y está a poco más de una hora de la capital sevillana, cosa que mucha gente de allí no sabe.
 
-[Aracena](/huelva/aracena) y [Zufre](/huelva/zufre) son los dos principales. Zufre está encajonado entre dehesa y es de los sitios más bonitos para pasar el día. [Jarrama](/huelva/jarrama), entre Aroche y Cortegana, es el más apartado de los tres y el más tranquilo.
+[Aracena](/huelva/aracena) y [Zufre](/huelva/zufre) son los dos principales, los dos sobre el río Huelva. Zufre está encajonado entre dehesa y es de los sitios más bonitos para pasar el día. [Jarrama](/huelva/jarrama), entre Aroche y Cortegana, es el más apartado de los tres y el más tranquilo.
 
-Los tres son embalses de barbo antes que de bass. Hay bass, pero con el agua tan clara hay que afinar bastante más que en el Andévalo.
+Los tres son embalses de barbo antes que de black bass. Hay bass, pero con el agua tan clara hay que afinar bastante más que en el Andévalo.
 
 ## El Andévalo
 
 Aquí cambia el paisaje por completo: mucho más abierto, mucha menos sombra y embalses grandes de abastecimiento.
 
-[El Andévalo](/huelva/andevalo) es el gigante —634 hm³, de los mayores de Andalucía— con kilómetros de orilla. El problema aquí no es que no haya pesca: es elegir por dónde empezar. Escoge un brazo y trabájalo.
+[El Andévalo](/huelva/andevalo) es el gigante, de los mayores de Andalucía, con kilómetros de orilla. El problema aquí no es que no haya pesca: es elegir por dónde empezar. Escoge un brazo y trabájalo.
 
-[Chanza](/huelva/chanza) está pegado a la frontera portuguesa y es el más apartado de todos, que se traduce en menos gente y menos presión de pesca. Y [Piedras](/huelva/piedras), en Cartaya, es el más cercano a la costa y el de la carpa más fácil.
+[Chanza](/huelva/chanza) está pegado a la frontera portuguesa y es el más apartado de todos, lo que se traduce en menos gente y menos presión de pesca. Y [Piedras](/huelva/piedras), en Cartaya, es el más cercano a la costa y el de la carpa más fácil.
 
 En los tres el black bass está bien asentado, y en verano el sol es un factor real: aquí no hay dónde meterse. Gorra, agua y las horas de luz baja.
+
+## El Condado: el Corumbel
+
+[El Corumbel](/huelva/corumbel), junto a La Palma del Condado, es el pequeño de la provincia: unos 19 hm³ sobre el río Corumbel, afluente del Tinto. Está a un paso de la autovía y es una buena opción para una jornada corta de carpa y black bass sin cruzar media provincia.
 
 ## Lo del lucio, que en Huelva es distinto
 
 Si vienes de leer sobre Córdoba o Jaén, esto te va a chocar, y por eso conviene decirlo claro.
 
-En aquellas provincias hay que mirar embalse por embalse: el lucio está delimitado en unos sí y en otros no. **En Huelva no es cuestión de qué embalse.** No hay ninguna masa de agua de la provincia delimitada para el lucio. Ni una.
+En aquellas provincias hay que mirar embalse por embalse: el lucio está delimitado en unos sí y en otros no. **En Huelva no es cuestión de qué embalse.** La Resolución de 19 de diciembre de 2019 no delimita ninguna masa de agua de la provincia para el lucio. Ni una.
 
-Así que la respuesta es la misma en todo el territorio: un lucio capturado en Huelva hay que sacarlo del agua y sacrificarlo. Da igual dónde estés.
+Así que la respuesta es la misma en todo el territorio: un lucio capturado en Huelva hay que sacarlo del agua, sacrificarlo y retirarlo. Da igual dónde estés.
 
-Con el black bass es al revés y para bien: **los seis embalses de esta guía están dentro del área delimitada**, así que se pesca y se devuelve con normalidad en todos ellos. Huelva es la única provincia de las publicadas donde no hay que ir mirando cuál sí y cuál no.
+## Lo legal, embalse a embalse
 
-Y la trucha arcoíris no tiene zona autorizada en la provincia: solo se devuelve en cotos de trucha arcoíris, y aquí no hay.
+**Black bass.** La lista de Huelva es larga: Candoncillo, Silillos I y II, Nerva (Charca la Isla), Jarrama, Zumajo, Corumbel, Beas, Odiel-Perejil, Campofrío, Piedras, Los Machos, Chanza, Andévalo, Aracena, Zufre y muchos más. **Los siete embalses de esta guía están dentro**, así que el black bass se pesca y se devuelve con normalidad en todos ellos.
+
+**Carpa.** Su área es prácticamente toda Andalucía, salvo aguas trucheras y refugios de pesca.
+
+**Trucha arcoíris.** La orden no recoge ningún coto de trucha arcoíris en Huelva. Fuera de los cotos del Anexo II, una trucha arcoíris se sacrifica.
+
+**Refugios de pesca.** Dentro no se pesca. En Huelva están, entre otros, el arroyo de la Rocina en su tramo bajo, el estero de Domingo Rubio, las lagunas de Palos y Las Madres, el Parque Natural de Doñana al oeste del Parque Nacional y un tramo del río Odiel aguas abajo del embalse Odiel-Perejil.
+
+**Coto de ciprínidos.** La orden recoge en Huelva el coto de **Silillos I y II**, en Valverde del Camino, con sus propios días y condiciones.
+
+**Mejillón cebra.** Ninguno de los embalses de Huelva figura en el Anexo V.1 de la orden. Aun así, desinfecta el equipo al cambiar de agua: es obligatorio vaciar y limpiar el material después de pescar (artículo 11), y es lo que impide que el mejillón llegue desde otras provincias.
 
 ## El parque natural
 
 Los embalses del norte están dentro o en el entorno del parque natural de la Sierra de Aracena y Picos de Aroche, que tiene normativa propia de acceso, circulación y acampada además de la de pesca. No es lo mismo aparcar donde te apetezca que hacerlo donde se puede.
+
+## Normas que valen en toda la provincia
+
+- **No cebes el puesto.** El artículo 9.4 prohíbe cebar las aguas antes o durante la pesca, salvo en competiciones oficiales.
+- **Horario.** De una hora antes de la salida del sol a una hora después de la puesta (artículo 4).
+- **Ni sonda ni barco cebador.** Prohibidos los sónares y buscadores de peces, los drones y las embarcaciones teledirigidas (artículo 10.5).
+- **Cangrejo rojo y lucioperca.** El cangrejo rojo solo lo pescan controladores autorizados (artículo 8.7), y la lucioperca no está entre las especies pescables.
+- **Barbo gitano.** Solo captura y suelta, del 1 de julio al 25 de febrero (artículo 7.2). Más detalle en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia).
+- **Presas.** No se pesca a menos de 200 m de una presa ni de una escala para peces (artículo 6).
 
 ## Cómo elegir
 
@@ -913,14 +1018,21 @@ Los embalses del norte están dentro o en el entorno del parque natural de la Si
 - **A por black bass**: Andévalo o Chanza.
 - **Tranquilidad**: Jarrama o Chanza, los dos más apartados.
 - **Carpa fácil**: Piedras.
+- **Una jornada corta**: el Corumbel.
 - **Desde Sevilla y sin madrugar mucho**: Aracena o Zufre, poco más de una hora.
 - **Sombra en verano**: la sierra. En el Andévalo no hay.
 
-En la [guía de Huelva](/huelva) tienes cada uno con sus especies, su acceso, cuánta agua lleva hoy y a cuánto te pilla desde tu código postal.
+## Según de dónde salgas
+
+Tienes las distancias reales a cada embalse desde [Huelva capital](/cerca-de/huelva). Y en la [guía de Huelva](/huelva), cada embalse con sus especies, su acceso y cuánta agua lleva hoy.
+
+Para profundizar por especie: [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia), [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia), [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia) y [mejores señuelos y cebos para embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
 
 ## Antes de salir
 
-[Licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Y aunque en Huelva el black bass esté delimitado en los seis, el resto de reglas siguen aplicando: [qué hacer con un black bass](/blog/especies-invasoras-que-hacer) lo explica.`,
+Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Y aunque en Huelva el black bass esté delimitado en los siete, el resto de reglas siguen aplicando: [qué hacer con un black bass](/blog/especies-invasoras-que-hacer) lo explica.
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
   },
   {
     slug: "se-puede-comer-el-barbo",

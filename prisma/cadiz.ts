@@ -77,6 +77,10 @@ const EEI_BASS_Y_LUCIO =
   "trucha arcoíris no: solo se devuelve en cotos autorizados de trucha " +
   "arcoíris, y este no lo es.";
 
+/** Mejillón cebra (Anexo V.1.2.g de la Orden de 13/01/2023): Zahara-El Gastor, Arcos, Bornos, Los Hurones y Guadalcacín. */
+const MEJILLON_CEBRA =
+  "Además hay mejillón cebra, y la orden de vedas (Anexo V.1) pone condiciones: solo se pesca desde la orilla en los tramos autorizados y de la salida a la puesta del sol; no se puede entrar en el agua y la silla no puede tocarla; al agua solo van sedal, anzuelo, boya y sacadera, que hay que desinfectar después con agua con lejía antes de usarlos en otra agua. La embarcación o el pato necesitan autorización de navegación.";
+
 const SOL_Y_AGUA =
   "Orillas abiertas y con poca sombra: gorra, crema y agua de sobra de mayo a " +
   "septiembre.";
@@ -123,7 +127,7 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
     navegable: true,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: EEI_BASS_SIN_LUCIO,
+    notasLegales: EEI_BASS_SIN_LUCIO + " " + MEJILLON_CEBRA,
     avisosSanitarios: `${SOL_Y_AGUA} ${RIEGO} Con el nivel bajo queda fango blando al descubierto: no te fíes de la costra seca de la orilla, que debajo sigue blanda.`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -152,7 +156,7 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
     navegable: true,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: EEI_BASS_SIN_LUCIO,
+    notasLegales: EEI_BASS_SIN_LUCIO + " " + MEJILLON_CEBRA,
     avisosSanitarios: `${SOL_Y_AGUA} Hay actividad náutica y de remo: no lances hacia la zona de embarcaciones.`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -182,7 +186,7 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
     navegable: true,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: EEI_BASS_SIN_LUCIO,
+    notasLegales: EEI_BASS_SIN_LUCIO + " " + MEJILLON_CEBRA,
     avisosSanitarios: `${SOL_Y_AGUA} ${RIEGO} ${LEVANTE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
@@ -212,7 +216,7 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
     navegable: false,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: EEI_BASS_Y_LUCIO,
+    notasLegales: EEI_BASS_Y_LUCIO + " " + MEJILLON_CEBRA,
     avisosSanitarios:
       "Entorno del parque natural Sierra de Grazalema: además de la normativa " +
       "de pesca hay reglas propias de acceso, baño y navegación, y zonas de " +
@@ -245,7 +249,7 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
     navegable: false,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: EEI_BASS_SIN_LUCIO,
+    notasLegales: EEI_BASS_SIN_LUCIO + " " + MEJILLON_CEBRA,
     avisosSanitarios:
       "Embalse de abastecimiento: puede haber limitaciones de acceso, baño y " +
       `navegación. ${ORILLA_CON_PENDIENTE}`,

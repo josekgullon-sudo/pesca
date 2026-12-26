@@ -212,4 +212,90 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
 
 > Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)) y la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
   },
+  {
+    slug: "donde-pescar-en-almeria",
+    titulo: "Dónde pescar en Almería: Benínar, Cuevas de Almanzora y el cierre de 2026",
+    entradilla:
+      "Benínar y Cuevas de Almanzora, los dos embalses de Almería. Por qué allí no se devuelve el black bass y qué tramo sigue abierto por el mejillón cebra.",
+    provincia: "almeria",
+    diasAtras: 0,
+    contenido: `Almería es la provincia andaluza con menos agua dulce, y eso marca la pesca continental: aquí no se elige entre diez embalses, sino entre dos. [Benínar](/almeria/beninar), en la Alpujarra almeriense, y [Cuevas de Almanzora](/almeria/cuevas-de-almanzora), en el Levante, son los dos únicos embalses con lámina estable de la provincia. Y los dos tienen una particularidad legal que conviene saber antes de salir: **en Almería no hay ninguna agua delimitada para el black bass ni para el lucio**, y Cuevas de Almanzora está cerrado casi por completo desde abril de 2026 por el mejillón cebra.
+
+## Benínar: el embalse del Poniente
+
+[Benínar](/almeria/beninar) está sobre el río Adra, entre la sierra de Gádor y la de la Contraviesa, en los términos de Berja y Darrical. Es un embalse encajonado, con laderas empinadas y accesos a la lámina escasos, y con un nivel que cambia mucho a lo largo del año: lo que en primavera era una orilla cómoda puede ser en otoño una bajada de piedra suelta.
+
+Es el embalse de referencia del Poniente. Desde El Ejido se llega en poco rato, y para encontrar más agua dulce hay que irse a Granada, a Rules o a Béznar.
+
+En sus aguas hay black bass, carpa, barbo, carpín y alburno. La carpa es la especie más agradecida para quien pesca a fondo, y el black bass se mueve por las paredes y los cambios de pendiente de las orillas.
+
+Consejos prácticos:
+
+- **Mira el nivel antes de ir.** Con el embalse bajo, los accesos cambian y algunas orillas quedan lejos del agua.
+- **Calzado con suela agarrada.** Las bajadas tienen pendiente y piedra suelta.
+- **Sol y poca sombra.** De mayo a septiembre, gorra, crema y agua de sobra.
+- **No vayas solo** si vas a bajar hasta la lámina.
+
+## Cuevas de Almanzora: cerrado salvo un tramo
+
+[Cuevas de Almanzora](/almeria/cuevas-de-almanzora) es el embalse de referencia del Levante almeriense, sobre el río Almanzora. Paisaje árido de verdad: rambla, esparto y ni un árbol. Tiene black bass, carpa, barbo, carpín y alburno, pero hoy lo que manda es la normativa.
+
+Desde la **Resolución de 6 de abril de 2026** (BOJA nº 73), por la presencia de mejillón cebra, **el embalse está cerrado a la pesca con carácter general y para todas las especies**, de forma permanente hasta que desaparezcan las circunstancias que lo motivan. El cierre incluye también **el canal de remo y la laguna litoral** situados aguas abajo.
+
+Solo queda abierto un tramo:
+
+- **Zona oeste**, de unos **1.970 metros** de longitud.
+- Puntos extremos (ETRS89, huso 30N): X 595869 / Y 4133038 y X 596248 / Y 4132355.
+- Si el nivel cambia, los extremos se trasladan siguiendo la línea de máxima pendiente hasta donde esté el agua ese día.
+
+En ese tramo se pesca **desde la orilla**, con estas condiciones:
+
+- Solo entre la **salida y la puesta del sol**.
+- Sin meterse en el agua, y sin que la silla la toque.
+- En el agua solo el sedal, el anzuelo con su flotador o boya y la sacadera.
+- **Rejones prohibidos**, salvo en competiciones oficiales.
+- Embarcaciones, patos y otros medios flotantes, solo con autorización de navegación y estaciones de limpieza.
+- Desinfección obligatoria después de pescar: agua caliente a presión a más de 60 ºC o **1,25 ml de lejía por cada 10 litros de agua**.
+
+Lo tienes explicado paso a paso en [Cuevas de Almanzora 2026: cierre por mejillón cebra](/blog/cuevas-de-almanzora-mejillon-cebra-2026).
+
+## Lo legal en Almería
+
+**Black bass y lucio.** Ni la Resolución de 19 de diciembre de 2019 ni la Orden de 13 de enero de 2023 delimitan ninguna masa de agua de Almería para estas dos especies. Cualquier black bass o lucio capturado en la provincia, en Benínar o en Cuevas de Almanzora, **no se puede devolver al agua**: hay que sacarlo, sacrificarlo en el momento y retirarlo del medio natural, y solo se transporta muerto (artículo 8.6).
+
+**Carpa.** Su área es prácticamente toda Andalucía, salvo aguas trucheras y refugios de pesca. Es la especie que se puede pescar y devolver con normalidad en los dos embalses, fuera de la zona cerrada de Cuevas de Almanzora.
+
+**Trucha arcoíris.** La orden no recoge ningún coto de trucha arcoíris en Almería. Si cae una, se sacrifica.
+
+**Refugios de pesca.** Dentro no se pesca. En Almería son el arroyo del Horcajo, el barranco del Aguadero y los tramos de los ríos Huéneja, Nacimiento, Ohanes, Paterna y Picena incluidos en el Parque Nacional de Sierra Nevada.
+
+## Normas que valen en toda la provincia
+
+- **No cebes el puesto.** El artículo 9.4 prohíbe cebar las aguas antes o durante la pesca, salvo en competiciones oficiales.
+- **Horario.** De una hora antes de la salida del sol a una hora después de la puesta (artículo 4). En el tramo abierto de Cuevas de Almanzora, solo de la salida a la puesta del sol.
+- **Ni sonda ni barco cebador.** Prohibidos los sónares y buscadores de peces, los drones y las embarcaciones teledirigidas (artículo 10.5).
+- **Cangrejo rojo y lucioperca.** El cangrejo rojo solo lo pescan controladores autorizados (artículo 8.7), y la lucioperca no está entre las especies pescables.
+- **Barbo gitano.** Solo captura y suelta, del 1 de julio al 25 de febrero (artículo 7.2). Más detalle en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia).
+- **Presas.** No se pesca a menos de 200 m de una presa ni de una escala para peces (artículo 6).
+- **Desinfección.** Vacía y limpia el equipo después de cada jornada (artículo 11), sobre todo si has pescado en Cuevas de Almanzora.
+
+## Cómo elegir
+
+- **Carpa y una jornada tranquila**: Benínar, si lleva agua.
+- **Desde el Poniente**: Benínar, a un paso de El Ejido.
+- **Desde el Levante**: Cuevas de Almanzora, solo en el tramo oeste abierto y desde la orilla.
+- **Black bass**: puedes pescarlo en los dos, pero en Almería no se devuelve.
+
+## Según de dónde salgas
+
+Tienes las distancias reales a cada embalse desde [Almería capital](/cerca-de/almeria) y [El Ejido](/cerca-de/el-ejido). Y en la [guía de Almería](/almeria), cada embalse con sus especies, su acceso y cuánta agua lleva hoy.
+
+Para profundizar por especie: [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia), [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia), [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia) y [mejores señuelos y cebos para embalses de Andalucía](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
+
+## Antes de salir
+
+Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-andalucia) en vigor y seguro de responsabilidad civil. Lo de las áreas delimitadas está explicado en [qué hacer con un black bass](/blog/especies-invasoras-que-hacer).
+
+> Según la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)), la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)) y la Resolución de 6 de abril de 2026 ([BOJA nº 73](https://www.juntadeandalucia.es/boja/2026/73/BOJA26-073-00004-4929-01_00336165.pdf)). Compruébalo en el portal oficial antes de cada salida.`,
+  },
 ];

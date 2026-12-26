@@ -133,4 +133,37 @@ describe("artículos", () => {
       assert.ok(cuevas.includes(t), t);
     }
   });
+
+  it("las guías provinciales de Córdoba, Jaén, Cádiz, Huelva y Almería: largas, enlazadas y fieles al BOJA", () => {
+    const guias = ["donde-pescar-en-cordoba", "donde-pescar-en-jaen", "donde-pescar-en-cadiz", "donde-pescar-en-huelva", "donde-pescar-en-almeria"];
+    for (const s of guias) {
+      const a = ARTICULOS.find((x) => x.slug === s);
+      assert.ok(a, s);
+      assert.equal(a.provincia, s.replace("donde-pescar-en-", ""));
+      assert.ok(a.entradilla.length <= LARGO_DESCRIPCION, `${s}: ${a.entradilla.length}`);
+      assert.equal(recortarDescripcion(a.entradilla), a.entradilla);
+      assert.ok(!a.contenido.includes("|"), `${s} lleva una tabla`);
+      assert.ok(a.contenido.split(/\s+/).length >= 900, `${s} es demasiado corta`);
+      for (const enlace of [
+        `/${a.provincia}`, "/blog/licencia-de-pesca-andalucia",
+        "/blog/donde-pescar-black-bass-en-andalucia", "/blog/donde-pescar-carpa-en-andalucia",
+        "/blog/donde-pescar-lucio-en-andalucia", "/blog/pescar-barbo-gitano-en-andalucia",
+        "/blog/mejores-senuelos-y-cebos-embalses-andalucia",
+      ]) assert.ok(a.contenido.includes(`](${enlace})`), `${s} no enlaza a ${enlace}`);
+      assert.match(a.contenido, /\]\(\/cerca-de\//, `${s} no enlaza a ninguna página cerca-de`);
+      assert.match(a.contenido, /artículo 9\.4/, `${s} no avisa de la prohibición de cebar`);
+    }
+    const texto = (s: string) => ARTICULOS.find((x) => x.slug === s)!.contenido;
+    // Lucio: apartado tercero de la Resolución de 19/12/2019.
+    assert.match(texto("donde-pescar-en-cadiz"), /Solo en el embalse de \*\*Zahara-El Gastor\*\*/);
+    assert.match(texto("donde-pescar-en-cordoba"), /Solo en \*\*Puente Nuevo, La Breña II y Guadalmellato\*\*/);
+    assert.ok(texto("donde-pescar-en-cordoba").includes("es el único que no aparece"));
+    assert.match(texto("donde-pescar-en-huelva"), /no delimita ninguna masa de agua de la provincia para el lucio/);
+    assert.match(texto("donde-pescar-en-jaen"), /Guadalmena, La Fernandina \(Panzacola\), Giribaile, Zocueca y Rumblar/);
+    assert.match(texto("donde-pescar-en-jaen"), /Don Marcos, Aguadero Hondo/);
+    const almeria = texto("donde-pescar-en-almeria");
+    for (const t of ["1.970 metros", "595869", "4132355", "/blog/cuevas-de-almanzora-mejillon-cebra-2026", "no hay ninguna agua delimitada"]) {
+      assert.ok(almeria.includes(t), `almeria: falta ${t}`);
+    }
+  });
 });

@@ -765,7 +765,9 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     navegable: true,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: CO_IZNAJAR,
+    notasLegales:
+      CO_IZNAJAR +
+      " Además, por el siluro y el mejillón cebra, el Anexo V de la orden de vedas solo permite la pesca libre desde las zonas habilitadas de la orilla, en siete tramos delimitados, y desde embarcación autorizada únicamente en los 150 m frente a ellos; solo entre la salida y la puesta del sol. Líneas de hasta 100 m y 0,25 mm, sin trenzados; cebos vegetales, de masilla o excepcionalmente asticot, sin lombriz, pellets ni boilies; sin cucharillas y con señuelos de 9 cm como máximo. Todo siluro capturado se sacrifica.",
     avisosSanitarios:
       `${SOL_Y_AGUA} ${NIVEL_VARIABLE} Con viento se levanta oleaje de ` +
       "verdad: si sales en barca, mira el parte.",
@@ -794,7 +796,7 @@ export const SITIOS_ANDALUCIA: SitioAndalucia[] = [
     navegable: true,
     esAreaDelimitadaEEI: true,
     eeiComprobado: true,
-    notasLegales: CO_BASS_Y_LUCIO,
+    notasLegales: CO_BASS_Y_LUCIO + MEJILLON_CEBRA + " En La Breña II, además, no se pesca ni se navega en las colas de los ríos Cabrilla y Guadiato, dentro del parque natural de la Sierra de Hornachuelos.",
     avisosSanitarios: `${SOL_Y_AGUA} ${NIVEL_VARIABLE}`,
     mejorEpoca: PRIMAVERA_Y_OTONO,
     urlNivelAgua: null,
