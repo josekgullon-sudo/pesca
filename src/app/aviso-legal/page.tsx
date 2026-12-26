@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AvisoLegal } from "@/components/AvisoLegal";
 import { FECHA_DATOS_LEGALES } from "@/lib/avisos";
 import { HAY_ANALITICA } from "@/lib/analitica";
+import { HAY_GA4 } from "@/lib/google-analytics";
 import { hayQuePreguntar } from "@/lib/consentimiento";
 import { metadatosDePagina } from "@/lib/marca";
 
@@ -95,6 +96,11 @@ export default function PaginaAvisoLegal() {
                 que se recicla cada día; la IP no se guarda. Por eso esta web
                 no te pide permiso para cookies: no hay ninguna que pedir.
               </>
+            ) : HAY_GA4 ? (
+              <>
+                <strong>Si solo consultas la web</strong>, se cuentan las
+                visitas con Google Analytics.
+              </>
             ) : (
               <>
                 <strong>Si solo consultas la web</strong>, ninguno. No hay
@@ -102,6 +108,16 @@ export default function PaginaAvisoLegal() {
               </>
             )}
           </li>
+          {HAY_GA4 && (
+            <li>
+              <strong>Google Analytics</strong>: esta web usa Google Analytics
+              4 para saber cuántas visitas recibe y qué páginas se consultan.
+              Google pone cookies en tu navegador (como <code>_ga</code>) y
+              recibe datos de la visita, como la página vista, el navegador y
+              una dirección IP abreviada. Puedes bloquear estas cookies desde
+              la configuración de tu navegador.
+            </li>
+          )}
           <li>
             <strong>Si creas una cuenta</strong>: tu nombre visible, tu email y
             tu contraseña, que se guarda cifrada con bcrypt y no se puede
@@ -138,7 +154,9 @@ export default function PaginaAvisoLegal() {
             " El contador de visitas también es propio y corre en ese mismo servidor: las estadísticas no las ve nadie más."}
           {conAnuncios
             ? " El único servicio externo es Google AdSense, y solo si aceptas sus cookies."
-            : " No hay ningún servicio externo de analítica ni de publicidad."}
+            : HAY_GA4
+              ? " Las estadísticas de visitas se miden con Google Analytics, un servicio de Google."
+              : " No hay ningún servicio externo de analítica ni de publicidad."}
         </p>
       </section>
 

@@ -35,6 +35,9 @@ services:
       # Vacíos = no se envía ningún script al navegador.
       UMAMI_URL: "${UMAMI_URL:-}"
       UMAMI_WEBSITE_ID: "${UMAMI_WEBSITE_ID:-}"
+      # Google Analytics 4 (G-XXXXXXXXXX). Se lee al arrancar, no al compilar.
+      # Vacío = no se envía la etiqueta de Google al navegador.
+      GA_MEASUREMENT_ID: "${GA_MEASUREMENT_ID:-}"
       SEED_PASSWORD: "${SEED_PASSWORD:-cambiala-ya}"
       # Pon "no" cuando no quieras que el seed se ejecute en cada arranque.
       SEMBRAR_AL_ARRANCAR: "${SEMBRAR_AL_ARRANCAR:-si}"

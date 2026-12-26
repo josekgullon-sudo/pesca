@@ -5,6 +5,7 @@ import { Anuncios } from "@/components/Anuncios";
 import { AvisoLegal } from "@/components/AvisoLegal";
 import { Cabecera } from "@/components/Cabecera";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { BannerCookies, CambiarCookies } from "@/components/Consentimiento";
 import { NavegacionInferior } from "@/components/Navegacion";
 import { FECHA_DATOS_LEGALES } from "@/lib/avisos";
@@ -65,6 +66,7 @@ export default async function RootLayout({
       <body className="antialiased">
         <DatosEstructurados schema={schemaWebSite()} />
         <Analitica />
+        <GoogleAnalytics />
         <Anuncios />
 
         {/* El armazón ocupa la pantalla entera y es cada bloque el que centra
