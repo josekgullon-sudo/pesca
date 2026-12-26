@@ -98,12 +98,17 @@ todas con comentarios. Las que importan:
 Todo desde el servidor, dentro del contenedor:
 
 ```bash
-docker exec -t pesca-app-1 npx tsx scripts/niveles.ts --probar   # nivel de embalses, en seco
-docker exec -t pesca-app-1 npx tsx scripts/niveles.ts            # lo aplica
+docker/actualizar-niveles.sh --probar                             # nivel de embalses, en seco
+docker/actualizar-niveles.sh                                      # lo aplica (cron: miércoles 07:20)
 docker exec -t pesca-app-1 npm run fotos -- --solo=especies      # fotos de Commons
 docker exec -t pesca-app-1 npm run admin -- correo@ejemplo.com   # da rol de administrador
 docker exec pesca-app-1 printenv VERSION_APP                     # qué commit corre
 ```
+
+**El nivel no se lanza con `docker exec` dentro de `pesca-app-1`**: leer el
+boletín pasa de 1 GB y el contenedor de la web tiene ese límite, así que el OOM
+mataba el proceso a medias y los 66 embalses se quedaban «sin dato de nivel».
+`docker/actualizar-niveles.sh` lo corre en un contenedor aparte con 3 GB.
 
 `VERSION_APP` lleva el SHA corto grabado en la imagen. Se añadió porque hubo
 **tres diagnósticos falsos seguidos** por ejecutar comandos antes de que el

@@ -1,5 +1,6 @@
 /**
- * Fotos reales de Wikimedia Commons, curadas a mano en prisma/fotos.json.
+ * Fotos reales de Wikimedia Commons (y alguna de Flickr con licencia libre,
+ * en el campo `externa`), curadas a mano en prisma/fotos.json.
  *
  *     npm run fotos                          lo que falte o haya cambiado en fotos.json
  *     npm run fotos -- --todas               vuelve a bajarlo todo lo de fotos.json
@@ -124,6 +125,30 @@ export function licenciaUsable(licencia) {
   );
 }
 
+/**
+ * Metadatos de una foto que no está en Commons (Flickr, sobre todo).
+ *
+ * Commons da autor y licencia por su API; Flickr no sin clave, así que se
+ * copian a mano en fotos.json tras comprobarlos en la página de la foto
+ * (licencia, autor y, si la tiene, la posición GPS). Solo se aceptan las
+ * direcciones de los servidores de imágenes de Flickr y Commons, para que un
+ * error al copiar no acabe bajando cualquier cosa.
+ */
+export function metaExterna(externa) {
+  if (!externa || typeof externa !== "object") return null;
+  const { url, autor, licencia, fuente } = externa;
+  if (![url, autor, licencia, fuente].every((v) => typeof v === "string" && v.trim())) return null;
+  let host;
+  try {
+    host = new URL(url).hostname;
+    if (new URL(fuente).protocol !== "https:") return null;
+  } catch {
+    return null;
+  }
+  if (!["live.staticflickr.com", "upload.wikimedia.org"].includes(host)) return null;
+  return { url, autor: autorCorto(autor), licencia, fuente };
+}
+
 /** Nombre con huella del contenido: cambia la foto, cambia la URL. */
 export function nombreConHuella(slug, contenido) {
   const huella = createHash("sha256").update(contenido).digest("hex").slice(0, 10);
@@ -236,8 +261,12 @@ async function main() {
           });
           if (!registro) throw new Error("no existe en la base de datos");
 
-          const meta = await metadatos(entrada.archivo, miniatura);
-          if (!meta?.url) throw new Error("no está en Commons: " + entrada.archivo);
+          const meta = entrada.externa
+            ? metaExterna(entrada.externa)
+            : await metadatos(entrada.archivo, miniatura);
+          if (!meta?.url) {
+            throw new Error(entrada.externa ? "datos de la foto externa incompletos" : "no está en Commons: " + entrada.archivo);
+          }
           if (!licenciaUsable(meta.licencia)) throw new Error("licencia no usable (" + meta.licencia + ")");
 
           if (plan.comprobar) {

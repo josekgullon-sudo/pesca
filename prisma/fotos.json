@@ -1,5 +1,5 @@
 {
-  "_nota": "Fotos de Wikimedia Commons revisadas a mano (título, descripción, categoría y GPS cuando lo hay). Autor y licencia se leen de Commons al bajarlas: npm run fotos.",
+  "_nota": "Fotos de Wikimedia Commons revisadas a mano (título, descripción, categoría y GPS cuando lo hay). Autor y licencia se leen de Commons al bajarlas: npm run fotos. Las de Flickr van en «externa» con autor y licencia copiados de su página tras comprobarlos.",
   "especies": {
     "black-bass": {
       "archivo": "Largemouth Bass (Micropterus salmoides) (51327213074).jpg"
@@ -229,6 +229,37 @@
     },
     "zufre": {
       "archivo": "Desagüe presa de Zufre - panoramio.jpg"
+    },
+    "cala": {
+      "externa": {
+        "url": "https://live.staticflickr.com/2826/33666150872_dd12c7e79d_b.jpg",
+        "autor": "Nuria (NuriFito)",
+        "licencia": "Dominio público (Public Domain Mark 1.0)",
+        "fuente": "https://www.flickr.com/photos/148678034@N08/33666150872"
+      },
+      "_nota": "Flickr, «Embalse de Cala. Parque Natural de la Sierra Norte de Sevilla», 29/12/2013, geolocalizada en 37,7213 -6,0960 (orilla del embalse). Revisada el 26/12/2026."
+    },
+    "agrio": {
+      "archivo": "Pantano de Aznalcollar 19-11-06.JPG",
+      "_nota": "«Pantano de Aznalcóllar»: el embalse del Agrio, el único de ese término; mismo autor que la foto de la contrapresa del río Agrio. Revisada el 26/12/2026."
+    },
+    "la-colada": {
+      "externa": {
+        "url": "https://live.staticflickr.com/2711/4481460547_7910583646_b.jpg",
+        "autor": "Julen Iturbe-Ormaetxe",
+        "licencia": "CC BY-SA 2.0",
+        "fuente": "https://www.flickr.com/photos/22822888@N00/4481460547"
+      },
+      "_nota": "Flickr, «Embalse de La Colada», 31/03/2010, desde la presa (ruta GR-48 por Los Pedroches). Revisada el 26/12/2026."
+    },
+    "guadalen": {
+      "externa": {
+        "url": "https://live.staticflickr.com/4199/35345697886_fe2484a9b2_b.jpg",
+        "autor": "LydiaCG Fotografía",
+        "licencia": "CC BY-SA 2.0",
+        "fuente": "https://www.flickr.com/photos/153142288@N08/35345697886"
+      },
+      "_nota": "Flickr, «Pantano de Guadalén, Jaén», 25/03/2017. Revisada el 26/12/2026."
     }
   },
   "articulos": {
@@ -369,20 +400,16 @@
   },
   "sinFoto": {
     "sitios": {
-      "guadalmellato": "En Commons solo hay recortes de prensa de 1909 de la inauguración; ninguna foto actual del embalse. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "la-colada": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "andevalo": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "piedras": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "jarrama": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "guadalen": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "casasola": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "cala": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "cazalla-de-la-sierra": "Sin foto libre verificada del propio sitio. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "los-molinos": "Sin foto libre verificada del propio sitio. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "puebla-de-cazalla": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "agrio": "Sin fotos del embalse en Commons. Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "colomera": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026). Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse.",
-      "retortillo": "Sin foto libre verificada del propio embalse en Commons (diciembre de 2026). Revisado de nuevo el 26/12/2026 (categorías, Wikidata y fotos geolocalizadas a 10 km): sin foto libre del embalse."
+      "guadalmellato": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse. En Commons solo hay recortes de prensa de 1909 y el canal del Guadalmellato, que no es el embalse.",
+      "andevalo": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "piedras": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "jarrama": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "casasola": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse. Solo hay una del río Campanillas unos 800 m aguas abajo de la presa (Commons, CC BY-SA 2.0), descartada por no ser el embalse.",
+      "cazalla-de-la-sierra": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "los-molinos": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "puebla-de-cazalla": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "colomera": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse.",
+      "retortillo": "Revisado de nuevo el 26/12/2026 con las coordenadas reales de Wikidata (Commons a 3,5 km, categorías de embalses y presas de Andalucía, Wikidata P18/P373) y Flickr con licencia CC o dominio público vía Openverse: sin foto libre del propio embalse."
     },
     "articulos": {},
     "aparejos": {}

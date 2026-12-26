@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { IconoLuna } from "./IconoLuna";
 import { TarjetaClima } from "./TarjetaClima";
+import { actividadDe, ESTILO_ACTIVIDAD } from "@/lib/actividad";
 import type { Clima } from "@/lib/clima";
 import {
   DIAS_SEMANA,
@@ -59,16 +61,16 @@ function fondoNota(n: number): string {
   return "border-borde";
 }
 
-const ICONO_FASE: Record<string, string> = {
-  "Luna nueva": "🌑",
-  Creciente: "🌒",
-  "Cuarto creciente": "🌓",
-  "Gibosa creciente": "🌔",
-  "Luna llena": "🌕",
-  "Gibosa menguante": "🌖",
-  "Cuarto menguante": "🌗",
-  Menguante: "🌘",
-};
+/** La luna con su fase real, en SVG (los emojis cambian de un sistema a otro). */
+function Luna({ d, className }: { d: DiaSolunar; className: string }) {
+  return (
+    <IconoLuna
+      iluminacion={d.fase.iluminacion}
+      creciente={d.fase.fraccion < 0.5}
+      className={className}
+    />
+  );
+}
 
 function Periodos({
   titulo, lista, fuerte,
@@ -158,7 +160,13 @@ export function Calendario({
   nivelPorcentaje = null,
   nivelMedianaHistorica = null,
   nombreSitio,
+  soloMes = false,
 }: {
+  /**
+   * En /calendario el «hoy» y los próximos días ya los pinta `HoyYProximos`
+   * arriba; aquí solo hace falta el mes, la nota desglosada y el tiempo.
+   */
+  soloMes?: boolean;
   punto: Punto;
   mejorEpoca: string;
   anio: number;
@@ -229,6 +237,7 @@ export function Calendario({
   return (
     <div className="space-y-10">
       {/* --- Hoy --- */}
+      {!soloMes && (
       <section className="tarjeta p-5 md:p-6">
         <p className="text-sm font-bold uppercase tracking-wide text-texto-suave">
           {fechaLarga(deHoy.d.fecha)}
@@ -247,16 +256,17 @@ export function Calendario({
         </div>
       </section>
 
-      <div className={`grid gap-5 ${clima ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+      )}
+
+      <div className={`grid gap-5 ${soloMes ? (clima ? "lg:grid-cols-2" : "") : clima ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
         {/* --- Luna y sol: esto son datos, no estimaciones --- */}
+        {!soloMes && (
         <section className="tarjeta p-5">
           <h2 className="text-sm font-bold uppercase tracking-wide text-texto-suave">
             Luna y sol
           </h2>
           <p className="mt-3 flex items-center gap-2 text-xl font-bold">
-            <span aria-hidden className="text-2xl">
-              {ICONO_FASE[deHoy.d.fase.nombre] ?? "🌙"}
-            </span>
+            <Luna d={deHoy.d} className="h-7 w-7" />
             {deHoy.d.fase.nombre}
           </p>
           <p className="text-sm text-texto-suave">
@@ -277,7 +287,10 @@ export function Calendario({
           </dl>
         </section>
 
+        )}
+
         {/* --- Periodos --- */}
+        {!soloMes && (
         <section className="tarjeta space-y-4 p-5">
           <h2 className="text-sm font-bold uppercase tracking-wide text-texto-suave">
             Periodos solunares
@@ -285,6 +298,7 @@ export function Calendario({
           <Periodos titulo="Mayores" lista={deHoy.d.mayores} fuerte />
           <Periodos titulo="Menores" lista={deHoy.d.menores} fuerte={false} />
         </section>
+        )}
 
         <TarjetaClima clima={clima ?? null} />
 
@@ -330,6 +344,7 @@ export function Calendario({
       </div>
 
       {/* --- Siete días --- */}
+      {!soloMes && (
       <section>
         <h2 className="titulo-seccion mb-4 font-bold">Los próximos siete días</h2>
         <ul className="grid grid-cols-4 gap-3 sm:grid-cols-7">
@@ -352,9 +367,7 @@ export function Calendario({
                   day: "numeric",
                 }).format(p.fecha)}
               </p>
-              <p aria-hidden className="text-lg">
-                {ICONO_FASE[p.d.fase.nombre] ?? "🌙"}
-              </p>
+              <Luna d={p.d} className="mx-auto my-1 h-6 w-6" />
               <p className={`font-bold tabular-nums ${claseNota(p.i.total)}`}>
                 {p.i.total}
               </p>
@@ -362,6 +375,7 @@ export function Calendario({
           ))}
         </ul>
       </section>
+      )}
 
       {/* --- El mes --- */}
       <section>
@@ -400,12 +414,15 @@ export function Calendario({
               }`}
             >
               <p className="text-sm font-bold tabular-nums">{x.dia}</p>
-              <p aria-hidden className="text-sm leading-none">
-                {ICONO_FASE[x.d.fase.nombre] ?? "🌙"}
-              </p>
+              <Luna d={x.d} className="mx-auto my-1 h-4 w-4 sm:h-5 sm:w-5" />
               <p className={`text-sm font-bold tabular-nums ${claseNota(x.i.total)}`}>
                 {x.i.total}
               </p>
+              <span
+                aria-hidden
+                className={`mx-auto mt-1 block h-1 w-5 rounded-full ${ESTILO_ACTIVIDAD[actividadDe(x.i.total).clave].punto}`}
+              />
+              <span className="sr-only">Actividad {actividadDe(x.i.total).etiqueta.toLowerCase()}</span>
             </div>
           ))}
         </div>
@@ -416,32 +433,38 @@ export function Calendario({
         <h2 className="titulo-seccion mb-4 font-bold">
           Los mejores días de {mesLargo(medianocheLocal(anio, mes, 15))}
         </h2>
-        <ul className="space-y-2">
-          {mejores.map((x, k) => (
-            <li
-              key={x.dia}
-              className={`tarjeta flex flex-wrap items-center justify-between gap-3 border-2 p-4 ${fondoNota(x.i.total)}`}
-            >
-              <div>
-                <p className="font-bold">
-                  {k + 1}. {fechaLarga(medianocheLocal(anio, mes, x.dia))}
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {mejores.map((x, k) => {
+            const act = actividadDe(x.i.total);
+            return (
+              <li
+                key={x.dia}
+                className={`tarjeta flex items-center gap-3 border-2 p-4 lg:flex-col lg:items-start ${ESTILO_ACTIVIDAD[act.clave].borde}`}
+              >
+                <Luna d={x.d} className="h-10 w-10 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
+                    Puesto {k + 1}
+                  </p>
+                  <p className="font-bold leading-tight first-letter:uppercase">
+                    {fechaLarga(medianocheLocal(anio, mes, x.dia))}
+                  </p>
+                  <p className="text-sm text-texto-suave">
+                    {x.d.fase.nombre} · {x.d.fase.iluminacion} %
+                  </p>
+                </div>
+                <p className={`text-2xl font-bold tabular-nums ${claseNota(x.i.total)}`}>
+                  {x.i.total}
+                  <span className="text-sm text-texto-suave">/100</span>
                 </p>
-                <p className="text-sm text-texto-suave">
-                  {ICONO_FASE[x.d.fase.nombre]} {x.d.fase.nombre} ·{" "}
-                  {x.d.fase.iluminacion}% iluminada
-                </p>
-              </div>
-              <p className={`text-2xl font-bold tabular-nums ${claseNota(x.i.total)}`}>
-                {x.i.total}
-                <span className="text-sm text-texto-suave">/100</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       {/* --- El descargo, y no en letra pequeña --- */}
-      <section className="rounded-xl border-2 border-borde bg-fondo-elevado p-5">
+      <section id="que-es-esto" className="scroll-mt-24 rounded-xl border-2 border-borde bg-fondo-elevado p-5">
         <h2 className="text-lg font-bold">Qué es esto y qué no</h2>
         <div className="mt-2 max-w-prose space-y-2 leading-relaxed text-texto-suave">
           <p>

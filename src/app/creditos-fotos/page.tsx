@@ -106,7 +106,8 @@ export default async function CreditosFotos() {
         >
           Wikimedia Commons
         </a>
-        , con licencias libres que permiten usarlas citando a su autor. Gracias a
+        , y algunas de Flickr, siempre con licencias libres (Creative Commons
+        o dominio público) que permiten usarlas citando a su autor. Gracias a
         quienes las hicieron y las compartieron.
       </p>
 

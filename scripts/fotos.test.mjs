@@ -5,6 +5,7 @@ import {
   esDelScript,
   esVersionDe,
   licenciaUsable,
+  metaExterna,
   limpiarHtml,
   nombreConHuella,
   queHacer,
@@ -116,5 +117,28 @@ describe("limpiar lo que trae Commons", () => {
   it("recorta la coletilla de contacto del autor", () => {
     assert.equal(autorCorto("Dieter Florian (To contact the author, ask on his talk page)"), "Dieter Florian");
     assert.equal(autorCorto(null), "Autor no indicado");
+  });
+});
+
+describe("fotos externas (Flickr)", () => {
+  const buena = {
+    url: "https://live.staticflickr.com/2826/33666150872_dd12c7e79d_b.jpg",
+    autor: "Nuria (NuriFito)",
+    licencia: "Dominio público (Public Domain Mark 1.0)",
+    fuente: "https://www.flickr.com/photos/148678034@N08/33666150872",
+  };
+  it("acepta una foto con todos sus datos", () => {
+    const m = metaExterna(buena);
+    assert.equal(m.url, buena.url);
+    assert.equal(licenciaUsable(m.licencia), true);
+  });
+  it("rechaza lo que falte o venga de otro servidor", () => {
+    assert.equal(metaExterna({ ...buena, autor: "" }), null);
+    assert.equal(metaExterna({ ...buena, url: "https://ejemplo.com/foto.jpg" }), null);
+    assert.equal(metaExterna({ ...buena, fuente: "http://flickr.com/x" }), null);
+    assert.equal(metaExterna(null), null);
+  });
+  it("la licencia CC BY-SA de Flickr es usable", () => {
+    assert.equal(licenciaUsable("CC BY-SA 2.0"), true);
   });
 });

@@ -312,7 +312,7 @@ export default async function FichaSitio({
                     rel="noopener noreferrer"
                     className="underline underline-offset-2"
                   >
-                    Wikimedia Commons ↗
+                    {sitio.imagenFuente.includes("flickr.com") ? "Flickr" : "Wikimedia Commons"} ↗
                   </a>
                 </>
               )}
