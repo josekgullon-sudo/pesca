@@ -78,6 +78,13 @@ model Provincia {
   /// Solo se publica lo que tiene sitios cargados y normativa verificada.
   publicada Boolean @default(false)
 
+  /// Foto de cabecera de la provincia (paisaje de sus aguas). La baja
+  /// `npm run fotos` desde prisma/fotos.json, con su autor y licencia.
+  imagenUrl      String?
+  imagenAutor    String?
+  imagenLicencia String?
+  imagenFuente   String?
+
   sitios    Sitio[]
   articulos Articulo[]
 

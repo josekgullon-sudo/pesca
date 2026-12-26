@@ -37,7 +37,13 @@ export function FotoAparejo({
     // el optimizador sirve desde /_next/image, que queda fuera del middleware.
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={imagenUrl} alt={nombre} className={`object-cover ${className}`} />
+      <img
+        src={imagenUrl}
+        alt={nombre}
+        loading="lazy"
+        decoding="async"
+        className={`object-cover ${className}`}
+      />
     );
   }
 

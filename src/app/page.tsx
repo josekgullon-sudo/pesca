@@ -173,6 +173,7 @@ export default async function Home() {
             <img
               src={fotoPortada.imagenUrl ?? ""}
               alt=""
+              fetchPriority="high"
               className="h-full w-full object-cover"
             />
           ) : (
@@ -252,8 +253,22 @@ export default async function Home() {
               <li key={p.slug}>
                 <Link
                   href={`/${p.slug}`}
-                  className="tarjeta tarjeta-enlace flex h-full flex-col p-6"
+                  className="tarjeta tarjeta-enlace group flex h-full flex-col overflow-hidden"
                 >
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <BandaSitio
+                      tipo="embalse"
+                      imagenUrl={p.imagenUrl}
+                      slug={`provincia-${p.slug}`}
+                      credito={
+                        p.imagenAutor
+                          ? `${p.imagenAutor}${p.imagenLicencia ? ` · ${p.imagenLicencia}` : ""}`
+                          : null
+                      }
+                      className="foto-zoom absolute inset-0 h-full w-full"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-bold leading-tight">
                     Pescar en {p.nombre}
                   </h3>
@@ -275,6 +290,7 @@ export default async function Home() {
                   <span className="mt-4 font-semibold text-acento underline underline-offset-4">
                     Ver los sitios de {p.nombre}
                   </span>
+                  </div>
                 </Link>
               </li>
             ))}

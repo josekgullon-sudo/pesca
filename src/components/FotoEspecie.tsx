@@ -22,11 +22,13 @@ export function FotoEspecie({
   imagenUrl,
   estadoLegal,
   className = "",
+  prioridad = false,
 }: {
   nombre: string;
   imagenUrl: string | null;
   estadoLegal: string;
   className?: string;
+  prioridad?: boolean;
 }) {
   if (imagenUrl) {
     // Va con <img> y no con next/image a propósito. El optimizador de Next
@@ -38,6 +40,8 @@ export function FotoEspecie({
       <img
         src={imagenUrl}
         alt={nombre}
+        loading={prioridad ? "eager" : "lazy"}
+        decoding="async"
         className={`object-cover ${className}`}
       />
     );

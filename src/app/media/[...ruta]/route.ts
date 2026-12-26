@@ -44,8 +44,10 @@ export async function GET(
       headers: {
         "Content-Type": tipo,
         "Content-Length": String(info.size),
-        // El nombre del fichero es aleatorio y nunca se reescribe, así que se
-        // puede cachear para siempre. `public` para que también cacheen el
+        // El nombre del fichero nunca se reescribe: las subidas llevan nombre
+        // aleatorio y las de Commons una huella del contenido
+        // (embalse-1a2b3c4d5e.webp, ver scripts/fotos.mjs). Cambiar la foto
+        // cambia la URL, así que se puede cachear para siempre. `public` para que también cacheen el
         // proxy y cualquier CDN que se ponga delante: son los ficheros más
         // pesados de la web y los que más veces se piden.
         "Cache-Control": "public, max-age=31536000, immutable",

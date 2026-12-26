@@ -78,6 +78,7 @@ export async function generateMetadata({
       : `${a.nombre}: para qué sirve`,
     descripcion: a.descripcion.slice(0, 155),
     ruta: `/aparejos/${a.slug}`,
+    imagen: a.imagenUrl,
   });
 }
 
@@ -155,6 +156,19 @@ export default async function PaginaAparejo({
         <p className="text-xs text-texto-suave">
           Foto: {a.imagenAutor}
           {a.imagenLicencia && ` · ${a.imagenLicencia}`}
+          {a.imagenFuente && (
+            <>
+              {" · "}
+              <a
+                href={a.imagenFuente}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                Wikimedia Commons ↗
+              </a>
+            </>
+          )}
         </p>
       )}
 

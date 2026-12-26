@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
+import { rutaEnDisco } from "@/lib/imagenes";
 import { NOMBRE } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
 
@@ -10,7 +13,26 @@ import { prisma } from "@/lib/prisma";
  * sitios hay, en vez de la tarjeta genérica de la marca.
  *
  * Sin fuentes ni imágenes externas: se genera en el servidor y ahí no hay red.
+ * Si la provincia tiene foto real (la de `npm run fotos`), va de fondo: se lee
+ * del disco, no de internet.
  */
+
+/** La foto de la provincia en JPEG y en data URI, o null si no hay. */
+async function fondo(imagenUrl: string | null): Promise<string | null> {
+  if (!imagenUrl) return null;
+  const partes = imagenUrl.split("?")[0].replace(/^\/media\//, "").split("/");
+  const fichero = rutaEnDisco(partes);
+  if (!fichero) return null;
+  try {
+    const jpeg = await sharp(await readFile(fichero))
+      .resize(1200, 630, { fit: "cover" })
+      .jpeg({ quality: 78 })
+      .toBuffer();
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
 
 export const alt = `Dónde pescar, provincia a provincia · ${NOMBRE}`;
 export const size = { width: 1200, height: 630 };
@@ -23,8 +45,9 @@ export default async function Imagen({
 }) {
   const provincia = await prisma.provincia.findUnique({
     where: { slug: params.provincia, publicada: true },
-    select: { nombre: true, _count: { select: { sitios: true } } },
+    select: { nombre: true, imagenUrl: true, _count: { select: { sitios: true } } },
   });
+  const foto = await fondo(provincia?.imagenUrl ?? null);
 
   const titulo = provincia
     ? `Dónde pescar en ${provincia.nombre}`
@@ -46,7 +69,28 @@ export default async function Imagen({
           padding: "70px 80px",
         }}
       >
-        <div
+        {foto && (
+          // eslint-disable-next-line jsx-a11y/alt-text
+          <img
+            src={foto}
+            width={1200}
+            height={630}
+            style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, objectFit: "cover" }}
+          />
+        )}
+        {foto && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1200,
+              height: 630,
+              background: "linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.35))",
+            }}
+          />
+        )}
+        {!foto && <div
           style={{
             position: "absolute",
             left: -200,
@@ -56,8 +100,8 @@ export default async function Imagen({
             borderRadius: "50%",
             background: "#1d3c2e",
           }}
-        />
-        <div
+        />}
+        {!foto && <div
           style={{
             position: "absolute",
             left: -120,
@@ -67,7 +111,7 @@ export default async function Imagen({
             borderRadius: "50%",
             background: "#2b5a43",
           }}
-        />
+        />}
 
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           <div

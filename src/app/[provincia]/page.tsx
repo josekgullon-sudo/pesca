@@ -156,6 +156,40 @@ export default async function PaginaProvincia({
         </Link>
       </nav>
 
+      {/* Foto real de las aguas de la provincia, con su crédito. Sin foto no se
+          pinta nada: la ilustración genérica aquí no aporta. */}
+      {provincia.imagenUrl && (
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={provincia.imagenUrl}
+            alt={`Paisaje de agua en la provincia de ${provincia.nombre}`}
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-[16/9] w-full rounded-2xl object-cover sm:aspect-[21/8]"
+          />
+          {provincia.imagenAutor && (
+            <figcaption className="mt-2 text-xs text-texto-suave">
+              Foto: {provincia.imagenAutor}
+              {provincia.imagenLicencia && ` · ${provincia.imagenLicencia}`}
+              {provincia.imagenFuente && (
+                <>
+                  {" · "}
+                  <a
+                    href={provincia.imagenFuente}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    Wikimedia Commons ↗
+                  </a>
+                </>
+              )}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
       {/* El título primero y la descripción debajo. Al revés, quien entraba se
           encontraba un párrafo sin saber todavía de qué provincia hablaba. */}
       <div className="flex flex-wrap items-start justify-between gap-4">

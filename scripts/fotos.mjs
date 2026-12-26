@@ -1,32 +1,54 @@
 /**
- * Descarga fotos de Wikimedia Commons para las especies y para los sitios.
+ * Fotos reales de Wikimedia Commons, curadas a mano en prisma/fotos.json.
  *
- *     npm run fotos                    solo lo que aún no tiene foto
- *     npm run fotos -- --todas         vuelve a bajarlo todo
- *     npm run fotos -- --solo=especies deja los embalses en paz
- *     npm run fotos -- --solo=sitios   solo los embalses
+ *     npm run fotos                          lo que falte o haya cambiado en fotos.json
+ *     npm run fotos -- --todas               vuelve a bajarlo todo lo de fotos.json
+ *     npm run fotos -- --solo=especies       solo un tipo (o varios: --solo=sitios,provincias)
+ *     npm run fotos -- --comprobar           no descarga ni toca la base de datos: solo
+ *                                            comprueba que cada fichero existe en Commons
+ *                                            y que su licencia sigue siendo libre
  *
- * Lo de `--solo` está porque las fotos de los embalses se pueden estar
- * poniendo a mano, que casi siempre queda mejor: una foto tuya del sitio dice
- * más que la de Commons, que muchas veces es de la presa vista desde la
- * carretera. Las de las especies, en cambio, no hay por qué hacerlas uno.
+ * Tipos: especies, sitios, provincias, articulos, aparejos.
  *
- * Por qué un script y no imágenes metidas en el repositorio: las fotos de
- * Commons tienen autor y licencia, casi siempre Creative Commons con obligación
- * de atribuir. El script se trae la foto y también quién la hizo y bajo qué
- * licencia, lo guarda en la base de datos y la ficha lo pinta. Así las imágenes
- * son reales y están bien acreditadas.
+ * Por qué una lista curada y no una búsqueda automática: la búsqueda en
+ * Wikipedia metía falsos positivos (un pantano de La Rioja en la ficha de
+ * Sierra Boyera). Aquí cada foto se ha comprobado a mano —título, descripción,
+ * categoría y, si la tiene, la posición GPS— antes de entrar en la lista. Lo
+ * que no tiene foto libre del propio sitio se queda sin foto: es mejor la
+ * ilustración que la foto de otro embalse.
+ *
+ * Autor y licencia se leen de Commons (extmetadata) en el momento de bajar la
+ * foto, no de la lista: si alguien corrige la autoría en Commons, la web la
+ * recoge en la siguiente pasada.
+ *
+ * El nombre del fichero lleva una huella del contenido (sitio-1a2b3c4d5e.webp).
+ * La ruta /media sirve con caché «immutable» de un año, así que una foto nueva
+ * con el mismo nombre no la vería nadie hasta que caducara la caché. Con la
+ * huella, cambiar la foto cambia la URL.
+ *
+ * Nunca pisa una foto puesta a mano (subida desde la administración) salvo con
+ * --todas: solo sustituye lo que vino de aquí.
  *
  * Necesita conexión a internet.
  */
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { prisma } from "../src/lib/prisma.ts";
 
 const CARPETA = path.join(process.cwd(), "datos");
+const LISTA = path.join(process.cwd(), "prisma", "fotos.json");
 const AGENTE = "MapaDePesca/1.0 (https://mapadepesca.es)";
+
+/** Ancho final de cada tipo. Commons solo sirve miniaturas de anchos fijos. */
+export const TIPOS = {
+  especies: { modelo: "especie", ancho: 1200, miniatura: 1280 },
+  sitios: { modelo: "sitio", ancho: 1600, miniatura: 1920 },
+  provincias: { modelo: "provincia", ancho: 1600, miniatura: 1920 },
+  articulos: { modelo: "articulo", ancho: 1600, miniatura: 1920 },
+  aparejos: { modelo: "aparejo", ancho: 900, miniatura: 960 },
+};
 
 // --- Funciones puras, separadas para poder probarlas sin red ---------------
 
@@ -46,12 +68,21 @@ export function limpiarHtml(texto) {
   return limpio || null;
 }
 
+/** El autor a veces trae coletillas largas («To contact the author...»). */
+export function autorCorto(autor) {
+  if (!autor) return "Autor no indicado";
+  const sinColeta = autor
+    .replace(/\(?\s*to contact the author[^)]*\)?/i, "")
+    .replace(/\s*\(talk\)|\s*\(discusión\)/gi, "")
+    .trim();
+  return sinColeta.length > 80 ? sinColeta.slice(0, 77).trimEnd() + "…" : sinColeta || "Autor no indicado";
+}
+
 /** De https://upload.wikimedia.org/.../Micropterus_salmoides.jpg saca el nombre. */
 export function nombreDeFichero(url) {
   if (!url) return null;
   try {
     const partes = new URL(url).pathname.split("/").filter(Boolean);
-    // Las miniaturas repiten el nombre del original en el penúltimo tramo.
     const indice = partes.indexOf("thumb");
     const bruto = indice === -1 ? partes.at(-1) : partes.at(-2);
     return bruto ? decodeURIComponent(bruto) : null;
@@ -60,34 +91,7 @@ export function nombreDeFichero(url) {
   }
 }
 
-/**
- * ¿Sirve esta imagen como foto?
- *
- * La imagen principal de un artículo de Wikipedia es la de la ficha, y en las
- * especies eso muchas veces es un mapa de distribución, un grabado antiguo o
- * un esquema en vez de una foto del bicho. Estas son las pistas que lo delatan.
- */
-export function pareceFoto(nombreFichero) {
-  if (!nombreFichero) return false;
-
-  const n = nombreFichero.toLowerCase();
-
-  // Los SVG nunca son fotos: son mapas, escudos o esquemas.
-  if (!/\.(jpe?g|png|webp)$/.test(n)) return false;
-
-  const sospechosas = [
-    "map", "mapa", "range", "distribution", "distribucion", "distribución",
-    "locator", "location", "localizacion", "localización", "ubicacion",
-    "logo", "icon", "icono", "escudo", "bandera", "flag", "coat", "seal",
-    "diagram", "diagrama", "chart", "graph", "grafico", "gráfico",
-    "stamp", "sello", "drawing", "dibujo", "illustration", "ilustracion",
-    "skeleton", "esqueleto", "anatomy", "anatomia", "scheme", "esquema",
-    "wikispecies", "disambig", "question_book", "commons-",
-  ];
-  return !sospechosas.some((s) => n.includes(s));
-}
-
-/** Saca autor, licencia y página de origen de la respuesta de imageinfo. */
+/** Saca autor, licencia, página de origen y miniatura de la respuesta de imageinfo. */
 export function leerMetadatos(json) {
   const paginas = json?.query?.pages;
   if (!paginas) return null;
@@ -98,18 +102,19 @@ export function leerMetadatos(json) {
 
   const extra = info.extmetadata ?? {};
   return {
-    url: info.url ?? null,
-    autor: limpiarHtml(extra.Artist?.value) ?? "Autor no indicado",
+    url: info.thumburl ?? info.url ?? null,
+    autor: autorCorto(limpiarHtml(extra.Artist?.value)),
     licencia: limpiarHtml(extra.LicenseShortName?.value) ?? "Ver en Commons",
     fuente: info.descriptionurl ?? null,
   };
 }
 
-/** ¿Es una licencia que nos deja usar la foto atribuyendo? */
+/** ¿Es una licencia que nos deja usar la foto atribuyendo? Sin NC ni ND. */
 export function licenciaUsable(licencia) {
   if (!licencia) return false;
   const l = licencia.toLowerCase();
   if (l.includes("fair use") || l.includes("non-free")) return false;
+  if (/\bnc\b|\bnd\b|noncommercial|non-commercial|noderiv/.test(l)) return false;
   return (
     l.includes("cc") ||
     l.includes("public domain") ||
@@ -119,266 +124,193 @@ export function licenciaUsable(licencia) {
   );
 }
 
-// --- Red -------------------------------------------------------------------
-
-async function pedirJson(url) {
-  const respuesta = await fetch(url, { headers: { "User-Agent": AGENTE } });
-  if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
-  return respuesta.json();
+/** Nombre con huella del contenido: cambia la foto, cambia la URL. */
+export function nombreConHuella(slug, contenido) {
+  const huella = createHash("sha256").update(contenido).digest("hex").slice(0, 10);
+  return slug + "-" + huella + ".webp";
 }
 
-/** Todas las imágenes de un artículo, no solo la de la ficha. */
-async function imagenesDelArticulo(idioma, titulo) {
-  const datos = await pedirJson(
-    `https://${idioma}.wikipedia.org/w/api.php?action=query&format=json` +
-      `&prop=images&imlimit=40&redirects=1&titles=${encodeURIComponent(titulo)}`,
-  );
-  const pagina = Object.values(datos?.query?.pages ?? {})[0];
-  return (pagina?.images ?? []).map((i) =>
-    i.title.replace(/^(File|Archivo|Imagen):/, ""),
-  );
+/** ¿Este fichero es una versión de la foto de este slug (con o sin huella)? */
+export function esVersionDe(fichero, slug) {
+  return fichero === slug + ".webp" || new RegExp("^" + slug.replace(/[-]/g, "\\-") + "-[0-9a-f]{10}\\.webp$").test(fichero);
+}
+
+/** ¿La foto actual la puso este script (o la versión anterior), y no una persona? */
+export function esDelScript(imagenUrl, carpeta, slug) {
+  if (!imagenUrl) return true;
+  const fichero = imagenUrl.split("?")[0].split("/").at(-1) ?? "";
+  return imagenUrl.startsWith("/media/" + carpeta + "/") && esVersionDe(fichero, slug);
 }
 
 /**
- * Busca una foto probando varios términos y los dos idiomas. Primero la imagen
- * de la ficha del artículo; si esa no parece una foto, se recorre el resto de
- * imágenes del artículo hasta dar con una que sí lo parezca.
+ * Qué hay que hacer, según los argumentos.
+ *
+ * Se prueba porque equivocarse aquí no se deshace: al cambiar la imagen se
+ * borra del disco la anterior.
  */
-async function buscarFoto(terminos) {
-  const motivos = [];
-
-  for (const termino of terminos.filter(Boolean)) {
-    for (const idioma of ["es", "en"]) {
-      try {
-        const resumen = await pedirJson(
-          `https://${idioma}.wikipedia.org/api/rest_v1/page/summary/` +
-            encodeURIComponent(termino),
-        );
-
-        const principal =
-          resumen?.originalimage?.source ?? resumen?.thumbnail?.source;
-        const nombrePrincipal = nombreDeFichero(principal);
-
-        if (principal && pareceFoto(nombrePrincipal)) {
-          return { fichero: nombrePrincipal, motivos };
-        }
-        if (principal) {
-          motivos.push(
-            `${idioma}:${termino} descartada la principal ("${nombrePrincipal}")`,
-          );
-        }
-
-        // La de la ficha no vale: buscamos entre el resto del artículo.
-        const titulo = resumen?.titles?.canonical ?? termino;
-        for (const fichero of await imagenesDelArticulo(idioma, titulo)) {
-          if (pareceFoto(fichero)) return { fichero, motivos };
-        }
-        motivos.push(`${idioma}:${termino} sin ninguna foto utilizable`);
-      } catch (error) {
-        motivos.push(`${idioma}:${termino} ${error.message}`);
-      }
+export function queHacer(argv) {
+  const puesto = argv.find((a) => a.startsWith("--solo="));
+  const solo = puesto?.slice("--solo=".length);
+  const validos = Object.keys(TIPOS);
+  let tipos = validos;
+  if (puesto !== undefined) {
+    tipos = (solo ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+    const malos = tipos.filter((t) => !validos.includes(t));
+    if (tipos.length === 0 || malos.length > 0) {
+      throw new Error("--solo acepta " + validos.join(", ") + ', no "' + solo + '".');
     }
   }
-  return { fichero: null, motivos };
+  return {
+    todas: argv.includes("--todas"),
+    comprobar: argv.includes("--comprobar"),
+    tipos,
+  };
 }
 
-async function buscarMetadatos(nombreFichero) {
-  const datos = await pedirJson(
+// --- Red -------------------------------------------------------------------
+
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function pedir(url, comoJson = true) {
+  for (let intento = 0; intento < 5; intento++) {
+    try {
+      const respuesta = await fetch(url, {
+        headers: { "User-Agent": AGENTE },
+        signal: AbortSignal.timeout(60_000),
+      });
+      if (respuesta.ok) {
+        if (!comoJson) return Buffer.from(await respuesta.arrayBuffer());
+        const datos = await respuesta.json();
+        if (!datos.error) return datos;
+      } else if (respuesta.status === 404) {
+        throw new Error("HTTP 404");
+      }
+    } catch (error) {
+      if (String(error.message).includes("404")) throw error;
+    }
+    await esperar(2000 * (intento + 1));
+  }
+  throw new Error("Commons no responde: " + url.slice(0, 80));
+}
+
+async function metadatos(archivo, miniatura) {
+  const titulo = archivo.startsWith("File:") ? archivo : "File:" + archivo;
+  const datos = await pedir(
     "https://commons.wikimedia.org/w/api.php?action=query&format=json" +
-      "&prop=imageinfo&iiprop=extmetadata|url&titles=" +
-      encodeURIComponent(`File:${nombreFichero}`),
+      "&prop=imageinfo&iiprop=extmetadata|url&iiurlwidth=" + miniatura +
+      "&titles=" + encodeURIComponent(titulo),
   );
   return leerMetadatos(datos);
 }
 
-async function descargarYGuardar(url, carpeta, slug, ancho) {
-  const respuesta = await fetch(url, { headers: { "User-Agent": AGENTE } });
-  if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status} al descargar`);
-
-  const original = Buffer.from(await respuesta.arrayBuffer());
-  const procesada = await sharp(original)
-    .rotate()
-    .resize({ width: ancho, withoutEnlargement: true, fit: "inside" })
-    .webp({ quality: 82 })
-    .toBuffer();
-
-  const destino = path.join(CARPETA, carpeta);
-  await mkdir(destino, { recursive: true });
-  await writeFile(path.join(destino, `${slug}.webp`), procesada);
-
-  return {
-    ruta: `/media/${carpeta}/${slug}.webp`,
-    kb: Math.round(procesada.length / 1024),
-  };
-}
-
-/** Baja una foto y devuelve lo que hay que guardar en la base de datos. */
-async function conseguirFoto(terminos, carpeta, slug, ancho) {
-  const { fichero, motivos } = await buscarFoto(terminos);
-  if (!fichero) throw new Error(motivos.join("; ") || "sin foto");
-
-  const meta = await buscarMetadatos(fichero);
-  if (meta && !licenciaUsable(meta.licencia)) {
-    throw new Error(`licencia no usable (${meta.licencia})`);
-  }
-  if (!meta?.url) throw new Error("no se ha podido resolver la imagen");
-
-  const { ruta, kb } = await descargarYGuardar(meta.url, carpeta, slug, ancho);
-  return {
-    kb,
-    licencia: meta.licencia,
-    datos: {
-      imagenUrl: ruta,
-      imagenAutor: meta.autor,
-      imagenLicencia: meta.licencia,
-      imagenFuente: meta.fuente,
-    },
-  };
-}
-
 // --- Programa --------------------------------------------------------------
 
-const fallos = [];
-
-async function procesar(etiqueta, terminos, carpeta, slug, ancho, guardar) {
-  try {
-    const { kb, licencia, datos } = await conseguirFoto(
-      terminos,
-      carpeta,
-      slug,
-      ancho,
-    );
-    await guardar(datos);
-    console.log(`  ✓ ${etiqueta} — ${kb} KB — ${licencia}`);
-    return true;
-  } catch (error) {
-    fallos.push({ etiqueta, motivo: error.message });
-    console.log(`  ✗ ${etiqueta} — ${error.message}`);
-    return false;
+async function borrarVersionesViejas(carpeta, slug, actual) {
+  const dir = path.join(CARPETA, carpeta);
+  for (const f of await readdir(dir).catch(() => [])) {
+    if (f !== actual && esVersionDe(f, slug)) await unlink(path.join(dir, f)).catch(() => {});
   }
-}
-
-/**
- * Qué hay que bajar, según los argumentos.
- *
- * Va aparte y se exporta para poder probarlo: equivocarse aquí y bajar de
- * Commons encima de unas fotos puestas a mano es de las cosas que no se
- * deshacen, porque al cambiar la imagen se borra del disco la anterior.
- */
-export function queHacer(argv) {
-  const puesto = argv.find((a) => a.startsWith("--solo="));
-  // Se mira si viene la opción, no si su valor es «verdadero»: un «--solo=»
-  // vacío daba una cadena vacía, se colaba por el if y acababa bajándolo todo,
-  // que es justo lo contrario de lo que se estaba pidiendo.
-  const solo = puesto?.slice("--solo=".length);
-  if (puesto !== undefined && solo !== "especies" && solo !== "sitios") {
-    throw new Error(`--solo solo acepta "especies" o "sitios", no "${solo}".`);
-  }
-  return {
-    todas: argv.includes("--todas"),
-    especies: solo !== "sitios",
-    sitios: solo !== "especies",
-  };
 }
 
 async function main() {
+  const { prisma } = await import("../src/lib/prisma.ts");
   const plan = queHacer(process.argv.slice(2));
-  const filtro = plan.todas ? {} : { imagenUrl: null };
+  const lista = JSON.parse(await readFile(LISTA, "utf8"));
+  const resumen = {};
+  const fallos = [];
 
-  if (plan.todas && plan.especies && plan.sitios) {
-    console.log(
-      "Con --todas se rehacen TODAS las fotos, también las que estén puestas a\n" +
-        "mano, y la anterior se borra del disco. Si las de los embalses las has\n" +
-        "puesto tú, usa --solo=especies.\n",
-    );
+  try {
+    for (const tipo of plan.tipos) {
+      const { modelo, ancho, miniatura } = TIPOS[tipo];
+      const entradas = Object.entries(lista[tipo] ?? {});
+      resumen[tipo] = { lista: entradas.length, nuevas: 0, alDia: 0, aMano: 0, fallos: 0 };
+      if (entradas.length === 0) continue;
+      console.log("\n" + tipo + " (" + entradas.length + "):");
+
+      for (const [slug, entrada] of entradas) {
+        const etiqueta = tipo + "/" + slug;
+        try {
+          const registro = await prisma[modelo].findFirst({
+            where: { slug },
+            select: { id: true, imagenUrl: true, imagenFuente: true },
+          });
+          if (!registro) throw new Error("no existe en la base de datos");
+
+          const meta = await metadatos(entrada.archivo, miniatura);
+          if (!meta?.url) throw new Error("no está en Commons: " + entrada.archivo);
+          if (!licenciaUsable(meta.licencia)) throw new Error("licencia no usable (" + meta.licencia + ")");
+
+          if (plan.comprobar) {
+            console.log("  ✓ " + etiqueta + " — " + meta.licencia + " — " + meta.autor);
+            resumen[tipo].alDia++;
+            continue;
+          }
+
+          if (!plan.todas && registro.imagenUrl && !esDelScript(registro.imagenUrl, tipo, slug)) {
+            console.log("  · " + etiqueta + " tiene foto puesta a mano; no se toca");
+            resumen[tipo].aMano++;
+            continue;
+          }
+
+          const original = await pedir(meta.url, false);
+          const procesada = await sharp(original)
+            .rotate()
+            .resize({ width: ancho, withoutEnlargement: true, fit: "inside" })
+            .webp({ quality: 80, effort: 5 })
+            .toBuffer();
+          const nombre = nombreConHuella(slug, procesada);
+          const ruta = "/media/" + tipo + "/" + nombre;
+
+          if (!plan.todas && registro.imagenUrl === ruta && registro.imagenFuente === meta.fuente) {
+            resumen[tipo].alDia++;
+            await mkdir(path.join(CARPETA, tipo), { recursive: true });
+            await writeFile(path.join(CARPETA, tipo, nombre), procesada);
+            continue;
+          }
+
+          await mkdir(path.join(CARPETA, tipo), { recursive: true });
+          await writeFile(path.join(CARPETA, tipo, nombre), procesada);
+          await prisma[modelo].update({
+            where: { id: registro.id },
+            data: {
+              imagenUrl: ruta,
+              imagenAutor: meta.autor,
+              imagenLicencia: meta.licencia,
+              imagenFuente: meta.fuente,
+            },
+          });
+          await borrarVersionesViejas(tipo, slug, nombre);
+          resumen[tipo].nuevas++;
+          console.log("  ✓ " + etiqueta + " — " + Math.round(procesada.length / 1024) + " KB — " + meta.licencia + " — " + meta.autor);
+        } catch (error) {
+          resumen[tipo].fallos++;
+          fallos.push(etiqueta + ": " + error.message);
+          console.log("  ✗ " + etiqueta + " — " + error.message);
+        }
+        await esperar(300);
+      }
+    }
+  } finally {
+    await prisma.$disconnect();
   }
 
-  const especies = plan.especies
-    ? await prisma.especie.findMany({
-        where: filtro,
-        orderBy: { nombreComun: "asc" },
-        select: { id: true, slug: true, nombreComun: true, nombreCientifico: true },
-      })
-    : [];
-
-  const sitios = plan.sitios
-    ? await prisma.sitio.findMany({
-        where: filtro,
-        orderBy: { nombre: "asc" },
-        select: { id: true, slug: true, nombre: true, municipio: true },
-      })
-    : [];
-
-  if (especies.length === 0 && sitios.length === 0) {
-    console.log("Nada que bajar con eso. Usa --todas para rehacer lo que ya tiene foto.");
-    return;
+  console.log("\nResumen:");
+  for (const [tipo, r] of Object.entries(resumen)) {
+    console.log("  " + tipo.padEnd(11) + " en lista " + r.lista + " · nuevas " + r.nuevas + " · al día " + r.alDia + " · a mano " + r.aMano + " · fallos " + r.fallos);
   }
-
-  let bien = 0;
-
-  if (especies.length > 0) {
-    console.log(`\nEspecies (${especies.length}):`);
-    for (const e of especies) {
-      const ok = await procesar(
-        `${e.nombreComun} (${e.nombreCientifico})`,
-        [e.nombreCientifico, e.nombreComun],
-        "especies",
-        e.slug,
-        900,
-        (datos) => prisma.especie.update({ where: { id: e.id }, data: datos }),
-      );
-      if (ok) bien++;
+  const huecos = lista.sinFoto ?? {};
+  for (const [tipo, slugs] of Object.entries(huecos)) {
+    if (plan.tipos.includes(tipo) && Object.keys(slugs).length > 0) {
+      console.log("  sin foto libre verificada (" + tipo + "): " + Object.keys(slugs).join(", "));
     }
   }
-
-  if (sitios.length > 0) {
-    console.log(`\nSitios (${sitios.length}):`);
-    for (const s of sitios) {
-      // Los ríos traen el tramo pegado ("Río Viar — de Melonares a Cantillana")
-      // y en Wikipedia el artículo se llama solo "Río Viar".
-      const base = s.nombre.split("—")[0].trim();
-      const municipio = s.municipio.split("/")[0].trim();
-      const ok = await procesar(
-        s.nombre,
-        [s.nombre, base, `${base} (${municipio})`],
-        "sitios",
-        s.slug,
-        1400,
-        (datos) => prisma.sitio.update({ where: { id: s.id }, data: datos }),
-      );
-      if (ok) bien++;
-    }
-  }
-
-  const total = especies.length + sitios.length;
-  console.log(`\n${bien} de ${total} con foto.`);
-
-  if (fallos.length > 0) {
-    console.log(
-      "\nLo que ha fallado se queda con la ilustración de color, que sigue\n" +
-        "funcionando. Puedes reintentarlo con: npm run fotos",
-    );
-
-    const sinRed = fallos.some((f) =>
-      /fetch failed|ENOTFOUND|ETIMEDOUT|ECONNREFUSED|HTTP 4\d\d/.test(f.motivo),
-    );
-    if (sinRed) {
-      console.log(
-        "\nParece un problema de conexión, no de que falten fotos.\n" +
-          "Comprueba que tienes internet y que nada bloquea wikipedia.org.",
-      );
-    }
-  }
+  if (fallos.length > 0) process.exitCode = 1;
 }
 
-// Cuando se importa desde un test no se ejecuta el programa. Se compara el
-// nombre exacto del fichero, no una subcadena: con `includes` bastaba con que
-// el test se llamara "t-fotos.mjs" para que el programa arrancara solo.
+// Cuando se importa desde un test no se ejecuta el programa.
 if (path.basename(process.argv[1] ?? "") === "fotos.mjs") {
-  main()
-    .catch((e) => {
-      console.error(e);
-      process.exit(1);
-    })
-    .finally(() => prisma.$disconnect());
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

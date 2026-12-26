@@ -58,7 +58,11 @@ export type CarpetaImagen =
   | "especies"
   | "sitios"
   | "articulos"
-  | "aparejos";
+  | "aparejos"
+  | "provincias";
+
+/** Carpetas de `datos/` que sirve /media. Las de Commons las llena `npm run fotos`. */
+const CARPETAS = ["uploads", "especies", "sitios", "articulos", "aparejos", "provincias"];
 
 export const RAIZ_DATOS = path.join(process.cwd(), "datos");
 
@@ -74,7 +78,7 @@ export function rutaEnDisco(partes: string[]): string | null {
   if (partes.length !== 2) return null;
 
   const [carpeta, nombre] = partes;
-  if (!["uploads", "especies", "sitios", "articulos"].includes(carpeta)) return null;
+  if (!CARPETAS.includes(carpeta)) return null;
   if (!/^[\w-]+\.(webp|jpg|jpeg|png)$/.test(nombre)) return null;
 
   const destino = path.join(RAIZ_DATOS, carpeta, nombre);

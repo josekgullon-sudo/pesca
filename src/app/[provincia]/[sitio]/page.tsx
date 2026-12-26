@@ -251,6 +251,7 @@ export default async function FichaSitio({
             imagenUrl={sitio.imagenUrl}
             slug={sitio.slug}
             className="h-full w-full"
+            prioridad
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </div>

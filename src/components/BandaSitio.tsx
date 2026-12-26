@@ -12,17 +12,31 @@ export function BandaSitio({
   imagenUrl,
   slug,
   className = "h-24 w-full",
+  credito,
+  prioridad = false,
 }: {
   tipo: string;
   imagenUrl: string | null;
   /** Hace únicos los degradados del SVG cuando hay varias tarjetas a la vez. */
   slug: string;
   className?: string;
+  /** «Autor · licencia», para el title de la foto. La atribución completa va en la ficha. */
+  credito?: string | null;
+  /** La foto de cabecera de una ficha: se pide la primera y sin esperar al scroll. */
+  prioridad?: boolean;
 }) {
   if (imagenUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={imagenUrl} alt="" className={`object-cover ${className}`} />
+      <img
+        src={imagenUrl}
+        alt=""
+        title={credito ? `Foto: ${credito}` : undefined}
+        loading={prioridad ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={prioridad ? "high" : undefined}
+        className={`object-cover ${className}`}
+      />
     );
   }
 

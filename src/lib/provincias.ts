@@ -35,6 +35,9 @@ export async function provinciasPublicadas() {
       nombre: true,
       comunidad: true,
       descripcion: true,
+      imagenUrl: true,
+      imagenAutor: true,
+      imagenLicencia: true,
       _count: { select: { sitios: true } },
     },
   });

@@ -1,0 +1,310 @@
+{
+  "_nota": "Fotos de Wikimedia Commons revisadas a mano (título, descripción, categoría y GPS cuando lo hay). Autor y licencia se leen de Commons al bajarlas: npm run fotos.",
+  "especies": {
+    "black-bass": {
+      "archivo": "Largemouth Bass (Micropterus salmoides) (51327213074).jpg"
+    },
+    "carpa-comun": {
+      "archivo": "Carp fly fishing (rotate).jpg"
+    },
+    "lucio": {
+      "archivo": "20121016-Snoek2-Fort2-5gr-Stilon16-Jan edit1-1080.jpg"
+    },
+    "trucha-arcoiris": {
+      "archivo": "Steelhead.jpg"
+    },
+    "trucha-comun": {
+      "archivo": "Bachforelle1.JPG"
+    },
+    "tenca": {
+      "archivo": "FemaleTench1.JPG"
+    },
+    "anguila-europea": {
+      "archivo": "Anguilla anguilla 01 by-dpc.jpg"
+    },
+    "carpin": {
+      "archivo": "Carassius gibelio 2008 G3.jpg"
+    },
+    "alburno": {
+      "archivo": "Alburnus alburnus 01 by-dpc.jpg"
+    },
+    "siluro": {
+      "archivo": "Säga meres.jpg"
+    },
+    "cacho": {
+      "archivo": "Squalius pyrenaicus 01 by-dpc.jpg"
+    },
+    "barbo": {
+      "archivo": "Barbo gitano (Barbus sclateri).jpg"
+    },
+    "boga-de-rio": {
+      "archivo": "Pseudochondrostoma willkommii1.jpg"
+    },
+    "lucioperca": {
+      "archivo": "Sander lucioperca 1.jpg"
+    },
+    "cangrejo-rojo-americano": {
+      "archivo": "Procambarus clarkii-1.jpg"
+    }
+  },
+  "provincias": {
+    "sevilla": {
+      "archivo": "Sevilla - Castilblanco de los Arroyos (7734164144).jpg"
+    },
+    "cadiz": {
+      "archivo": "Grazalema pantano.jpg"
+    },
+    "huelva": {
+      "archivo": "Sierra de Aracena (Huelva España).JPG"
+    },
+    "cordoba": {
+      "archivo": "Arroyo de Guadalora.JPG"
+    },
+    "jaen": {
+      "archivo": "Sierra Cazorla 071.jpg"
+    },
+    "malaga": {
+      "archivo": "And01ElChorro1.jpg"
+    },
+    "granada": {
+      "archivo": "Sierra Nevada from Llano de la Perniz Granada (1).JPG"
+    },
+    "almeria": {
+      "archivo": "Parque natural de Sierra María-Los Vélez - WLE Spain 2015.jpg"
+    }
+  },
+  "sitios": {
+    "cuevas-de-almanzora": {
+      "archivo": "Pantano Cuevas del Almanzora 01.jpg"
+    },
+    "beninar": {
+      "archivo": "Alm10EmbalseBéninar.jpg"
+    },
+    "bornos": {
+      "archivo": "Embalse-de-Bornos-P1420686.jpg"
+    },
+    "arcos-de-la-frontera": {
+      "archivo": "Embalse de Arcos.jpg"
+    },
+    "guadalcacin": {
+      "archivo": "Embalse Guadalcacin.jpg"
+    },
+    "zahara-el-gastor": {
+      "archivo": "Embalse de Zahara.jpg"
+    },
+    "los-hurones": {
+      "archivo": "LosHuronesJerez-P1070336.JPG"
+    },
+    "barbate": {
+      "archivo": "Presa de Barbate (33092578006).jpg"
+    },
+    "celemin": {
+      "archivo": "ElCelemin.JPG"
+    },
+    "guadarranque": {
+      "archivo": "Embalse de Guadarranque.jpg"
+    },
+    "charco-redondo": {
+      "archivo": "CharcoRedondo-LosAlcornocales 25052012174.jpg"
+    },
+    "iznajar": {
+      "archivo": "EmbalseDeIznájar.jpg"
+    },
+    "la-brena-ii": {
+      "archivo": "La Breña Reservoir aerial 1.jpg"
+    },
+    "puente-nuevo": {
+      "archivo": "Embalse de Puente Nuevo (Espiel) 001.jpg"
+    },
+    "sierra-boyera": {
+      "archivo": "Embalse de Sierra Boyera.jpg"
+    },
+    "bembezar": {
+      "archivo": "Embalse de Bembézar, vista general.jpg"
+    },
+    "negratin": {
+      "archivo": "Embalse del Negratín01.jpg"
+    },
+    "cubillas": {
+      "archivo": "Embalse del Cubillas.jpg"
+    },
+    "canales": {
+      "archivo": "Embalse de Canales Rio Genil 2.jpg"
+    },
+    "beznar": {
+      "archivo": "Mirador en la presa de Beznar.jpg"
+    },
+    "quentar": {
+      "archivo": "Embalse de Quéntar 01.JPG"
+    },
+    "el-portillo": {
+      "archivo": "Embalse del Portillo.JPG"
+    },
+    "rules": {
+      "archivo": "Reservoir Rules dam Spain 2.jpg"
+    },
+    "chanza": {
+      "archivo": "Barragem do Chança.JPG"
+    },
+    "aracena": {
+      "archivo": "Embalse de Aracena - panorámica.jpg"
+    },
+    "giribaile": {
+      "archivo": "Giribaile K01.jpg"
+    },
+    "rumblar": {
+      "archivo": "Rumblar reservoir 1.jpg"
+    },
+    "la-bolera": {
+      "archivo": "JDCANO PANTANO BOLERA.jpg"
+    },
+    "quiebrajano": {
+      "archivo": "Cara interior de la presa del Quiebrajano.jpg"
+    },
+    "la-vinuela": {
+      "archivo": "Pantano de La Viñuela.jpg"
+    },
+    "guadalhorce-guadalteba": {
+      "archivo": "Stausee bei Guadalhorce - 52344811613.jpg"
+    },
+    "la-concepcion": {
+      "archivo": "Pantano de Río Verde.jpg"
+    },
+    "torre-del-aguila": {
+      "archivo": "Embalse de Torre del Águila (6623266035).jpg"
+    },
+    "jose-toran": {
+      "archivo": "Embalse José Torán-IMG20260725132120.jpg"
+    },
+    "el-pintado": {
+      "archivo": "Embalse del Pintado, Cazalla de la Sierra (Sevilla).jpg"
+    },
+    "la-minilla": {
+      "archivo": "Embalse de la Minilla, Sierra Norte, Sevilla (16604989900).jpg"
+    },
+    "gergal": {
+      "archivo": "Embalse de El Gergal.jpg"
+    },
+    "huesna": {
+      "archivo": "Embalse de Huesna.jpg"
+    },
+    "guadaira-oromana": {
+      "archivo": "Guadaira1.JPG"
+    },
+    "guadalquivir-cantillana-alcala-del-rio": {
+      "archivo": "Embalse de Alcalá del Río.JPG"
+    },
+    "viar-melonares-cantillana": {
+      "archivo": "Viar.jpg"
+    }
+  },
+  "articulos": {
+    "pescar-con-ninos": {
+      "archivo": "Child fishes in stream.jpg"
+    },
+    "que-cebo-para-carpa": {
+      "archivo": "Carp fishing jp 23 Ib common carp Cheshire carp fishery.jpg"
+    },
+    "como-leer-un-embalse": {
+      "archivo": "Orilla de Alcorlo.jpg"
+    },
+    "especies-invasoras-que-hacer": {
+      "archivo": "Clark Lake Largemouth v3.jpg"
+    },
+    "black-bass-sevilla": {
+      "archivo": "Largemouth bass caught and released in the Tennessee river (chickamaugua lake) 2013-10-30 00-02.jpg"
+    },
+    "cangrejo-rojo-americano": {
+      "archivo": "Cray-fish August 2008-1.jpg"
+    },
+    "se-puede-comer-el-barbo": {
+      "archivo": "Barbo gitano (Barbus sclateri).jpg"
+    },
+    "donde-pescar-en-cadiz": {
+      "archivo": "Embalse-de-Bornos-P1420686.jpg"
+    },
+    "donde-pescar-en-cordoba": {
+      "archivo": "EmbalseDeIznájar.jpg"
+    },
+    "donde-pescar-en-huelva": {
+      "archivo": "Embalse de Aracena - panorámica.jpg"
+    },
+    "donde-pescar-en-jaen": {
+      "archivo": "Rumblar reservoir 1.jpg"
+    },
+    "cuando-pescar-sevilla": {
+      "archivo": "Embalse de la Minilla, Sierra Norte, Sevilla (16604989900).jpg"
+    }
+  },
+  "aparejos": {
+    "crankbait-pequeno": {
+      "archivo": "Wobbler 2008 G1.jpg"
+    },
+    "spinnerbait-blanco": {
+      "archivo": "Spinnerbait.jpg"
+    },
+    "popper-superficie": {
+      "archivo": "Popper zum Angeln.jpg"
+    },
+    "paseante-superficie": {
+      "archivo": "Zwei Wobbler für das Angeln an der Oberfläche.jpg"
+    },
+    "vinilo-shad-blanco": {
+      "archivo": "Twister 2008 G01.jpg"
+    },
+    "cabeza-plomada": {
+      "archivo": "Jig-Twister lure 2009 G1.jpg"
+    },
+    "texas-rig": {
+      "archivo": "Texas Rig.jpg"
+    },
+    "maiz-dulce": {
+      "archivo": "Sweet Corns.jpg"
+    },
+    "lombriz-de-tierra": {
+      "archivo": "Lumbricus terrestris (26559560801).jpg"
+    },
+    "pan": {
+      "archivo": "Fresh made bread 05.jpg"
+    },
+    "canamo-tostado": {
+      "archivo": "HempSeed.jpg"
+    },
+    "engodo-de-barbo": {
+      "archivo": "Zanęta na ryby (Murowana Goslina), groundbait.jpg"
+    }
+  },
+  "sinFoto": {
+    "sitios": {
+      "guadalmellato": "En Commons solo hay recortes de prensa de 1909 de la inauguración; ninguna foto actual del embalse.",
+      "la-colada": "Sin fotos del embalse en Commons.",
+      "andevalo": "Sin fotos del embalse en Commons.",
+      "zufre": "Solo hay el aliviadero, el pueblo y una estación de tren; ninguna vista del embalse.",
+      "piedras": "Sin fotos del embalse en Commons.",
+      "jarrama": "Sin fotos del embalse en Commons.",
+      "tranco-de-beas": "Sin foto libre verificada del propio embalse.",
+      "guadalen": "Sin fotos del embalse en Commons.",
+      "casasola": "Sin fotos del embalse en Commons.",
+      "cala": "Sin fotos del embalse en Commons.",
+      "cazalla-de-la-sierra": "Sin foto libre verificada del propio sitio.",
+      "los-molinos": "Sin foto libre verificada del propio sitio.",
+      "puebla-de-cazalla": "Sin fotos del embalse en Commons.",
+      "agrio": "Sin fotos del embalse en Commons."
+    },
+    "articulos": {
+      "licencia-de-pesca-andalucia": "Sin foto libre que encaje con el tema.",
+      "empezar-a-pescar-equipo-basico": "Sin foto libre que encaje con el tema.",
+      "devolver-un-pez-al-agua": "Sin foto libre que encaje con el tema.",
+      "pesca-sin-muerte": "Sin foto libre que encaje con el tema."
+    },
+    "aparejos": {
+      "pellets-halibut": "Sin foto libre del cebo o señuelo concreto.",
+      "montaje-fondo-corredizo": "Sin foto libre del cebo o señuelo concreto.",
+      "masilla-pan-matalahuva": "Sin foto libre del cebo o señuelo concreto.",
+      "vinilo-senko-negro": "Sin foto libre del cebo o señuelo concreto.",
+      "vinilo-senko-sandia-purpurina": "Sin foto libre del cebo o señuelo concreto.",
+      "vinilo-shad-chartreuse": "Sin foto libre del cebo o señuelo concreto.",
+      "vinilo-shad-verde-sandia": "Sin foto libre del cebo o señuelo concreto."
+    }
+  }
+}

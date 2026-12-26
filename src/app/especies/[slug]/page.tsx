@@ -158,6 +158,7 @@ export default async function FichaEspecie({
             imagenUrl={especie.imagenUrl}
             estadoLegal={especie.estadoLegal}
             className="h-56 w-full rounded-xl sm:h-72"
+            prioridad
           />
           {(especie.imagenAutor || especie.imagenLicencia) && (
             <figcaption className="mt-2 text-xs text-texto-suave">

@@ -147,6 +147,11 @@ export default async function RootLayout({
                           Aviso legal y privacidad
                         </Link>
                       </li>
+                      <li>
+                        <Link href="/creditos-fotos" className="hover:text-acento">
+                          Créditos de las fotos
+                        </Link>
+                      </li>
                     </ul>
                   </div>
                 </nav>
