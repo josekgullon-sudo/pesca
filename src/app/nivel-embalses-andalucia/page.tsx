@@ -61,8 +61,7 @@ function Diferencia({ puntos }: { puntos: number | null }) {
   if (puntos === 0) return <span className="text-texto-suave">como suele estar</span>;
   return (
     <span className={puntos > 0 ? "text-verde-texto" : "text-rojo-texto"}>
-      {puntos > 0 ? "+" : "−"}
-      {Math.abs(puntos)} puntos sobre lo normal
+      {Math.abs(puntos)} {Math.abs(puntos) === 1 ? "punto" : "puntos"} {puntos > 0 ? "por encima" : "por debajo"} de lo normal
     </span>
   );
 }
