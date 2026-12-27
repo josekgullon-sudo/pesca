@@ -1,3 +1,4 @@
+import { calendarioIndexable, NOINDEX_FOLLOW } from "@/lib/indexacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,7 +47,12 @@ export async function generateMetadata({
   // La canónica siempre a la ruta sin mes: el histórico se navega con
   // parámetros y no queremos doce copias de la misma página por año.
   const meta = metadatosDePagina({
-    titulo: `Calendario solunar de ${s.nombre}: fases lunares y mejores horas`,
+    titulo: [
+      `Calendario solunar de ${s.nombre}: fases lunares y mejores horas`,
+      `Calendario solunar de ${s.nombre}: mejores horas`,
+      `Calendario solunar de ${s.nombre}`,
+      `${s.nombre}: calendario solunar`,
+    ],
     descripcion:
       `Salida y puesta de sol y de luna, fase lunar y periodos solunares en ${s.nombre}. ` +
       "Los mejores días del mes y a qué hora salir.",
@@ -54,9 +60,10 @@ export async function generateMetadata({
     imagen: `/${provincia}/opengraph-image`,
   });
 
-  return s.provincia.publicada
-    ? meta
-    : { ...meta, robots: { index: false, follow: false } };
+  if (!s.provincia.publicada) return { ...meta, robots: { index: false, follow: false } };
+  // Página de plantilla: sigue abierta y enlazada, pero solo se ofrece a
+  // Google la de los sitios que ya tuvieron búsquedas. Ver lib/indexacion.ts.
+  return calendarioIndexable(provincia, sitio) ? meta : { ...meta, robots: NOINDEX_FOLLOW };
 }
 
 export default async function CalendarioSitio({

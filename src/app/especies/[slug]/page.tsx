@@ -72,8 +72,15 @@ export async function generateMetadata({
     // Quien busca "carpa" quiere saber si se puede pescar y cómo, no leer una
     // enciclopedia: el título lo dice y así compite con las fichas genéricas.
     titulo: noSePuede
-      ? `${especie.nombreComun}: por qué no se puede pescar y qué hacer si cae`
-      : `${especie.nombreComun}: cómo pescarla y qué dice la ley`,
+      ? [
+          `${especie.nombreComun}: por qué no se puede pescar y qué hacer si cae`,
+          `${especie.nombreComun}: por qué no se puede pescar`,
+          `${especie.nombreComun}: qué hacer si cae`,
+        ]
+      : [
+          `${especie.nombreComun}: cómo pescarla y qué dice la ley`,
+          `${especie.nombreComun}: cómo pescarla`,
+        ],
     descripcion: noSePuede
       ? `${especie.nombreComun} (${especie.nombreCientifico}): su pesca no está autorizada. Qué dice la ley, por qué, y qué hacer si engancha una.`
       : especie.descripcion ||

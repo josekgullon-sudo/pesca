@@ -75,8 +75,8 @@ export async function generateMetadata({
     // El «cómo se monta» va en el título porque es la búsqueda: nadie escribe
     // «vinilo shad verde sandía», escriben «cómo montar un vinilo».
     titulo: a.comoMontar
-      ? `${a.nombre}: para qué sirve y cómo se monta`
-      : `${a.nombre}: para qué sirve`,
+      ? [`${a.nombre}: para qué sirve y cómo se monta`, `${a.nombre}: cómo se monta`, a.nombre]
+      : [`${a.nombre}: para qué sirve`, a.nombre],
     descripcion: a.descripcion,
     ruta: `/aparejos/${a.slug}`,
     imagen: a.imagenUrl,

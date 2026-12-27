@@ -1,3 +1,4 @@
+import { NOINDEX_FOLLOW, RANKING_PROVINCIAL_INDEXABLE } from "@/lib/indexacion";
 import type { Metadata } from "next";
 import { Ranking } from "@/components/Ranking";
 import { metadatosDePagina } from "@/lib/marca";
@@ -18,12 +19,14 @@ export async function generateMetadata({
   });
   const nombre = p?.nombre ?? "la provincia";
 
-  return metadatosDePagina({
-    titulo: `Ranking de pesca de ${nombre}: las capturas más grandes`,
+  const meta = metadatosDePagina({
+    titulo: [`Ranking de pesca de ${nombre}: las capturas más grandes`, `Ranking de pesca de ${nombre}`],
     descripcion: `Las piezas más grandes pescadas en ${nombre}, el récord de cada especie y quién va ganando.`,
     ruta: `/${provincia}/ranking`,
     imagen: `/${provincia}/opengraph-image`,
   });
+  // Sin contenido propio todavía (ver lib/indexacion.ts): abierta, pero fuera de Google.
+  return RANKING_PROVINCIAL_INDEXABLE ? meta : { ...meta, robots: NOINDEX_FOLLOW };
 }
 
 export default async function RankingProvincia({

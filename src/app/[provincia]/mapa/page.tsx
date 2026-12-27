@@ -1,3 +1,5 @@
+import { ResumenMapaProvincia } from "@/components/ResumenMapaProvincia";
+import { CIUDADES } from "@/lib/ciudades";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AvisoBorrador } from "@/components/AvisoBorrador";
@@ -27,13 +29,16 @@ export async function generateMetadata({
   const { provincia } = await params;
   const p = await prisma.provincia.findUnique({
     where: { slug: provincia },
-    select: { nombre: true, publicada: true },
+    select: { nombre: true, publicada: true, _count: { select: { sitios: true } } },
   });
   // Los filtros viajan en la URL: sin la canónica que pone el ayudante, cada
   // combinación sería otra página con el mismo mapa.
   const meta = metadatosDePagina({
-    titulo: `Mapa de pesca de ${p?.nombre ?? "la provincia"}`,
-    descripcion: `Dónde están los embalses y ríos de ${p?.nombre ?? "la provincia"} para pescar.`,
+    titulo: [
+      `Mapa de pesca de ${p?.nombre ?? "la provincia"}: embalses, ríos y nivel`,
+      `Mapa de pesca de ${p?.nombre ?? "la provincia"}`,
+    ],
+    descripcion: `Mapa de los ${p?._count.sitios ?? ""} embalses y ríos de ${p?.nombre ?? "la provincia"} para pescar: dónde está cada uno, cuánta agua lleva esta semana, cómo es el acceso y si es área delimitada de invasoras.`,
     ruta: `/${provincia}/mapa`,
     imagen: `/${provincia}/opengraph-image`,
   });
@@ -57,7 +62,7 @@ export default async function PaginaMapa({
   // el filtro se ignora en vez de medir desde un punto fijo.
   if (!ubicacion) filtros.tiempo = undefined;
 
-  const [sitios, especies] = await Promise.all([
+  const [sitios, especies, guia] = await Promise.all([
     prisma.sitio.findMany({
       where: {
         ...construirWhere(filtros, { tiempoAparte: Boolean(ubicacion) }),
@@ -75,12 +80,22 @@ export default async function PaginaMapa({
         latitud: true,
         longitud: true,
         avisosSanitarios: true,
+        nivelPorcentaje: true,
+        nivelFecha: true,
+        esAreaDelimitadaEEI: true,
+        eeiComprobado: true,
+        dificultadAcceso: true,
+        tieneSombra: true,
       },
     }),
     prisma.especie.findMany({
       where: { sitios: { some: { sitio: { provinciaId: provincia.id } } } },
       orderBy: { nombreComun: "asc" },
       select: { slug: true, nombreComun: true },
+    }),
+    prisma.articulo.findFirst({
+      where: { slug: `donde-pescar-en-${slugProvincia}`, publicada: true },
+      select: { slug: true, titulo: true },
     }),
   ]);
 
@@ -172,6 +187,13 @@ export default async function PaginaMapa({
         {AVISO_COORDENADAS_APROXIMADAS} El mapa necesita conexión: las teselas
         vienen de OpenStreetMap.
       </p>
+
+      <ResumenMapaProvincia
+        provincia={{ slug: provincia.slug, nombre: provincia.nombre }}
+        sitios={sitios}
+        ciudades={CIUDADES.filter((c) => c.provincia === provincia.slug).map((c) => ({ slug: c.slug, nombre: c.nombre }))}
+        guia={guia ? { slug: guia.slug, titulo: guia.titulo } : null}
+      />
     </div>
   );
 }

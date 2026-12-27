@@ -1,3 +1,5 @@
+import { TITULOS_SEO_BLOG } from "@/lib/titulos-seo";
+import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,7 +32,7 @@ export async function generateMetadata({
   if (!a) return { title: "Artículo" };
 
   return metadatosDePagina({
-    titulo: a.titulo,
+    titulo: TITULOS_SEO_BLOG[slug] ? [TITULOS_SEO_BLOG[slug], a.titulo] : a.titulo,
     descripcion: a.entradilla,
     ruta: `/blog/${slug}`,
     tipo: "article",
@@ -115,7 +117,7 @@ export default async function FichaArticulo({
             <figure className="mt-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={imagen.url}
+                {...atributosFoto(imagen.url, "(min-width: 768px) 720px, 100vw")}
                 alt={a.titulo}
                 width={1600}
                 height={900}
