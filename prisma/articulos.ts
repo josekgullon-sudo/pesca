@@ -38,101 +38,151 @@ export const ARTICULOS: ArticuloSemilla[] = [
     // pesca andalucía 2026»— y además obliga a acordarse: si el año del título
     // no coincide con el de las tarifas de abajo, el artículo está caducado y
     // se nota de un vistazo.
-    titulo: "Licencia de pesca en Andalucía 2026: precio, cómo sacarla y multas",
+    //
+    // Actualizado el 27/12/2026 con las tarifas oficiales de 2026 de la Junta
+    // (Ley 8/2025 de presupuestos y Decreto-ley 2/2026). Se mantiene el slug
+    // para no crear una segunda URL que compita por la misma búsqueda.
+    titulo: "Licencia de pesca en Andalucía 2026: precio, cómo sacarla online y requisitos",
     entradilla:
-      "8,14 € al año, por 1, 3 o 5 años, y el seguro obligatorio va aparte. Precios de 2026, exenciones, cómo sacarla paso a paso y qué pasa si pescas sin ella.",
-    provincia: "sevilla",
-    diasAtras: 21,
-    contenido: `Sí. Para pescar en aguas continentales de Andalucía —embalses, ríos, canales— hace falta la **licencia de pesca continental** en vigor, y hay que llevarla encima. No vale con haberla sacado: si no la puedes enseñar, es como no tenerla.
+      "Licencia básica: 8,14 € al año, por 1, 3 o 5 años, sin examen del pescador. Cómo sacarla online, modelo 046, seguro obligatorio y exenciones.",
+    provincia: null,
+    diasAtras: 0,
+    contenido: `Sí. Para pescar en aguas continentales de Andalucía —embalses, ríos y canales— necesitas la **licencia de pesca continental** en vigor y llevarla encima. Además necesitas el **seguro obligatorio de responsabilidad civil del pescador**, que no va incluido en la licencia y se contrata aparte.
 
-Y hace falta una segunda cosa que mucha gente no sabe: **seguro de responsabilidad civil** del pescador. No va incluido en la licencia y se contrata aparte.
+Y una buena noticia que todavía mucha gente no sabe: **en Andalucía no hay examen del pescador ni curso obligatorio** para sacar la licencia de pesca continental.
 
-## Cuánto cuesta
+## Cuánto cuesta la licencia de pesca en Andalucía en 2026
 
-Estas son las tarifas de la licencia básica de pesca continental de Andalucía:
+Tarifas vigentes en 2026 de la licencia de pesca continental:
 
-- **1 año**: 8,14 €
-- **3 años**: 24,42 €
-- **5 años**: 40,70 €
+- **Licencia básica**: 8,14 € por año. Se puede expedir por **1, 3 o 5 años**, así que sale por 8,14 €, 24,42 € o 40,70 € según el periodo que elijas (la tarifa anual multiplicada por los años).
+- **Recargo de pesca de trucha**: 4,08 € por año. Para añadirlo hace falta tener la licencia básica.
+- **Recargo por medio auxiliar con motor** (embarcación): 15,61 € por año.
+- **Recargo por medio auxiliar sin motor** (embarcación o artefacto flotante): 11,37 € por año.
+- **Licencia de pesca temporal**: 15,61 € por periodo autorizado, con una vigencia máxima de 15 días.
+- **Licencia interautonómica de pesca**: 25 € al año. Solo se expide por un año.
 
-Sacarla por tres o por cinco años no sale más barato por año: es exactamente la tarifa anual multiplicada. Lo que te ahorras es volver a hacer el trámite.
+Si vas a un coto de trucha común sin muerte gestionado por la Consejería, el permiso cuesta 5,77 €.
 
-Aparte está la **licencia interautonómica**, que sirve para pescar en varias comunidades: **25 €** y solo se expide por un año. A cambio incluye la licencia básica y los recargos de trucha y de medios auxiliares sin pagarlos por separado, así que si pescas trucha o fuera de Andalucía puede compensar aunque cueste el triple.
-
-> Tarifas de 2026, actualizadas por la Ley de Presupuestos de 2026 y el Decreto-ley 2/2026. Comprobadas el 10 de agosto de 2026 en el [Portal de Caza y Pesca de la Junta](https://www.juntadeandalucia.es/organismos/sostenibilidadmedioambienteyeconomiaazul/areas/flora-fauna-silvestres/caza-pesca.html). **Antes de pagar, míralo ahí**: las tasas se actualizan con cada ley de presupuestos.
+> Tarifas de 2026, fijadas por la Ley 8/2025, de 22 de diciembre, del Presupuesto de la Comunidad Autónoma de Andalucía para 2026, y modificadas por el Decreto-ley 2/2026, de 11 de marzo (licencia interautonómica, en vigor desde el 13 de marzo de 2026). Comprobadas el 27 de diciembre de 2026 en la página oficial de [tasas y precios públicos de pesca](https://www.juntadeandalucia.es/medioambiente/portal/web/caza-y-pesca/licencias-tasas/tasas-precios-publicos/pesca) y en la ficha de la [tasa de pesca continental](https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/tasasma-pescaconti.html). Las tasas se actualizan con cada ley de presupuestos: míralo ahí antes de pagar.
 
 ## Desde cuándo cuenta
 
-**No va por año natural**, que es lo que casi todo el mundo da por hecho. Al tramitarla eliges tú la fecha de inicio y el periodo de validez, así que una licencia de un año sacada en agosto te vale hasta agosto del siguiente, no hasta el 31 de diciembre.
+No va por año natural. En el trámite eliges la **fecha de inicio** y el **periodo de validez** (1, 3 o 5 años), así que una licencia de un año sacada en agosto vale hasta agosto del año siguiente.
 
-La interautonómica es la excepción: ahí es **un año desde el día en que se expide**, sin elegir.
+La interautonómica es distinta: vale **un año contado desde el día en que se expide**.
 
-## Quién no paga, o paga menos
+## Quién no paga o paga menos
 
-- **Mayores de 65 años**: exentos del pago. Ojo, exentos de pagar, no de tenerla: sigue siendo obligatoria, y se expide por el periodo máximo.
-- **Menores de 16 años**: 50 % de bonificación sobre la licencia básica.
-- **Ingreso Mínimo Vital o Renta Mínima de Inserción Social de Andalucía**: exentos del pago cumpliendo las condiciones establecidas.
+- **Mayores de 65 años**: exentos del pago. Exentos de pagar, no de tenerla: la licencia sigue siendo obligatoria y se les expide por el periodo máximo permitido.
+- **Beneficiarios del Ingreso Mínimo Vital o de la Renta Mínima de Inserción Social en Andalucía**: exentos del pago.
+- **Menores de 16 años**: bonificación del 50 % sobre la licencia básica.
 
-Tres cosas que conviene saber porque se dan por supuestas y no son así:
+Lo que conviene saber:
 
-- La bonificación de menores **no se aplica a los recargos ni a la licencia temporal**, solo a la básica.
-- **Nada de esto vale para la interautonómica**: esos 25 € se pagan enteros.
-- En los beneficios fiscales de 2026 **no aparece** una bonificación específica por discapacidad ni por familia numerosa. Si es tu caso, pregunta en la Delegación Territorial antes de dar por hecho que no la hay.
+- Estas exenciones y bonificaciones **no te libran de solicitar la licencia**.
+- Los **recargos** y la **licencia temporal** no tienen bonificación.
+- Ninguno de estos beneficios se aplica a la **licencia interautonómica**.
 
-## El seguro, que va aparte
+## ¿Hay examen del pescador en Andalucía?
 
-Esto es lo que más gente se salta. El seguro de responsabilidad civil **no está incluido en los 8,14 €**: es obligatorio y se contrata por tu cuenta con una aseguradora. Durante la pesca tienes que poder enseñar el justificante junto con la licencia y el DNI.
+No. Para la pesca continental basta con estar inscrito en el Registro Andaluz de Caza y Pesca Continental; la propia Junta indica que **no hay que cumplir ningún requisito previo específico, ni examen ni curso**.
 
-La Junta no publica ninguna tarifa porque no es una tasa suya. Como orientación, los seguros específicos de pesca suelen andar **entre 10 y 20 € al año** según coberturas y compañía —eso es un precio de mercado aproximado, no una cifra oficial—.
+El examen o el curso sí existen para la **caza**, y por eso se confunden. Además, la ficha oficial de la tasa recoge que, desde el **17 de febrero de 2024** y por el artículo 247 del Decreto-ley 3/2024, se modificó la Ley 8/2003 y ya no hace falta acreditar la aptitud y el conocimiento previo para la pesca continental.
 
-## Cómo sacarla, paso a paso
+## Cómo sacarla online, paso a paso
 
-La licencia la expide la Junta de Andalucía. Así es el trámite según el propio [Portal de Caza y Pesca](https://www.juntadeandalucia.es/medioambiente/portal/web/caza-y-pesca/licencias-tasas/licencias-caza-pesca/obtencion):
+La licencia se expide por vía telemática en el sistema de emisión de licencias del Portal de Caza y Pesca: [Solicitud de Licencias de Caza y Pesca Continental](https://www.juntadeandalucia.es/medioambiente/solicitudesweb/views/inicio.jsf).
 
-1. **Consigue tu NIR** (Número de Inscripción Registral) si no lo tienes. Es tu alta en el Registro Andaluz de Caza y Pesca Continental y no exige examen ni curso. Con **certificado digital** se obtiene en el mismo formulario de la licencia. Sin certificado, se pide en el registro de la Delegación Territorial de tu provincia (con copia del DNI) o por presentación electrónica general, y te lo comunican.
-2. **Contrata el seguro de responsabilidad civil** del pescador, porque te pedirán sus datos.
-3. **Entra en el trámite de expedición de licencias** con tu certificado electrónico, o con el de un representante: una gestoría, una tienda de pesca, un familiar.
-4. **Elige el tipo de licencia, la fecha de inicio y el periodo** (1, 3 o 5 años).
-5. **Indica los datos del seguro**, procesa la solicitud y **paga la tasa**. Los mayores de 65 años no pagan y la licencia se les expide por el periodo máximo.
-6. **Descarga y guarda la licencia** y el justificante de pago. Es lo que enseñarás si te la piden.
+1. **Consigue tu NIR** (Número de Identificación Registral) si es la primera vez. Es tu alta en el registro. Con **certificado digital** se obtiene en el propio formulario de solicitud de la licencia. Los menores de 14 años no pueden obtener el NIR por esta vía.
+2. **Contrata el seguro de responsabilidad civil** del pescador: te pedirán sus datos.
+3. **Entra con tu certificado electrónico**, o con el de un representante (una gestoría, una tienda de pesca, un familiar).
+4. **Elige el tipo de licencia, la fecha de inicio y el periodo** (1, 3 o 5 años), y los recargos si los necesitas.
+5. **Indica los datos del seguro**, procesa la solicitud y **paga la tasa**.
+6. **Descarga, guarda o imprime la licencia** y el justificante de pago.
 
-Los menores de 14 años no pueden sacar el NIR por la vía telemática: hace falta la autorización y el DNI del tutor legal.
+La licencia se emite en el acto, salvo incidencias ajenas a la Consejería.
 
-## Qué necesitas llevar cuando sales
+## Si no tienes certificado digital
 
-- La licencia de pesca continental de Andalucía, en vigor.
+- Para el **NIR**, si aún no estás inscrito: puedes pedirlo **en persona** en el registro de la Delegación Territorial de la Consejería de Sostenibilidad y Medio Ambiente de tu provincia, con copia del DNI, o por presentación electrónica general aportando el DNI en PDF. Cuando te lo asignen y te lo comuniquen, ya puedes obtener la licencia. Si eres menor de 14 años, hace falta además la autorización y el DNI del tutor legal.
+- Para la **licencia**: la solicitud se presenta de forma telemática, así que si no tienes certificado puedes hacerlo **a través de un representante** que sí lo tenga.
+- Sin certificado, con tu DNI y tu NIR, la aplicación permite consultar el estado de tus licencias, actualizar tus datos y preparar un borrador de la solicitud.
+
+Si tienes dudas, el teléfono de atención del buzón ciudadano que publica la Junta es el 954 544 438.
+
+## El modelo 046
+
+El **modelo 046** es el formulario con el que se pagan en Andalucía las tasas, los precios públicos y otros ingresos de la Junta. El pago de la tasa de la licencia se hace dentro del propio trámite online; si lo haces por internet, se usa la opción de pago telemático y conviene guardar el justificante. Ojo con no confundirte de trámite: la aplicación de «licencias de pesca de 1.ª y 2.ª clase» es la de **pesca marítima de recreo**, que es otra licencia distinta.
+
+## El seguro de responsabilidad civil
+
+Es obligatorio. La Ley 8/2003 incluye el seguro obligatorio de responsabilidad civil del pescador entre la documentación que hay que llevar durante la pesca, y acreditar que lo tienes contratado es uno de los requisitos para obtener la licencia. No está incluido en los 8,14 € y lo contratas con una aseguradora. La Junta no fija su precio.
+
+## Pescar desde embarcación, kayak o pato
+
+- Para usar una embarcación o un artefacto flotante en la pesca continental hace falta el **recargo de medio auxiliar**, con o sin motor, y que el medio esté inscrito en el registro (tiene su propio número, el NIRA).
+- Solo se pueden usar embarcaciones y artefactos flotantes **inscritos y matriculados para la pesca continental** (artículo 62 de la Ley 8/2003).
+- La navegación en embalses y ríos tiene además su propio régimen de declaración responsable o autorización ante la administración competente en materia de agua, independiente de la licencia de pesca.
+- Donde hay **mejillón cebra**, la navegación queda sujeta a autorización y hay condiciones especiales: por ejemplo, en La Fernandina (Jaén) o en los embalses del Guadalhorce (Málaga).
+
+## La licencia interautonómica
+
+Cuesta 25 €, vale un año desde su expedición y sirve en las comunidades firmantes del convenio publicado en el BOE el 26 de febrero de 2026: Andalucía, Aragón, Castilla-La Mancha, Castilla y León, Madrid, Comunitat Valenciana, Extremadura, Galicia, Principado de Asturias y Región de Murcia. Incluye la licencia básica y los recargos de trucha y de medios auxiliares sin pago adicional. En cada comunidad hay que respetar su normativa de pesca. No admite las exenciones ni bonificaciones de la licencia andaluza.
+
+## Qué tienes que llevar cuando sales a pescar
+
+- La licencia de pesca continental en vigor.
 - El justificante del seguro de responsabilidad civil.
-- Tu DNI o documento identificativo.
+- Tu DNI o documento de identidad.
+- En un coto, además, el permiso del coto.
 
-Si vas a un coto o a un tramo con régimen especial, además el permiso correspondiente de ese tramo. Eso va aparte de la licencia.
+## ¿Y si pesco sin licencia?
 
-## ¿Cuánto es la multa por pescar sin licencia?
+No damos una cifra de multa: se mueve en una horquilla y depende del caso. Lo que sí dice la ley es que pescar sin estar en posesión de la licencia administrativa es una infracción leve (Ley 8/2003, artículo 79), igual que pescar sin llevar encima la documentación si no la presentas en los quince días hábiles siguientes.
 
-Aquí sí que no te voy a dar una cifra, y la razón es distinta de la del precio. El precio es un número único y publicado; **la multa no lo es**: se mueve dentro de una horquilla y depende de cómo fue la cosa. Una cifra suelta te haría creer que sabes a qué te expones cuando no.
+Y recuerda que la licencia no es lo único: las especies exóticas invasoras, las vedas y los refugios de pesca tienen sus propias reglas. Mira la [guía de especies](/especies) y la ficha del sitio antes de salir.
 
-Pescar sin licencia es una infracción administrativa, y en la normativa andaluza de flora y fauna las infracciones van **por grados**: leves, graves y muy graves. Cada grado tiene su horquilla, y dentro de ella la cuantía se gradúa según las circunstancias.
+## Preguntas frecuentes
 
-Lo que agrava una denuncia, y esto es lo importante:
+### ¿Cuánto cuesta la licencia de pesca en Andalucía?
 
-- **La reincidencia.** No es lo mismo la primera vez que la tercera.
-- **El daño causado.** Llevarse capturas, y cuántas.
-- **La especie.** Que haya de por medio una especie protegida o amenazada cambia el grado de la infracción, no solo el importe.
-- **Dónde estabas.** En espacio natural protegido pesa más.
-- **Si hubo intención o solo descuido.**
+La licencia básica cuesta 8,14 € por año en 2026, y se puede sacar por 1, 3 o 5 años.
 
-Por eso una misma frase —«pescar sin licencia»— puede acabar en una cosa o en otra muy distinta. Si ya tienes una denuncia encima, el importe y el grado vienen escritos en el propio boletín de denuncia.
+### ¿Hay que hacer un examen para sacarla?
 
-## Lo que de verdad se sanciona
+No. Para la pesca continental no se exige examen ni curso. El examen es para la caza.
 
-Pescar sin licencia es lo primero que se mira, pero en la práctica lo que más denuncias genera son tres cosas que se hacen sin querer:
+### ¿Los mayores de 65 años pagan?
 
-1. **Llevarse una especie de devolución obligatoria.** El barbo, la boga y la trucha común van al agua siempre.
-2. **Devolver al agua una especie exótica invasora.** Con el black bass, el lucio, la carpa y la trucha arcoíris pasa justo lo contrario: fuera de las aguas donde están permitidos, la ley obliga a sacrificarlos.
-3. **Pescar en veda o en un tramo cerrado.** Las fechas cambian cada temporada.
+No, están exentos del pago, pero tienen que solicitar la licencia igualmente. Se les expide por el periodo máximo.
 
-Las tres se evitan mirando dos cosas antes de salir: qué especie tienes delante y en qué agua estás. Para lo primero está la [guía de especies](/especies), con el semáforo legal de cada una. Para lo segundo, la ficha de cada sitio dice si está dentro de un área delimitada.
+### ¿Los niños necesitan licencia?
 
-> La información de esta web es orientativa. Antes de cada salida, comprueba la orden de vedas vigente en el portal oficial: es la única fuente que manda.`,
+La licencia es obligatoria para pescar. Los menores de 16 años tienen un 50 % de bonificación sobre la licencia básica. Los menores de 14 años no pueden obtener el NIR por vía telemática y necesitan la autorización y el DNI del tutor.
+
+### ¿Puedo sacarla sin certificado digital?
+
+Sí, a través de un representante con certificado. Si aún no tienes NIR, puedes pedirlo en persona en la Delegación Territorial de tu provincia.
+
+### ¿El seguro está incluido en la licencia?
+
+No. El seguro de responsabilidad civil del pescador es obligatorio y se contrata aparte.
+
+### ¿La licencia andaluza vale para pescar en el mar?
+
+No. La pesca marítima de recreo tiene su propia licencia, que tramita otra consejería.
+
+### ¿Cuánto dura la licencia?
+
+Puede expedirse por 1, 3 o 5 años desde la fecha de inicio que elijas. La interautonómica dura un año desde el día de expedición.
+
+### ¿Qué es la licencia interautonómica?
+
+Una licencia de 25 € al año que permite pescar en las comunidades adheridas al convenio, respetando en cada una su normativa.
+
+> La información de esta web es orientativa. Antes de cada salida, comprueba la orden de vedas vigente en el portal oficial: es la única fuente que manda.
+`,
   },
   {
     slug: "especies-invasoras-que-hacer",
@@ -379,11 +429,11 @@ Las bolas de las marcas de carpfishing. Están pensadas justo para eso: **son de
 
 Cuestan bastante más y necesitan montaje aparte (pelo). No son para el primer día.
 
-## Cebar o no cebar
+## Cebar el agua: prohibido
 
-Echar un puñado de maíz cada pocos minutos en el mismo punto concentra los peces. Funciona, sobre todo en sesiones largas.
+Echar un puñado de maíz cada pocos minutos en el mismo punto concentra los peces, pero en Andalucía no se puede hacer. El artículo 9.4 de la Orden de 13 de enero de 2023 prohíbe cebar las aguas antes o durante la pesca y arrojar cualquier producto para atraer a los peces, salvo en competiciones oficiales.
 
-Dos avisos: comprueba que el engodo está permitido donde estés, porque hay tramos donde no lo está, y no te pases. Una carpa que se llena con lo que echas ya no tiene motivo para coger tu anzuelo.
+Así que todo el trabajo lo hace el cebo del anzuelo: dos o tres granos de maíz, masilla o un boilie en pelo.
 
 ## Dónde probar
 

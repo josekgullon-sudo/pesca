@@ -35,7 +35,7 @@ describe("áreas delimitadas de Málaga, Granada y Almería (BOJA)", () => {
   it("ningún slug se repite entre provincias", () => {
     const todos = [...SEVILLA, ...SITIOS_CADIZ.map((s) => s.slug), ...SITIOS_ANDALUCIA.map((s) => s.slug)];
     assert.equal(new Set(todos).size, todos.length);
-    assert.equal(todos.length, 66);
+    assert.equal(todos.length, 82);
   });
 
   it("todas las fichas de las tres provincias están comprobadas", () => {
