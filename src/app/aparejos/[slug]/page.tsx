@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { FotoAparejo } from "@/components/FotoAparejo";
 import { SubirFoto } from "@/components/SubirFoto";
+import { TiendasLocales } from "@/components/TiendasLocales";
 import { usuarioOpcional } from "@/lib/auth";
 import { Markdown } from "@/lib/markdown";
 import { ETIQUETA_TIPO_APAREJO, type TipoAparejo } from "@/lib/enums";
@@ -247,6 +248,8 @@ export default async function PaginaAparejo({
           )}
         </section>
       )}
+
+      <TiendasLocales />
 
       <p className="text-sm leading-relaxed text-texto-suave">
         Vuelve a{" "}

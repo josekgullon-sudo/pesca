@@ -6,11 +6,19 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { articulo, articulosRelacionados, imagenDe } from "@/lib/blog";
 import { formatearFecha } from "@/lib/formato";
 import { Markdown } from "@/lib/markdown";
+import { TiendasLocales } from "@/components/TiendasLocales";
 import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { metadatosDePagina, NOMBRE, urlAbsoluta } from "@/lib/marca";
 import { schemaMigas } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
+
+/** Guías de equipo y señuelos que enlazan a las tiendas locales. */
+const GUIAS_DE_EQUIPO = new Set([
+  "mejores-senuelos-y-cebos-embalses-andalucia",
+  "empezar-a-pescar-equipo-basico",
+  "que-cebo-para-carpa",
+]);
 
 export async function generateMetadata({
   params,
@@ -142,6 +150,8 @@ export default async function FichaArticulo({
         </header>
 
         <Markdown>{a.contenido}</Markdown>
+
+        {GUIAS_DE_EQUIPO.has(a.slug) && <TiendasLocales className="mt-8" />}
 
         <HuecoAnuncio lugar="articulo" />
 

@@ -26,6 +26,12 @@ services:
       # Vacío = sin anuncios y sin banner de cookies. Al rellenarlo aparecen
       # los dos, y el script de Google solo se envía si el visitante acepta.
       ADSENSE_ID: "${ADSENSE_ID:-}"
+      # Identificadores de cada hueco de anuncio (HuecoAnuncio). Vacíos = no
+      # se pinta ningún hueco aunque algún día se active ADSENSE_ID.
+      ADSENSE_SLOT: "${ADSENSE_SLOT:-}"
+      ADSENSE_SLOT_SITIO: "${ADSENSE_SLOT_SITIO:-}"
+      ADSENSE_SLOT_ARTICULO: "${ADSENSE_SLOT_ARTICULO:-}"
+      ADSENSE_SLOT_LISTADO: "${ADSENSE_SLOT_LISTADO:-}"
       # Quien responde de la web, para el aviso legal. La LSSI obliga a
       # identificarlo y el RGPD a decir a quién se le reclaman los datos.
       # Van aquí y no en el código porque son datos personales.
