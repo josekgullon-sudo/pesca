@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articulosPublicados, imagenDe } from "@/lib/blog";
@@ -54,7 +55,7 @@ export default async function PaginaBlog() {
                     <div className="aspect-[16/9] overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={img.url}
+                        {...atributosFoto(img.url, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")}
                         alt={a.titulo}
                         loading="lazy"
                         decoding="async"

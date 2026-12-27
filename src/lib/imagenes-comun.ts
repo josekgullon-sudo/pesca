@@ -36,3 +36,52 @@ export function mensajeDemasiadoGrande(nombre?: string): string {
 export function mensajeEnvioDemasiadoGrande(): string {
   return `Entre todas las fotos suman más de ${TAMANO_TOTAL_MAXIMO_MB} MB. Quita alguna y vuelve a intentarlo.`;
 }
+
+
+/**
+ * Variantes de ancho de las fotos de /media.
+ *
+ * Las fotos se guardan a 1.600 px, que en un iPhone dentro de una tarjeta de
+ * 112 px es mandar diez veces más bytes de los que se ven: la portada llegó a
+ * pesar 4 MB solo en fotos de provincia. La ruta /media acepta `?w=` con uno
+ * de estos anchos y devuelve una copia reducida (WebP), generada una vez y
+ * guardada en disco. Solo estos anchos, para que nadie pueda llenar el disco
+ * pidiendo `?w=1`, `?w=2`…
+ */
+export const ANCHOS_VARIANTE = [320, 480, 640, 960, 1280] as const;
+
+export type AnchoVariante = (typeof ANCHOS_VARIANTE)[number];
+
+export function esAnchoVariante(n: number): n is AnchoVariante {
+  return (ANCHOS_VARIANTE as readonly number[]).includes(n);
+}
+
+/** Solo las fotos que servimos nosotros admiten variantes. */
+function esFotoPropia(url: string | null | undefined): url is string {
+  return Boolean(url && url.startsWith("/media/") && !url.includes("?"));
+}
+
+/** URL de la variante de un ancho, o la original si no es una foto de /media. */
+export function urlVariante(url: string, ancho: AnchoVariante): string {
+  return esFotoPropia(url) ? `${url}?w=${ancho}` : url;
+}
+
+/**
+ * `src`, `srcSet` y `sizes` listos para un <img>.
+ *
+ * `sizes` es lo que el navegador usa para elegir: sin él supone 100vw y en
+ * una tarjeta pequeña volvería a pedir la foto grande.
+ */
+export function atributosFoto(
+  url: string,
+  sizes: string,
+  { maximo = 1280 }: { maximo?: AnchoVariante } = {},
+): { src: string; srcSet?: string; sizes?: string } {
+  if (!esFotoPropia(url)) return { src: url };
+  const anchos = ANCHOS_VARIANTE.filter((a) => a <= maximo);
+  return {
+    src: urlVariante(url, anchos.includes(960) ? 960 : anchos[anchos.length - 1]),
+    srcSet: anchos.map((a) => `${url}?w=${a} ${a}w`).join(", "),
+    sizes,
+  };
+}

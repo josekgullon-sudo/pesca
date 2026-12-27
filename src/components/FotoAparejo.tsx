@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import { ETIQUETA_TIPO_APAREJO, type TipoAparejo } from "@/lib/enums";
 
 /**
@@ -27,6 +28,7 @@ export function FotoAparejo({
   tipo,
   className = "",
   prioridad = false,
+  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw",
 }: {
   nombre: string;
   imagenUrl: string | null;
@@ -34,6 +36,7 @@ export function FotoAparejo({
   className?: string;
   /** Foto de cabecera de la ficha: se pide la primera, sin esperar al scroll. */
   prioridad?: boolean;
+  sizes?: string;
 }) {
   if (imagenUrl) {
     // Con <img> y no con next/image, por lo mismo que las fotos de especies:
@@ -41,7 +44,7 @@ export function FotoAparejo({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={imagenUrl}
+        {...atributosFoto(imagenUrl, sizes)}
         alt={`${nombre}: ${(ETIQUETA_TIPO_APAREJO[tipo as TipoAparejo] ?? "aparejo").toLowerCase()} para pesca continental`}
         loading={prioridad ? "eager" : "lazy"}
         fetchPriority={prioridad ? "high" : undefined}

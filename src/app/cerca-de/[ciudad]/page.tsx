@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,7 +79,11 @@ export async function generateMetadata({
   const conFoto = cercanos.find((s) => s.imagenUrl);
 
   return metadatosDePagina({
-    titulo: `Dónde pescar cerca de ${ciudad.nombre}: los embalses más cercanos`,
+    titulo: [
+      `Dónde pescar cerca de ${ciudad.nombre}: los embalses más cercanos`,
+      `Dónde pescar cerca de ${ciudad.nombre}: embalses cercanos`,
+      `Dónde pescar cerca de ${ciudad.nombre}`,
+    ],
     descripcion: primero
       ? `Los ${cercanos.length} embalses y ríos más cercanos a ${ciudad.nombre}, por distancia —el primero, ${primero.nombre}, a unos ${Math.round(primero.distanciaKm)} km—, con lo que se pesca en cada uno y qué hacer con un black bass según la ley.`
       : `Dónde pescar cerca de ${ciudad.nombre}.`,
@@ -169,7 +174,7 @@ export default async function PaginaCiudad({
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={portada.imagenUrl}
+              {...atributosFoto(portada.imagenUrl, "(min-width: 1152px) 1152px, 100vw")}
               alt={`${portada.nombre}, el embalse con foto más cercano a ${ciudad.nombre}`}
               fetchPriority="high"
               decoding="async"

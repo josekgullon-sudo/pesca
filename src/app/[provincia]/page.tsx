@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticulosRelacionados } from "@/components/ArticulosRelacionados";
@@ -200,7 +201,7 @@ export default async function PaginaProvincia({
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={provincia.imagenUrl}
+            {...atributosFoto(provincia.imagenUrl, "(min-width: 1152px) 1152px, 100vw")}
             alt={`Paisaje de agua en la provincia de ${provincia.nombre}`}
             fetchPriority="high"
             decoding="async"

@@ -1,7 +1,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { rutaEnDisco } from "@/lib/imagenes";
+import { esAnchoVariante, rutaEnDisco, rutaVariante } from "@/lib/imagenes";
 
 /**
  * Sirve las imágenes guardadas en `datos/`.
@@ -23,14 +23,27 @@ const TIPOS: Record<string, string> = {
 };
 
 export async function GET(
-  _peticion: Request,
+  peticion: Request,
   { params }: { params: Promise<{ ruta: string[] }> },
 ) {
   const { ruta } = await params;
-  const fichero = rutaEnDisco(ruta);
+  let fichero = rutaEnDisco(ruta);
 
   if (!fichero) {
     return new NextResponse("No encontrado", { status: 404 });
+  }
+
+  // `?w=640`: copia reducida para móvil (ver ANCHOS_VARIANTE). Un ancho que
+  // no está en la lista se ignora y se sirve la original.
+  const ancho = Number(new URL(peticion.url).searchParams.get("w"));
+  if (esAnchoVariante(ancho)) {
+    try {
+      await stat(fichero);
+    } catch {
+      return new NextResponse("No encontrado", { status: 404 });
+    }
+    const reducida = await rutaVariante(fichero, ancho);
+    if (reducida) fichero = reducida;
   }
 
   try {

@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BandaSitio } from "@/components/BandaSitio";
@@ -220,7 +221,7 @@ export default async function Home() {
           {fotoPortada ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={fotoPortada.imagenUrl ?? ""}
+              {...atributosFoto(fotoPortada.imagenUrl ?? "", "100vw")}
               alt=""
               width={1600}
               height={900}
@@ -353,6 +354,7 @@ export default async function Home() {
                       tipo="embalse"
                       imagenUrl={p.imagenUrl}
                       slug={`provincia-${p.slug}`}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 112px"
                       alt={`Paisaje de agua para pescar en la provincia de ${p.nombre}`}
                       credito={
                         p.imagenAutor
@@ -537,7 +539,9 @@ export default async function Home() {
                       {c.fotos[0] ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={c.fotos[0].url}
+                          {...atributosFoto(c.fotos[0].url, "(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 50vw", { maximo: 640 })}
+                          loading="lazy"
+                          decoding="async"
                           alt={c.especie.nombreComun}
                           className="foto-zoom h-full w-full object-cover"
                         />

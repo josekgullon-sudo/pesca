@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import { Portada } from "./Portada";
 
 /**
@@ -15,6 +16,7 @@ export function BandaSitio({
   credito,
   prioridad = false,
   alt = "",
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
 }: {
   tipo: string;
   imagenUrl: string | null;
@@ -27,12 +29,14 @@ export function BandaSitio({
   prioridad?: boolean;
   /** Texto alternativo de la foto real (Google Imágenes y lectores de pantalla). */
   alt?: string;
+  /** Lo ancho que se pinta, para que el navegador pida la variante justa. */
+  sizes?: string;
 }) {
   if (imagenUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={imagenUrl}
+        {...atributosFoto(imagenUrl, sizes)}
         alt={alt}
         title={credito ? `Foto: ${credito}` : undefined}
         loading={prioridad ? "eager" : "lazy"}

@@ -1,5 +1,6 @@
 "use client";
 
+import { atributosFoto } from "@/lib/imagenes-comun";
 import Link from "next/link";
 import { useDeferredValue, useId, useMemo, useState } from "react";
 import { Portada } from "./Portada";
@@ -57,7 +58,7 @@ function Tarjeta({ e, indice }: { e: EmbalseCalendario; indice: number }) {
           {e.imagenUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={e.imagenUrl}
+              {...atributosFoto(e.imagenUrl, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")}
               alt={`${e.nombre} (${e.municipio}, ${e.nombreProvincia})`}
               width={1600}
               height={1000}

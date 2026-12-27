@@ -1,3 +1,4 @@
+import { atributosFoto } from "@/lib/imagenes-comun";
 import { color } from "./SemaforoLegal";
 
 /**
@@ -23,12 +24,14 @@ export function FotoEspecie({
   estadoLegal,
   className = "",
   prioridad = false,
+  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw",
 }: {
   nombre: string;
   imagenUrl: string | null;
   estadoLegal: string;
   className?: string;
   prioridad?: boolean;
+  sizes?: string;
 }) {
   if (imagenUrl) {
     // Va con <img> y no con next/image a propósito. El optimizador de Next
@@ -38,7 +41,7 @@ export function FotoEspecie({
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={imagenUrl}
+        {...atributosFoto(imagenUrl, sizes)}
         alt={nombre}
         loading={prioridad ? "eager" : "lazy"}
         decoding="async"

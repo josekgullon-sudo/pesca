@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
+import { access, mkdir, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import {
@@ -151,4 +151,60 @@ export async function borrarImagen(rutaPublica: string): Promise<void> {
   } catch {
     // Da igual: si no está, el objetivo ya se cumplió.
   }
+}
+
+
+/**
+ * Copia reducida de una foto de `datos/`, para `?w=` de la ruta /media.
+ *
+ * Se genera la primera vez que alguien la pide y se guarda en
+ * `datos/variantes/`; desde ahí, se sirve del disco. El nombre de la original
+ * nunca se reescribe (ver la ruta /media), así que la variante tampoco caduca.
+ * Si la original no existe o sharp no puede leerla, devuelve null y la ruta
+ * responde 404 igual que con la original.
+ */
+const enCurso = new Map<string, Promise<string | null>>();
+
+export async function rutaVariante(
+  original: string,
+  ancho: number,
+): Promise<string | null> {
+  const relativa = path.relative(RAIZ_DATOS, original);
+  const [carpeta, nombre] = relativa.split(path.sep);
+  if (!carpeta || !nombre) return null;
+  const base = nombre.replace(/\.[a-z]+$/i, "");
+  const destino = path.join(RAIZ_DATOS, "variantes", carpeta, `${base}-${ancho}.webp`);
+
+  try {
+    await access(destino);
+    return destino;
+  } catch {
+    // No está todavía: se genera.
+  }
+
+  // Dos visitas a la vez no generan dos veces la misma copia.
+  const pendiente = enCurso.get(destino);
+  if (pendiente) return pendiente;
+
+  const trabajo = (async () => {
+    try {
+      const salida = await sharp(original)
+        .rotate()
+        .resize({ width: ancho, withoutEnlargement: true, fit: "inside" })
+        .webp({ quality: ancho <= 480 ? 70 : 74, effort: 4 })
+        .toBuffer();
+      await mkdir(path.dirname(destino), { recursive: true });
+      // Se escribe a un temporal y se renombra: así nadie lee un fichero a medias.
+      const temporal = `${destino}.${randomBytes(4).toString("hex")}.tmp`;
+      await writeFile(temporal, salida);
+      await rename(temporal, destino);
+      return destino;
+    } catch {
+      return null;
+    } finally {
+      enCurso.delete(destino);
+    }
+  })();
+  enCurso.set(destino, trabajo);
+  return trabajo;
 }
