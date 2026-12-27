@@ -27,7 +27,9 @@ const fuenteTitulares = Fraunces({
   subsets: ["latin"],
   variable: "--fuente-titulares",
   display: "swap",
-  axes: ["opsz", "SOFT"],
+  // Solo el eje óptico. «SOFT» no se usaba en ningún estilo y hacía que la
+  // fuente variable pesara bastante más en la primera visita.
+  axes: ["opsz"],
 });
 const fuenteTexto = Public_Sans({
   subsets: ["latin"],
@@ -163,6 +165,11 @@ export default async function RootLayout({
                       <li>
                         <Link href="/blog" className="enlace-pie">
                           Blog
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/widget" className="enlace-pie">
+                          Widget del nivel para tu web
                         </Link>
                       </li>
                     </ul>
