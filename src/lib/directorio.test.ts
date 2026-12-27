@@ -20,9 +20,9 @@ const SITIOS: Record<string, { lat: number; lng: number; prov: string }> = {
 };
 
 describe("directorio: integridad de los datos", () => {
-  it("tiene 33 alojamientos y 34 tiendas", () => {
+  it("tiene 33 alojamientos y 45 tiendas", () => {
     assert.equal(ALOJAMIENTOS.length, 33);
-    assert.equal(TIENDAS.length, 34);
+    assert.equal(TIENDAS.length, 45);
     assert.equal(ALOJAMIENTOS.filter((a) => a.aPieDeAgua).length, 8);
   });
 
@@ -106,7 +106,7 @@ describe("directorio: filtros", () => {
   });
 
   it("filtra tiendas por provincia, especialidad y texto sin tildes", () => {
-    assert.equal(filtrarTiendas({ provincia: "almeria" }).length, 4);
+    assert.equal(filtrarTiendas({ provincia: "almeria" }).length, 5);
     assert.ok(filtrarTiendas({ especialidad: "Spinning" }).every((t) => t.especialidades.includes("Spinning")));
     assert.ok(filtrarTiendas({ q: "ubeda" }).some((t) => t.slug === "no8-tackle-ubeda"));
   });

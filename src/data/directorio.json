@@ -12,9 +12,18 @@
       "lat": 37.26306,
       "lng": -4.32369,
       "web": "https://alua.es/centro-de-ocio-alua-valdearenas/",
-      "sitiosCercanos": ["iznajar"],
+      "sitiosCercanos": [
+        "iznajar"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["A pie de embalse", "Parcelas", "Cabañas de madera", "Zona de caravanas", "Alquiler de kayak", "Restaurante"],
+      "servicios": [
+        "A pie de embalse",
+        "Parcelas",
+        "Cabañas de madera",
+        "Zona de caravanas",
+        "Alquiler de kayak",
+        "Restaurante"
+      ],
       "descripcion": "Camping en la playa de Valdearenas, a orillas del pantano de Iznájar. El centro de ocio Alúa ofrece alquiler de kayak y otras actividades náuticas en el embalse."
     },
     {
@@ -27,9 +36,17 @@
       "lat": 37.28685,
       "lng": -4.38746,
       "web": "https://campinglaisla.es/",
-      "sitiosCercanos": ["iznajar"],
+      "sitiosCercanos": [
+        "iznajar"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Vistas al embalse", "Parcelas", "Bungalow", "Restaurante", "Piscina"],
+      "servicios": [
+        "Vistas al embalse",
+        "Parcelas",
+        "Bungalow",
+        "Restaurante",
+        "Piscina"
+      ],
       "descripcion": "Camping en el Poblado del Pantano (Isla Alta, Rute), con vistas al embalse de Iznájar y rodeado de agua, montaña y pinar. Tiene parcelas, bungalow, restaurante y piscina."
     },
     {
@@ -42,9 +59,16 @@
       "lat": 37.25986,
       "lng": -4.31858,
       "web": "https://hoteliznajar.com/",
-      "sitiosCercanos": ["iznajar"],
+      "sitiosCercanos": [
+        "iznajar"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Hotel", "Restaurante", "Piscina", "Alquiler de bicicletas"],
+      "servicios": [
+        "Hotel",
+        "Restaurante",
+        "Piscina",
+        "Alquiler de bicicletas"
+      ],
       "descripcion": "Hotel rural en la urbanización Valdearenas, junto al entorno del lago de Iznájar. Cuenta con restaurante y piscina de temporada."
     },
     {
@@ -57,9 +81,14 @@
       "lat": 37.26702,
       "lng": -4.31764,
       "web": "https://complejolasmajadillas.com/",
-      "sitiosCercanos": ["iznajar"],
+      "sitiosCercanos": [
+        "iznajar"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Habitaciones rurales", "Cerca del embalse"],
+      "servicios": [
+        "Habitaciones rurales",
+        "Cerca del embalse"
+      ],
       "descripcion": "Alojamiento rural en Iznájar que su web sitúa a escasos metros del embalse y frente a él. Presenta la pesca de carpas y black bass como actividad del pantano, no como servicio incluido."
     },
     {
@@ -72,9 +101,15 @@
       "lat": 37.84611,
       "lng": -5.06132,
       "web": "https://turismodealmodovar.org/en/accommodations/casas-rurales-el-balcon-de-la-brena/",
-      "sitiosCercanos": ["la-brena-ii"],
+      "sitiosCercanos": [
+        "la-brena-ii"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Casas rurales", "Piscina privada", "Barbacoa"],
+      "servicios": [
+        "Casas rurales",
+        "Piscina privada",
+        "Barbacoa"
+      ],
       "descripcion": "Casas rurales en una finca del entorno del embalse de La Breña, en la carretera del pantano. La ficha municipal indica piscina privada de agua salada y barbacoa."
     },
     {
@@ -87,9 +122,15 @@
       "lat": 38.08094,
       "lng": -4.92866,
       "web": "https://campingpuentenuevo.com/",
-      "sitiosCercanos": ["puente-nuevo"],
+      "sitiosCercanos": [
+        "puente-nuevo"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Parcelas", "Bungalows", "Kayak en el embalse"],
+      "servicios": [
+        "Parcelas",
+        "Bungalows",
+        "Kayak en el embalse"
+      ],
       "descripcion": "Camping en la A-3075, cerca del embalse de Puente Nuevo. Su web menciona el kayak en el embalse entre las actividades de turismo activo de la zona."
     },
     {
@@ -102,9 +143,15 @@
       "lat": 38.18646,
       "lng": -2.77295,
       "web": "https://jaenparaisointerior.es/alojamientos/camping-montillana",
-      "sitiosCercanos": ["tranco-de-beas", "guadalmena"],
+      "sitiosCercanos": [
+        "tranco-de-beas",
+        "guadalmena"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Entorno del pantano"],
+      "servicios": [
+        "Camping",
+        "Entorno del pantano"
+      ],
       "descripcion": "Camping en el parque natural de Cazorla, Segura y Las Villas, en el entorno del pantano del Tranco y a unos 4 km de su presa, según la ficha turística de Jaén."
     },
     {
@@ -117,9 +164,15 @@
       "lat": 37.76029,
       "lng": -2.91325,
       "web": "https://campinglabolera.es/",
-      "sitiosCercanos": ["la-bolera", "el-portillo"],
+      "sitiosCercanos": [
+        "la-bolera",
+        "el-portillo"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "A menos de 500 m del pantano"],
+      "servicios": [
+        "Camping",
+        "A menos de 500 m del pantano"
+      ],
       "descripcion": "Camping a menos de 500 metros del pantano de La Bolera, según su propia web. Es una base cercana para pescar en ese embalse y en la zona de pesca de Peralta que cita el camping."
     },
     {
@@ -132,9 +185,15 @@
       "lat": 38.05678,
       "lng": -2.83557,
       "web": "https://www.campinglapascuala.com/",
-      "sitiosCercanos": ["tranco-de-beas"],
+      "sitiosCercanos": [
+        "tranco-de-beas"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Parcelas", "A orillas del Guadalquivir", "Restaurante"],
+      "servicios": [
+        "Parcelas",
+        "A orillas del Guadalquivir",
+        "Restaurante"
+      ],
       "descripcion": "Camping a orillas del río Guadalquivir en Coto-Ríos, dentro del parque natural. El embalse del Tranco queda aguas abajo por la A-319, no a pie de parcela."
     },
     {
@@ -147,9 +206,16 @@
       "lat": 38.05349,
       "lng": -2.84044,
       "web": "https://llanosdearance.com/",
-      "sitiosCercanos": ["tranco-de-beas"],
+      "sitiosCercanos": [
+        "tranco-de-beas"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Río Guadalquivir junto al camping", "Pesca en el río", "Piscina"],
+      "servicios": [
+        "Camping",
+        "Río Guadalquivir junto al camping",
+        "Pesca en el río",
+        "Piscina"
+      ],
       "descripcion": "Camping junto al río Guadalquivir en Coto Ríos. Su web incluye la pesca en el río entre las actividades; el Tranco queda a varios kilómetros."
     },
     {
@@ -162,9 +228,18 @@
       "lat": 36.75797,
       "lng": -5.78456,
       "web": "https://campinglagodearcos.com/",
-      "sitiosCercanos": ["arcos-de-la-frontera", "bornos"],
+      "sitiosCercanos": [
+        "arcos-de-la-frontera",
+        "bornos"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["A orillas del lago", "Parcelas", "Playa fluvial", "Restaurante", "Piscina"],
+      "servicios": [
+        "A orillas del lago",
+        "Parcelas",
+        "Playa fluvial",
+        "Restaurante",
+        "Piscina"
+      ],
       "descripcion": "Camping a los pies de Arcos de la Frontera y a orillas del lago, según su web. Tiene acceso a playa fluvial y actividades acuáticas en el embalse de Arcos."
     },
     {
@@ -177,9 +252,16 @@
       "lat": 36.66087,
       "lng": -5.78625,
       "web": "https://www.campings.net/camping-san-jose-del-valle-en-san-jose-del-valle.htm",
-      "sitiosCercanos": ["guadalcacin", "arcos-de-la-frontera"],
+      "sitiosCercanos": [
+        "guadalcacin",
+        "arcos-de-la-frontera"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["A orillas del embalse", "Bungalows", "Kayak"],
+      "servicios": [
+        "A orillas del embalse",
+        "Bungalows",
+        "Kayak"
+      ],
       "descripcion": "Camping que la guía Campings.net sitúa a orillas del embalse de Guadalcacín. La misma ficha indica bungalows y kayak entre los servicios."
     },
     {
@@ -192,9 +274,15 @@
       "lat": 36.84463,
       "lng": -5.68792,
       "web": "https://www.ladivertida.es/",
-      "sitiosCercanos": ["bornos", "arcos-de-la-frontera"],
+      "sitiosCercanos": [
+        "bornos",
+        "arcos-de-la-frontera"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Hotel", "Restaurante"],
+      "servicios": [
+        "Hotel",
+        "Restaurante"
+      ],
       "descripcion": "Hacienda hotel a los pies de la sierra de Cádiz, en el Coto de Bornos, cerca del embalse de Bornos. Tiene habitaciones y restaurante."
     },
     {
@@ -207,9 +295,15 @@
       "lat": 36.83902,
       "lng": -5.39236,
       "web": "https://lajaranasuites.es/",
-      "sitiosCercanos": ["zahara-el-gastor", "los-hurones"],
+      "sitiosCercanos": [
+        "zahara-el-gastor",
+        "los-hurones"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Habitaciones", "Vistas al embalse"],
+      "servicios": [
+        "Habitaciones",
+        "Vistas al embalse"
+      ],
       "descripcion": "Alojamiento en el casco de Zahara de la Sierra, con vistas al castillo y al embalse de Zahara-El Gastor. No está a pie de agua: el embalse se visita desde el pueblo."
     },
     {
@@ -222,9 +316,19 @@
       "lat": 36.91998,
       "lng": -4.80428,
       "web": "https://parqueardales.com/",
-      "sitiosCercanos": ["guadalhorce-guadalteba", "tajo-de-la-encantada"],
+      "sitiosCercanos": [
+        "guadalhorce-guadalteba",
+        "tajo-de-la-encantada"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["A orillas del embalse", "Parcelas", "Apartamentos", "Cabaña", "Kayak", "Paddle surf"],
+      "servicios": [
+        "A orillas del embalse",
+        "Parcelas",
+        "Apartamentos",
+        "Cabaña",
+        "Kayak",
+        "Paddle surf"
+      ],
       "descripcion": "Camping familiar a orillas del embalse Conde de Guadalhorce, cerca del Caminito del Rey. Ofrece parcelas, apartamentos y actividades náuticas de kayak y paddle surf."
     },
     {
@@ -237,9 +341,17 @@
       "lat": 36.87405,
       "lng": -4.18511,
       "web": "https://campinglavinuela.es/",
-      "sitiosCercanos": ["la-vinuela"],
+      "sitiosCercanos": [
+        "la-vinuela"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["A orillas del embalse", "Parcelas", "Bungalows", "Restaurante", "Minimarket"],
+      "servicios": [
+        "A orillas del embalse",
+        "Parcelas",
+        "Bungalows",
+        "Restaurante",
+        "Minimarket"
+      ],
       "descripcion": "Camping a orillas del embalse de La Viñuela, en la Axarquía. Dispone de parcelas, bungalows junto al embalse, restaurante y minimarket."
     },
     {
@@ -252,9 +364,15 @@
       "lat": 36.87528,
       "lng": -4.16101,
       "web": "https://www.hotelvinuela.com/",
-      "sitiosCercanos": ["la-vinuela"],
+      "sitiosCercanos": [
+        "la-vinuela"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Hotel", "Spa", "Restaurante"],
+      "servicios": [
+        "Hotel",
+        "Spa",
+        "Restaurante"
+      ],
       "descripcion": "Hotel boutique en Viñuela, junto al parque natural de Sierra Tejeda-Almijara y cerca del embalse de La Viñuela. No se presenta como alojamiento a pie de orilla."
     },
     {
@@ -267,9 +385,16 @@
       "lat": 36.90543,
       "lng": -4.74861,
       "web": "https://www.fincalacampana.com/",
-      "sitiosCercanos": ["tajo-de-la-encantada", "guadalhorce-guadalteba"],
+      "sitiosCercanos": [
+        "tajo-de-la-encantada",
+        "guadalhorce-guadalteba"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Cottages", "Camping", "Bunkhouse"],
+      "servicios": [
+        "Cottages",
+        "Camping",
+        "Bunkhouse"
+      ],
       "descripcion": "Alojamiento de cottages y camping en la ladera sobre El Chorro, cerca de los embalses del Guadalhorce y del Tajo de la Encantada. Está orientado a escalada y actividades al aire libre."
     },
     {
@@ -279,12 +404,19 @@
       "provincia": "granada",
       "municipio": "Arenas del Rey",
       "direccion": "Pantano de los Bermejales s/n, 18129 Arenas del Rey, Granada",
-      "lat": 36.99520,
+      "lat": 36.9952,
       "lng": -3.88041,
       "web": "https://campinglosbermejales.com/",
-      "sitiosCercanos": ["bermejales"],
+      "sitiosCercanos": [
+        "bermejales"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["Junto al pantano", "Chiringuito a pies del pantano", "Piscinas", "Restaurante"],
+      "servicios": [
+        "Junto al pantano",
+        "Chiringuito a pies del pantano",
+        "Piscinas",
+        "Restaurante"
+      ],
       "descripcion": "Camping en el pantano de los Bermejales, con chiringuito a pies del pantano y zonas de baño en la orilla. Tiene restaurante y piscinas."
     },
     {
@@ -297,9 +429,17 @@
       "lat": 37.55792,
       "lng": -2.91078,
       "web": "https://campingfreila.com/",
-      "sitiosCercanos": ["negratin", "la-bolera"],
+      "sitiosCercanos": [
+        "negratin",
+        "la-bolera"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "A menos de 300 m del embalse", "Piscina", "Pádel"],
+      "servicios": [
+        "Camping",
+        "A menos de 300 m del embalse",
+        "Piscina",
+        "Pádel"
+      ],
       "descripcion": "Camping en Freila, a menos de 300 metros del embalse del Negratín según su web. Es una base cercana para la pesca y las actividades náuticas del embalse."
     },
     {
@@ -312,9 +452,15 @@
       "lat": 37.56475,
       "lng": -2.95055,
       "web": "https://turismonegratin.com/",
-      "sitiosCercanos": ["negratin", "la-bolera"],
+      "sitiosCercanos": [
+        "negratin",
+        "la-bolera"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Cabañas de madera", "Área recreativa del club náutico"],
+      "servicios": [
+        "Cabañas de madera",
+        "Área recreativa del club náutico"
+      ],
       "descripcion": "Cabañas de madera climatizadas en el área recreativa del club náutico del Negratín, a unos 500 metros de la presa. La web del alojamiento dedica una sección a la pesca del black bass en el embalse."
     },
     {
@@ -327,9 +473,17 @@
       "lat": 37.58318,
       "lng": -2.83167,
       "web": "https://www.balnearios.org/en/balneario/zujar",
-      "sitiosCercanos": ["negratin", "la-bolera"],
+      "sitiosCercanos": [
+        "negratin",
+        "la-bolera"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["Hotel balneario", "A orillas del embalse", "Piscina de temporada", "Restaurante"],
+      "servicios": [
+        "Hotel balneario",
+        "A orillas del embalse",
+        "Piscina de temporada",
+        "Restaurante"
+      ],
       "descripcion": "Hotel balneario construido en las laderas del Jabalcón y a orillas del embalse del Negratín, según la Asociación Nacional de Balnearios. Su web propia estaba en mantenimiento al comprobarla."
     },
     {
@@ -342,9 +496,16 @@
       "lat": 37.15995,
       "lng": -3.45376,
       "web": "https://www.campinglaslomas.com/",
-      "sitiosCercanos": ["canales", "quentar"],
+      "sitiosCercanos": [
+        "canales",
+        "quentar"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Bungalows", "Restaurante"],
+      "servicios": [
+        "Camping",
+        "Bungalows",
+        "Restaurante"
+      ],
       "descripcion": "Camping y bungalows en la carretera de Güéjar Sierra, en el entorno del embalse de Canales. No se marca a pie de agua porque no hay confirmación de acceso directo a la orilla."
     },
     {
@@ -357,9 +518,16 @@
       "lat": 37.78168,
       "lng": -5.42712,
       "web": "https://www.campingpuebla.com/",
-      "sitiosCercanos": ["jose-toran", "retortillo"],
+      "sitiosCercanos": [
+        "jose-toran",
+        "retortillo"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Entorno del embalse José Torán", "Kiosco-bar"],
+      "servicios": [
+        "Camping",
+        "Entorno del embalse José Torán",
+        "Kiosco-bar"
+      ],
       "descripcion": "Camping en el entorno del embalse José Torán, junto a La Puebla de los Infantes. Está cerca de la lámina de agua, pero la playa del pantano no queda en la misma parcela."
     },
     {
@@ -370,11 +538,17 @@
       "municipio": "Guillena (El Serrano)",
       "direccion": "Av. Lago del Serrano s/n, 41210 Guillena, Sevilla",
       "lat": 37.70805,
-      "lng": -6.12100,
+      "lng": -6.121,
       "web": "https://campingtop.es/campings/camping-sierra-brava-guillena/",
-      "sitiosCercanos": ["la-minilla", "los-molinos"],
+      "sitiosCercanos": [
+        "la-minilla",
+        "los-molinos"
+      ],
       "aPieDeAgua": true,
-      "servicios": ["Junto al Lago del Serrano", "Parcelas"],
+      "servicios": [
+        "Junto al Lago del Serrano",
+        "Parcelas"
+      ],
       "descripcion": "Camping en El Serrano (Guillena), descrito por el directorio CampingTop como situado junto al Lago del Serrano. El sitio de pesca más cercano de mapadepesca.es es La Minilla."
     },
     {
@@ -387,9 +561,18 @@
       "lat": 37.93845,
       "lng": -5.68382,
       "web": "https://campinglafundicion.es/",
-      "sitiosCercanos": ["huesna", "cazalla-de-la-sierra"],
+      "sitiosCercanos": [
+        "huesna",
+        "cazalla-de-la-sierra"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Parcelas", "Bungalows", "Salida directa al río", "Piscina", "Chiringuito"],
+      "servicios": [
+        "Parcelas",
+        "Bungalows",
+        "Salida directa al río",
+        "Piscina",
+        "Chiringuito"
+      ],
       "descripcion": "Camping en la Ribera del Huéznar, entre Cazalla y San Nicolás del Puerto, con salida directa al río y no a un embalse. Queda cerca del embalse del Huesna."
     },
     {
@@ -402,9 +585,17 @@
       "lat": 37.97224,
       "lng": -5.66551,
       "web": "https://batandelasmonjas.es/",
-      "sitiosCercanos": ["huesna", "cazalla-de-la-sierra"],
+      "sitiosCercanos": [
+        "huesna",
+        "cazalla-de-la-sierra"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Apartamentos rurales", "Restaurante", "A orillas de la Ribera del Huéznar"],
+      "servicios": [
+        "Camping",
+        "Apartamentos rurales",
+        "Restaurante",
+        "A orillas de la Ribera del Huéznar"
+      ],
       "descripcion": "Camping, apartamentos y restaurante en San Nicolás del Puerto, a orillas de la Ribera del Huéznar. Es alojamiento de ribera fluvial, próximo al embalse del Huesna."
     },
     {
@@ -415,11 +606,21 @@
       "municipio": "Fuenteheridos",
       "direccion": "Fuenteheridos, 21292, Huelva",
       "lat": 37.90465,
-      "lng": -6.67250,
+      "lng": -6.6725,
       "web": "https://campingelmadronal.com/",
-      "sitiosCercanos": ["aracena", "jarrama"],
+      "sitiosCercanos": [
+        "aracena",
+        "jarrama"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Parcelas", "Bungalós", "Cabañas", "Casas rurales", "Yurtas", "Piscinas"],
+      "servicios": [
+        "Parcelas",
+        "Bungalós",
+        "Cabañas",
+        "Casas rurales",
+        "Yurtas",
+        "Piscinas"
+      ],
       "descripcion": "Camping en un bosque de castaños del parque natural Sierra de Aracena y Picos de Aroche, en Fuenteheridos. No está junto a un embalse; el de Aracena es el sitio de pesca más cercano de la guía."
     },
     {
@@ -432,9 +633,16 @@
       "lat": 37.88125,
       "lng": -6.51997,
       "web": "https://www.vayacamping.net/camping/c-aracena",
-      "sitiosCercanos": ["aracena", "zufre"],
+      "sitiosCercanos": [
+        "aracena",
+        "zufre"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Piscinas", "Pesca de agua dulce en los alrededores"],
+      "servicios": [
+        "Camping",
+        "Piscinas",
+        "Pesca de agua dulce en los alrededores"
+      ],
       "descripcion": "Camping en la N-433, a unos 3 km de Aracena. La guía Vayacamping indica el embalse de Aracena a unos 5 km y cita la pesca de agua dulce entre las actividades de los alrededores."
     },
     {
@@ -445,11 +653,16 @@
       "municipio": "Cortegana",
       "direccion": "Cortegana, Huelva",
       "lat": 37.91357,
-      "lng": -6.82810,
+      "lng": -6.8281,
       "web": "https://www.campings.net/camping-ribera-del-chanza-en-cortegana.htm",
-      "sitiosCercanos": ["jarrama"],
+      "sitiosCercanos": [
+        "jarrama"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Camping", "Piscina"],
+      "servicios": [
+        "Camping",
+        "Piscina"
+      ],
       "descripcion": "Camping en Cortegana, en la sierra de Huelva. Pese al nombre, no está a orillas del embalse del Chanza; el sitio de pesca más cercano de la guía es el Jarrama."
     },
     {
@@ -462,9 +675,16 @@
       "lat": 37.80335,
       "lng": -7.19692,
       "web": "https://andevaloaventura.com/alojamiento/",
-      "sitiosCercanos": ["andevalo"],
+      "sitiosCercanos": [
+        "andevalo"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Yurtas", "Casa rural", "Cabañas de madera", "Albergue"],
+      "servicios": [
+        "Yurtas",
+        "Casa rural",
+        "Cabañas de madera",
+        "Albergue"
+      ],
       "descripcion": "Complejo rural en Santa Bárbara de Casa, en el Andévalo onubense, con yurtas, casa rural, cabañas y albergue. Está en la comarca del embalse del Andévalo, a unos 18 km del punto de la ficha."
     },
     {
@@ -475,11 +695,16 @@
       "municipio": "Cuevas del Almanzora",
       "direccion": "Plaza de la Constitución 12, 04610 Cuevas del Almanzora, Almería",
       "lat": 37.29691,
-      "lng": -1.88060,
+      "lng": -1.8806,
       "web": "https://www.palacetedecuevas.com/",
-      "sitiosCercanos": ["cuevas-de-almanzora"],
+      "sitiosCercanos": [
+        "cuevas-de-almanzora"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Hotel boutique", "Restaurante"],
+      "servicios": [
+        "Hotel boutique",
+        "Restaurante"
+      ],
       "descripcion": "Hotel boutique en una casa histórica del centro de Cuevas del Almanzora. Sirve de base en el municipio del embalse de Cuevas de Almanzora, pero no está junto al agua."
     },
     {
@@ -492,9 +717,16 @@
       "lat": 37.70911,
       "lng": -2.23692,
       "web": "https://campingsierramaria.com/",
-      "sitiosCercanos": ["cuevas-de-almanzora"],
+      "sitiosCercanos": [
+        "cuevas-de-almanzora"
+      ],
       "aPieDeAgua": false,
-      "servicios": ["Parcelas", "Alojamiento", "Restaurante", "Piscina"],
+      "servicios": [
+        "Parcelas",
+        "Alojamiento",
+        "Restaurante",
+        "Piscina"
+      ],
       "descripcion": "Camping público en el parque natural Sierra de María-Los Vélez. No está junto a los embalses de pesca de Almería; se incluye para cubrir alojamiento de naturaleza en la provincia."
     }
   ],
@@ -508,7 +740,12 @@
       "lat": 37.40114,
       "lng": -5.96756,
       "web": "https://bocapesca.com/",
-      "especialidades": ["Black bass", "Pesca en mar", "Cebos", "Licencias de pesca"],
+      "especialidades": [
+        "Black bass",
+        "Pesca en mar",
+        "Cebos",
+        "Licencias de pesca"
+      ],
       "descripcion": "Tienda física de artículos de pesca en Sevilla capital, con cañas, carretes, señuelos y licencias. Las reseñas de su web destacan material para black bass."
     },
     {
@@ -520,7 +757,12 @@
       "lat": 37.41047,
       "lng": -5.93297,
       "web": "https://sevillabass.com/",
-      "especialidades": ["Black bass", "Spinning", "Señuelos", "Patos"],
+      "especialidades": [
+        "Black bass",
+        "Spinning",
+        "Señuelos",
+        "Patos"
+      ],
       "descripcion": "Tienda física especializada en pesca de black bass y depredadores, con cañas de casting y spinning, señuelos y material de pato."
     },
     {
@@ -532,7 +774,9 @@
       "lat": 37.40701,
       "lng": -5.95553,
       "web": null,
-      "especialidades": ["Artículos de pesca"],
+      "especialidades": [
+        "Artículos de pesca"
+      ],
       "descripcion": "Tienda de artículos de pesca en la calle Cromo de Sevilla, recogida en el ranking local de tiendas de pesca de la ciudad."
     },
     {
@@ -542,9 +786,15 @@
       "municipio": "Sevilla",
       "direccion": "C/ Juan Talavera Heredia, 42, 41006 Sevilla",
       "lat": 37.36991,
-      "lng": -5.95370,
+      "lng": -5.9537,
       "web": null,
-      "especialidades": ["Agua dulce", "Feeder", "Mosca", "Spinning", "Cebo vivo"],
+      "especialidades": [
+        "Agua dulce",
+        "Feeder",
+        "Mosca",
+        "Spinning",
+        "Cebo vivo"
+      ],
       "descripcion": "Tienda de pesca en Sevilla con material para agua dulce, feeder, mosca y spinning, y cebos vivos para mar y río."
     },
     {
@@ -556,7 +806,11 @@
       "lat": 37.39052,
       "lng": -5.96722,
       "web": null,
-      "especialidades": ["Artículos de pesca", "Cañas", "Carretes"],
+      "especialidades": [
+        "Artículos de pesca",
+        "Cañas",
+        "Carretes"
+      ],
       "descripcion": "Tienda de artículos de pesca deportiva en la avenida de El Greco, en Sevilla, con cañas, carretes y anzuelos."
     },
     {
@@ -568,7 +822,13 @@
       "lat": 37.88499,
       "lng": -4.76224,
       "web": "https://gabfishing.com/",
-      "especialidades": ["Black bass", "Carpfishing", "Pesca de mar", "Feeder", "Coup"],
+      "especialidades": [
+        "Black bass",
+        "Carpfishing",
+        "Pesca de mar",
+        "Feeder",
+        "Coup"
+      ],
       "descripcion": "Tienda física de pesca técnica en Córdoba, con secciones de black bass, carpfishing y pesca de mar."
     },
     {
@@ -580,7 +840,9 @@
       "lat": 37.80711,
       "lng": -5.10572,
       "web": "https://tiendacarpfishing.es/",
-      "especialidades": ["Carpfishing"],
+      "especialidades": [
+        "Carpfishing"
+      ],
       "descripcion": "Tienda física en Posadas especializada en carpfishing, con tienda online propia. Comparte dirección con Tienda Bass."
     },
     {
@@ -592,7 +854,13 @@
       "lat": 37.84527,
       "lng": -4.79988,
       "web": "https://www.lapasionporlapesca.es/",
-      "especialidades": ["Ciprínidos", "Depredadores", "Carpfishing", "Mosca", "Pesca en mar"],
+      "especialidades": [
+        "Ciprínidos",
+        "Depredadores",
+        "Carpfishing",
+        "Mosca",
+        "Pesca en mar"
+      ],
       "descripcion": "Tienda de artículos de pesca en el polígono Amargacena de Córdoba, orientada a ciprínidos, depredadores, carpfishing, mosca y mar."
     },
     {
@@ -601,10 +869,14 @@
       "provincia": "cordoba",
       "municipio": "Hinojosa del Duque",
       "direccion": "Av. de San Benito, 72, 14270 Hinojosa del Duque, Córdoba",
-      "lat": 38.50500,
+      "lat": 38.505,
       "lng": -5.15264,
       "web": "https://naturcarp.es/",
-      "especialidades": ["Carpfishing", "Feeder", "Cebos"],
+      "especialidades": [
+        "Carpfishing",
+        "Feeder",
+        "Cebos"
+      ],
       "descripcion": "Tienda física en Hinojosa del Duque especializada en carpfishing, con cebos y material de carpa y feeder."
     },
     {
@@ -616,7 +888,11 @@
       "lat": 37.70103,
       "lng": -2.93436,
       "web": "https://pescaytiempolibre.com/",
-      "especialidades": ["Pesca", "Caza", "Licencias de pesca"],
+      "especialidades": [
+        "Pesca",
+        "Caza",
+        "Licencias de pesca"
+      ],
       "descripcion": "Tienda de pesca y caza en Pozo Alcón, junto al entorno del embalse de La Bolera. Vende material de pesca y tramita licencias."
     },
     {
@@ -628,7 +904,12 @@
       "lat": 37.77901,
       "lng": -3.79891,
       "web": null,
-      "especialidades": ["Artículos de pesca", "Cañas", "Carretes", "Señuelos"],
+      "especialidades": [
+        "Artículos de pesca",
+        "Cañas",
+        "Carretes",
+        "Señuelos"
+      ],
       "descripcion": "Tienda de artículos de pesca en la calle Alicante de Jaén capital. Su blog oficial ya no responde, así que no se enlaza web."
     },
     {
@@ -640,7 +921,9 @@
       "lat": 38.09883,
       "lng": -3.63346,
       "web": null,
-      "especialidades": ["Artículos de pesca"],
+      "especialidades": [
+        "Artículos de pesca"
+      ],
       "descripcion": "Tienda de artículos de pesca en la calle Carolina de Linares, según directorios locales de comercios."
     },
     {
@@ -652,7 +935,10 @@
       "lat": 38.00923,
       "lng": -3.37141,
       "web": null,
-      "especialidades": ["Artículos de pesca", "Camping"],
+      "especialidades": [
+        "Artículos de pesca",
+        "Camping"
+      ],
       "descripcion": "Tienda de artículos de pesca y camping en la calle Antonio Medina de Úbeda."
     },
     {
@@ -664,7 +950,13 @@
       "lat": 36.51823,
       "lng": -6.27501,
       "web": "https://pescabahia.es/",
-      "especialidades": ["Surfcasting", "Spinning", "Curricán", "Embarcación", "Cebos"],
+      "especialidades": [
+        "Surfcasting",
+        "Spinning",
+        "Curricán",
+        "Embarcación",
+        "Cebos"
+      ],
       "descripcion": "Tienda de pesca en Cádiz capital con material de surfcasting, spinning, curricán y embarcación."
     },
     {
@@ -676,7 +968,11 @@
       "lat": 36.60537,
       "lng": -6.23262,
       "web": "https://tiendasaldepesca.com/",
-      "especialidades": ["Spinning", "Surfcasting", "Jigging"],
+      "especialidades": [
+        "Spinning",
+        "Surfcasting",
+        "Jigging"
+      ],
       "descripcion": "Tienda de pesca en El Puerto de Santa María, con venta en local y online de cañas, carretes y señuelos."
     },
     {
@@ -688,7 +984,10 @@
       "lat": 36.50542,
       "lng": -6.27505,
       "web": null,
-      "especialidades": ["Cebo vivo", "Pesca submarina"],
+      "especialidades": [
+        "Cebo vivo",
+        "Pesca submarina"
+      ],
       "descripcion": "Tienda de pesca en Cádiz capital cuya especialidad principal son los cebos vivos, según Diario de Cádiz."
     },
     {
@@ -700,7 +999,9 @@
       "lat": 36.50593,
       "lng": -6.26558,
       "web": "https://www.raulmariosurfcasting.com/",
-      "especialidades": ["Surfcasting"],
+      "especialidades": [
+        "Surfcasting"
+      ],
       "descripcion": "Tienda de surfcasting con local en Cádiz capital y otro en Chiclana. Vende aparejos, anzuelos y material de pesca desde costa."
     },
     {
@@ -712,7 +1013,13 @@
       "lat": 36.11363,
       "lng": -5.45734,
       "web": null,
-      "especialidades": ["Surfcasting", "Spinning", "Jigging", "Curricán", "Cebo vivo"],
+      "especialidades": [
+        "Surfcasting",
+        "Spinning",
+        "Jigging",
+        "Curricán",
+        "Cebo vivo"
+      ],
       "descripcion": "Tienda de pesca deportiva en la calle Molino de Algeciras, con material de jigging, curricán, surfcasting y cebos vivos. Su web estaba en mantenimiento al comprobarla."
     },
     {
@@ -721,10 +1028,17 @@
       "provincia": "huelva",
       "municipio": "Huelva",
       "direccion": "Parque Empresarial Mirador de Odiel, C/ Taray, 40, 21001 Huelva",
-      "lat": 37.24144,
-      "lng": -6.95385,
+      "lat": 37.24103,
+      "lng": -6.95389,
       "web": "https://brutalpesca.com/",
-      "especialidades": ["Agua dulce", "Black bass", "Carpa", "Lucio", "Spinning", "Surfcasting"],
+      "especialidades": [
+        "Agua dulce",
+        "Black bass",
+        "Carpa",
+        "Lucio",
+        "Spinning",
+        "Surfcasting"
+      ],
       "descripcion": "Tienda física de pesca en Huelva con sección de agua dulce para black bass, carpa y lucio, además de spinning y surfcasting."
     },
     {
@@ -736,7 +1050,12 @@
       "lat": 37.21544,
       "lng": -7.39814,
       "web": "https://www.kingslures.com/",
-      "especialidades": ["Depredadores", "Black bass", "Spinning", "Pesca desde embarcación"],
+      "especialidades": [
+        "Depredadores",
+        "Black bass",
+        "Spinning",
+        "Pesca desde embarcación"
+      ],
       "descripcion": "Tienda de pesca deportiva en Ayamonte orientada a depredadores, con señuelos para black bass y lubina, y material de spinning y embarcación."
     },
     {
@@ -745,10 +1064,15 @@
       "provincia": "huelva",
       "municipio": "Huelva",
       "direccion": "C/ Punta Umbría, 15, local 17, 21002 Huelva",
-      "lat": 37.26728,
-      "lng": -6.95598,
+      "lat": 37.26693,
+      "lng": -6.95474,
       "web": null,
-      "especialidades": ["Curricán", "Spinning", "Eging", "Surfcasting"],
+      "especialidades": [
+        "Curricán",
+        "Spinning",
+        "Eging",
+        "Surfcasting"
+      ],
       "descripcion": "Tienda física de pesca en la calle Punta Umbría de Huelva, especializada en curricán, spinning, eging y surfcasting."
     },
     {
@@ -760,7 +1084,12 @@
       "lat": 37.26722,
       "lng": -6.91463,
       "web": "https://www.maxpesca.es/",
-      "especialidades": ["Carretes", "Cañas", "Jigging", "Curricán"],
+      "especialidades": [
+        "Carretes",
+        "Cañas",
+        "Jigging",
+        "Curricán"
+      ],
       "descripcion": "Comercio de pesca deportiva en el polígono Miraval de Huelva, con venta online y sede en la nave 10. Está ligado a las cañas MX Fishing rods."
     },
     {
@@ -772,7 +1101,14 @@
       "lat": 36.69408,
       "lng": -4.46176,
       "web": "https://www.duopesca.es/",
-      "especialidades": ["Surfcasting", "Spinning", "Agua dulce", "Coup", "Carpfishing", "Cebo vivo"],
+      "especialidades": [
+        "Surfcasting",
+        "Spinning",
+        "Agua dulce",
+        "Coup",
+        "Carpfishing",
+        "Cebo vivo"
+      ],
       "descripcion": "Tienda física en Málaga con material de surfcasting, spinning, jigging, agua dulce, coup y carpfishing, y cebo vivo."
     },
     {
@@ -784,7 +1120,12 @@
       "lat": 36.74263,
       "lng": -4.09405,
       "web": "https://pleamartiendadepesca.com/",
-      "especialidades": ["Surfcasting", "Spinning", "Coup", "Cebo vivo"],
+      "especialidades": [
+        "Surfcasting",
+        "Spinning",
+        "Coup",
+        "Cebo vivo"
+      ],
       "descripcion": "Tienda física y online de pesca en Torre del Mar, con material de surfcasting, spinning, coup y cebo vivo."
     },
     {
@@ -796,7 +1137,12 @@
       "lat": 36.73678,
       "lng": -4.10701,
       "web": "https://www.tiendapescamar.com/",
-      "especialidades": ["Cebo vivo", "Kayak", "Spinning", "Surfcasting"],
+      "especialidades": [
+        "Cebo vivo",
+        "Kayak",
+        "Spinning",
+        "Surfcasting"
+      ],
       "descripcion": "Tienda de pesca en Torre del Mar con cebos, material de spinning y surfcasting, y artículos de kayak."
     },
     {
@@ -808,7 +1154,13 @@
       "lat": 36.69085,
       "lng": -4.44961,
       "web": null,
-      "especialidades": ["Cebo vivo", "Cebo artificial", "Spinning", "Cañas", "Carretes"],
+      "especialidades": [
+        "Cebo vivo",
+        "Cebo artificial",
+        "Spinning",
+        "Cañas",
+        "Carretes"
+      ],
       "descripcion": "Tienda de pesca en la calle La Unión Mercantil de Málaga, con cebos vivos y artificiales, cañas, carretes y material de spinning."
     },
     {
@@ -818,9 +1170,13 @@
       "municipio": "Motril",
       "direccion": "Avda. Julio Moreno, 53, local 5, 18613 Motril, Granada",
       "lat": 36.72464,
-      "lng": -3.52500,
+      "lng": -3.525,
       "web": "https://www.elitepesca.com/",
-      "especialidades": ["Spinning", "Surfcasting", "Jigging"],
+      "especialidades": [
+        "Spinning",
+        "Surfcasting",
+        "Jigging"
+      ],
       "descripcion": "Tienda de pesca en Motril con cañas, carretes y señuelos de spinning, surfcasting y jigging."
     },
     {
@@ -832,7 +1188,9 @@
       "lat": 36.74365,
       "lng": -3.58261,
       "web": null,
-      "especialidades": ["Artículos de pesca"],
+      "especialidades": [
+        "Artículos de pesca"
+      ],
       "descripcion": "Tienda de artículos de pesca en la avenida del Mediterráneo de Salobreña. Su web propia no respondió al comprobarla."
     },
     {
@@ -844,7 +1202,11 @@
       "lat": 36.75205,
       "lng": -3.51345,
       "web": "https://samapesca.com/",
-      "especialidades": ["Spinning", "Surfcasting", "Jigging"],
+      "especialidades": [
+        "Spinning",
+        "Surfcasting",
+        "Jigging"
+      ],
       "descripcion": "Tienda de pesca en la calle Ancha de Motril, con cañas y material de spinning, surfcasting y jigging."
     },
     {
@@ -856,7 +1218,9 @@
       "lat": 37.14678,
       "lng": -3.65221,
       "web": null,
-      "especialidades": ["Artículos de pesca"],
+      "especialidades": [
+        "Artículos de pesca"
+      ],
       "descripcion": "Tienda de artículos de pesca en Churriana de la Vega, en el área de Granada, con compra en tienda y recogida."
     },
     {
@@ -864,11 +1228,15 @@
       "nombre": "D'Pesca Deportiva",
       "provincia": "almeria",
       "municipio": "Almería",
-      "direccion": "Avda. Blas Infante, 1, 04006 Almería",
-      "lat": 36.84130,
+      "direccion": "Ctra. de Ronda, 135, 04005 Almería",
+      "lat": 36.8413,
       "lng": -2.45331,
       "web": "https://www.dpescadeportiva.com/",
-      "especialidades": ["Spinning", "Surfcasting", "Jigging"],
+      "especialidades": [
+        "Spinning",
+        "Surfcasting",
+        "Jigging"
+      ],
       "descripcion": "Tienda de pesca deportiva en la avenida Blas Infante de Almería capital."
     },
     {
@@ -877,10 +1245,16 @@
       "provincia": "almeria",
       "municipio": "Almería",
       "direccion": "C/ Lentisco, 41, Almería",
-      "lat": 36.83570,
-      "lng": -2.44450,
+      "lat": 36.8357,
+      "lng": -2.4445,
       "web": "https://www.deporpesca.com/",
-      "especialidades": ["Surfcasting", "Spinning", "Embarcación", "Jigging", "Kayak"],
+      "especialidades": [
+        "Surfcasting",
+        "Spinning",
+        "Embarcación",
+        "Jigging",
+        "Kayak"
+      ],
       "descripcion": "Tienda de pesca en la calle Lentisco de Almería, con material de surfcasting, spinning, embarcación, jigging y kayak."
     },
     {
@@ -892,7 +1266,11 @@
       "lat": 36.69865,
       "lng": -2.79027,
       "web": "https://salmarpesca.com/",
-      "especialidades": ["Pesca en barco", "Kayak", "Jigging"],
+      "especialidades": [
+        "Pesca en barco",
+        "Kayak",
+        "Jigging"
+      ],
       "descripcion": "Tienda de pesca en Almerimar, El Ejido, con artículos para pesca desde embarcación, kayak y jigging."
     },
     {
@@ -904,8 +1282,173 @@
       "lat": 37.16931,
       "lng": -1.82429,
       "web": "http://www.nauticaelmolino.com/",
-      "especialidades": ["Pesca marítima", "Cañas", "Carretes", "Cebos", "Señuelos"],
+      "especialidades": [
+        "Pesca marítima",
+        "Cañas",
+        "Carretes",
+        "Cebos",
+        "Señuelos"
+      ],
       "descripcion": "Tienda náutica de Garrucha especializada en pesca recreativa y deportiva marítima, con cañas, carretes, cebos y señuelos."
+    },
+    {
+      "slug": "el-viejo-loco-alcala-de-guadaira",
+      "nombre": "Tienda de Pesca El Viejo Loco",
+      "provincia": "sevilla",
+      "municipio": "Alcalá de Guadaíra",
+      "direccion": "C/ Malasmañanas, 14, 41500 Alcalá de Guadaíra, Sevilla",
+      "lat": 37.34309,
+      "lng": -5.84108,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en la calle Malasmañanas de Alcalá de Guadaíra, con muy buenas valoraciones en Google Maps."
+    },
+    {
+      "slug": "yopesco-dos-hermanas",
+      "nombre": "Yopesco.es",
+      "provincia": "sevilla",
+      "municipio": "Dos Hermanas",
+      "direccion": "C/ Laguna de Maestre, 6, 41702 Dos Hermanas, Sevilla",
+      "lat": 37.27301,
+      "lng": -5.92258,
+      "web": "https://yopesco.es/",
+      "especialidades": [
+        "Surfcasting",
+        "Spinning"
+      ],
+      "descripcion": "Tienda de pesca de Dos Hermanas especializada en surfcasting y spinning, en la calle Laguna de Maestre."
+    },
+    {
+      "slug": "coletas-carp-cordoba",
+      "nombre": "Coletas Carp",
+      "provincia": "cordoba",
+      "municipio": "Córdoba",
+      "direccion": "C/ Venerable Juan de Santiago, 13, 14010 Córdoba",
+      "lat": 37.87961,
+      "lng": -4.76563,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de pesca y caza en la calle Venerable Juan de Santiago de Córdoba, en el distrito Sureste."
+    },
+    {
+      "slug": "pesca-pasion-linares",
+      "nombre": "Pesca Pasión",
+      "provincia": "jaen",
+      "municipio": "Linares",
+      "direccion": "C/ Murillo, 8, 23700 Linares, Jaén",
+      "lat": 38.09704,
+      "lng": -3.63035,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en la calle Murillo de Linares."
+    },
+    {
+      "slug": "green-bass-store-baeza",
+      "nombre": "Green Bass Store",
+      "provincia": "jaen",
+      "municipio": "Baeza",
+      "direccion": "C/ Tres Fuentes, 6, 23440 Baeza, Jaén",
+      "lat": 37.99741,
+      "lng": -3.45943,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en la calle Tres Fuentes de Baeza."
+    },
+    {
+      "slug": "sports-pescasur-armilla",
+      "nombre": "Sports Pescasur",
+      "provincia": "granada",
+      "municipio": "Armilla",
+      "direccion": "Av. Fernando de los Ríos, 24 (frente a la BP), 18100 Armilla, Granada",
+      "lat": 37.14857,
+      "lng": -3.61843,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en la avenida Fernando de los Ríos de Armilla, junto a Granada capital, frente a la gasolinera BP."
+    },
+    {
+      "slug": "todo-para-la-pesca-jerez",
+      "nombre": "Todo Para La Pesca",
+      "provincia": "cadiz",
+      "municipio": "Jerez de la Frontera",
+      "direccion": "C/ Camino de Albaladejo, 37, 11406 Jerez de la Frontera, Cádiz",
+      "lat": 36.68655,
+      "lng": -6.11211,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en el camino de Albaladejo de Jerez de la Frontera."
+    },
+    {
+      "slug": "pesca-maribel-algeciras",
+      "nombre": "Artículos de Pesca Maribel",
+      "provincia": "cadiz",
+      "municipio": "Algeciras",
+      "direccion": "P.º Victoria Eugenia, 17, local 4, 11207 Algeciras, Cádiz",
+      "lat": 36.11941,
+      "lng": -5.44431,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de artículos de pesca en el paseo Victoria Eugenia de Algeciras."
+    },
+    {
+      "slug": "deportes-el-pescador-algeciras",
+      "nombre": "Deportes El Pescador",
+      "provincia": "cadiz",
+      "municipio": "Algeciras",
+      "direccion": "C/ Rayos X, 1, 11207 Algeciras, Cádiz",
+      "lat": 36.12256,
+      "lng": -5.44807,
+      "web": null,
+      "especialidades": [
+        "Artículos de pesca"
+      ],
+      "descripcion": "Tienda de deportes y artículos de pesca en la calle Rayos X de Algeciras."
+    },
+    {
+      "slug": "deportes-rocio-del-mar-huelva",
+      "nombre": "Deportes Rocío del Mar",
+      "provincia": "huelva",
+      "municipio": "Huelva",
+      "direccion": "Av. Costa de la Luz, 10, 21002 Huelva",
+      "lat": 37.26701,
+      "lng": -6.95581,
+      "web": null,
+      "especialidades": [
+        "Pesca deportiva",
+        "Cebo vivo",
+        "Surfcasting"
+      ],
+      "descripcion": "Tienda de pesca deportiva de Huelva con casi medio siglo de trayectoria, en la avenida Costa de la Luz."
+    },
+    {
+      "slug": "mar-de-alboran-almeria",
+      "nombre": "Tienda de Pesca Mar de Alborán",
+      "provincia": "almeria",
+      "municipio": "Almería",
+      "direccion": "C/ Jara, 10, local bajo, 04007 Almería",
+      "lat": 36.83516,
+      "lng": -2.45094,
+      "web": "https://tiendapescamardealboran.es/",
+      "especialidades": [
+        "Spinning",
+        "Jigging",
+        "Eging"
+      ],
+      "descripcion": "Tienda de pesca en la calle Jara de Almería capital, con cañas de spinning, jigging y eging."
     }
   ]
 }
