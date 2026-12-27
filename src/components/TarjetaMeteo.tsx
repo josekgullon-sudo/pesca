@@ -28,14 +28,14 @@ function Dato({
 }) {
   return (
     <div className="flex min-w-0 flex-col rounded-lg bg-chip-fondo px-2 py-1.5 sm:px-3 sm:py-2">
-      <dd className="truncate text-lg font-bold leading-tight tabular-nums sm:text-xl">
+      <dd className="whitespace-nowrap text-lg font-bold leading-tight tabular-nums sm:text-xl">
         {valor}
         {unidad && <span className="text-xs font-semibold sm:text-sm"> {unidad}</span>}
         {extra && (
           <span className="ml-1 text-xs font-semibold text-texto-suave sm:text-sm">{extra}</span>
         )}
       </dd>
-      <dt className="truncate text-[0.68rem] leading-tight text-texto-suave sm:text-xs">{etiqueta}</dt>
+      <dt className="text-[0.68rem] leading-tight text-texto-suave sm:text-xs">{etiqueta}</dt>
     </div>
   );
 }
@@ -60,7 +60,7 @@ export function TarjetaMeteo({ meteo }: { meteo: Meteo | null }) {
         </p>
       </div>
 
-      <dl className="mt-2 grid grid-cols-4 gap-1.5 sm:gap-2">
+      <dl className="mt-2 grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4 sm:gap-2">
         <Dato valor={`${meteo.temperaturaC}°`} etiqueta="Temperatura" />
         <Dato
           valor={`${meteo.vientoKmH}`}
