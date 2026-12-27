@@ -12,6 +12,7 @@ import { TiendasLocales } from "@/components/TiendasLocales";
 import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { metadatosDePagina, NOMBRE, urlAbsoluta } from "@/lib/marca";
 import { schemaMigas } from "@/lib/schema";
+import { preguntasFrecuentes, schemaPreguntas } from "@/lib/preguntas-frecuentes";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +52,7 @@ export default async function FichaArticulo({
 
   const otros = await articulosRelacionados(slug);
   const imagen = imagenDe(a);
+  const faq = schemaPreguntas(preguntasFrecuentes(a.contenido));
 
   return (
     <article className="contenedor py-10 md:py-14">
@@ -75,6 +77,7 @@ export default async function FichaArticulo({
             { nombre: "Blog", ruta: "/blog" },
             { nombre: a.titulo, ruta: `/blog/${a.slug}` },
           ]),
+          ...(faq ? [faq] : []),
         ]}
       />
 
@@ -106,7 +109,7 @@ export default async function FichaArticulo({
             ) : (
               "Toda Andalucía"
             )}
-            {a.publicadaEl && ` · ${formatearFecha(a.publicadaEl)}`}
+            {a.publicadaEl && `\u00a0· ${formatearFecha(a.publicadaEl)}`}
           </p>
           <h1 className="titulo-pagina mt-2 font-bold">{a.titulo}</h1>
           <p className="mt-4 text-xl leading-relaxed text-texto-suave">
@@ -134,7 +137,7 @@ export default async function FichaArticulo({
                   {imagen.licencia && ` · ${imagen.licencia}`}
                   {imagen.fuente && (
                     <>
-                      {" · "}
+                      {"\u00a0· "}
                       <a
                         href={imagen.fuente}
                         target="_blank"

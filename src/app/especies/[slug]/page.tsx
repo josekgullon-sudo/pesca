@@ -23,6 +23,7 @@ import { metadatosDePagina } from "@/lib/marca";
 import { usuarioOpcional } from "@/lib/auth";
 import { articulosDe } from "@/lib/blog";
 import { prisma } from "@/lib/prisma";
+import { tamanosDe } from "@/lib/tamanos-especies";
 import { schemaEspecie, schemaMigas } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
@@ -78,13 +79,15 @@ export async function generateMetadata({
           `${especie.nombreComun}: qué hacer si cae`,
         ]
       : [
-          `${especie.nombreComun}: cómo pescarla y qué dice la ley`,
-          `${especie.nombreComun}: cómo pescarla`,
+          // Fórmula neutra: «cómo pescarla» salía también en «Barbo» o «Lucio».
+          `${especie.nombreComun}: dónde y cómo se pesca y qué dice la ley`,
+          `${especie.nombreComun}: cómo se pesca y qué dice la ley`,
+          `${especie.nombreComun}: cómo se pesca`,
         ],
     descripcion: noSePuede
-      ? `${especie.nombreComun} (${especie.nombreCientifico}): su pesca no está autorizada. Qué dice la ley, por qué, y qué hacer si engancha una.`
+      ? `${especie.nombreComun} (${especie.nombreCientifico}): su pesca no está autorizada. Qué dice la ley, por qué, y qué hacer si pica.`
       : especie.descripcion ||
-        `${especie.nombreComun} (${especie.nombreCientifico}): dónde está, cómo pescarla y su situación legal.`,
+        `${especie.nombreComun} (${especie.nombreCientifico}): dónde está, cómo se pesca y su situación legal.`,
     ruta: `/especies/${slug}`,
     tipo: "article",
     imagen: especie.imagenUrl,
@@ -114,6 +117,7 @@ export default async function FichaEspecie({
   if (!especie) notFound();
 
   const noSeBusca = NO_SE_PUEDEN_BUSCAR.has(especie.estadoLegal);
+  const tamanos = tamanosDe(especie.slug);
   const comestible = especie.comestible as Comestibilidad;
 
   return (
@@ -173,7 +177,7 @@ export default async function FichaEspecie({
               {especie.imagenLicencia && ` · ${especie.imagenLicencia}`}
               {especie.imagenFuente && (
                 <>
-                  {" · "}
+                  {"\u00a0· "}
                   <a
                     href={especie.imagenFuente}
                     target="_blank"
@@ -237,18 +241,48 @@ export default async function FichaEspecie({
 
           <section>
             <h2 className="mb-2 text-xl font-bold">
-              {noSeBusca ? "Cómo suele caer" : "Cómo pescarla"}
+              {noSeBusca ? "Cómo suele caer" : "Cómo se pesca"}
             </h2>
             <p className="max-w-prose leading-relaxed">
               {especie.comoPescarla}
             </p>
           </section>
 
+          {tamanos && (
+            <section aria-labelledby="tamano-y-records">
+              <h2 id="tamano-y-records" className="mb-2 text-xl font-bold">
+                Tamaño y récords
+              </h2>
+              <ul className="max-w-prose space-y-3 leading-relaxed">
+                {[...tamanos.tamano, ...tamanos.records].map((d) => (
+                  <li key={d.fuente.url + d.texto.slice(0, 20)}>
+                    {d.texto}{" "}
+                    <span className="text-sm text-texto-suave">
+                      (Fuente:{" "}
+                      <a
+                        href={d.fuente.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2"
+                      >
+                        {d.fuente.nombre}
+                      </a>
+                      , {d.fuente.fecha})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-texto-suave">
+                {tamanos.nota}
+              </p>
+            </section>
+          )}
+
           <section>
-            <h2 className="mb-1 text-xl font-bold">Dónde encontrarla</h2>
+            <h2 className="mb-1 text-xl font-bold">Dónde se encuentra</h2>
             {especie.sitios.length === 0 ? (
               <p className="text-texto-suave">
-                No la tenemos anotada en ningún sitio de la guía.
+                No está anotada en ningún sitio de la guía.
               </p>
             ) : (
               <>

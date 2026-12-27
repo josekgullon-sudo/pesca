@@ -135,7 +135,7 @@ export function NormativaSitio({
               </Link>
               {provincia.urlOrdenDeVedas && (
                 <>
-                  {" · "}
+                  {"\u00a0· "}
                   <a
                     href={provincia.urlOrdenDeVedas}
                     target="_blank"

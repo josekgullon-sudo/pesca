@@ -153,9 +153,21 @@ Cuesta 25 €, vale un año desde su expedición y sirve en las comunidades firm
 - Tu DNI o documento de identidad.
 - En un coto, además, el permiso del coto.
 
-## ¿Y si pesco sin licencia?
+## Dónde sacar la licencia si vives en Sevilla
 
-No damos una cifra de multa: se mueve en una horquilla y depende del caso. Lo que sí dice la ley es que pescar sin estar en posesión de la licencia administrativa es una infracción leve (Ley 8/2003, artículo 79), igual que pescar sin llevar encima la documentación si no la presentas en los quince días hábiles siguientes.
+La licencia de pesca continental es **autonómica**: es la misma en Sevilla que en Almería y se saca por el mismo trámite online de la Junta, el de [Solicitud de Licencias de Caza y Pesca Continental](https://www.juntadeandalucia.es/medioambiente/solicitudesweb/views/inicio.jsf). No hay una licencia «de Sevilla» ni hace falta ir a ninguna oficina para pagarla.
+
+- **Con certificado digital**: la sacas desde casa en el mismo día, siguiendo los pasos de arriba.
+- **Sin certificado digital**: puede tramitarla por ti un representante que lo tenga. La Junta pone como ejemplos gestorías, armerías, tiendas de pesca, familiares o amigos.
+- **Si es la primera vez y no tienes certificado**: el NIR se pide en el registro de la **Delegación Territorial de la Consejería de Sostenibilidad y Medio Ambiente en Sevilla**, con copia del DNI, o por presentación electrónica general. Con el NIR asignado, la licencia ya se saca online.
+
+Con la licencia en regla, mira [dónde pescar en Sevilla](/sevilla): embalses, ríos y canales de la provincia, con su nivel de agua y qué hacer con cada pez.
+
+## ¿Qué pasa si pesco sin licencia?
+
+No damos una cifra de multa: se mueve en una horquilla y depende del caso. Lo que sí dice la ley es que pescar sin estar en posesión de la licencia administrativa es una **infracción leve** ([Ley 8/2003 de la flora y la fauna silvestres, artículo 79.2](https://www.boe.es/buscar/act.php?id=BOE-A-2003-21941)), igual que pescar sin llevar encima la documentación si no la presentas en los quince días hábiles siguientes. La cuantía de cada tipo de infracción la fija el artículo 82 de esa misma ley.
+
+¿Se puede pescar sin licencia en algún sitio? En las aguas continentales de Andalucía, no: embalses, ríos, canales y lagunas exigen la licencia, también a los mayores de 65 años, que no la pagan pero tienen que tenerla. En un coto, además de la licencia, necesitas el permiso del coto.
 
 Y recuerda que la licencia no es lo único: las especies exóticas invasoras, las vedas y los refugios de pesca tienen sus propias reglas. Mira la [guía de especies](/especies) y la ficha del sitio antes de salir.
 
@@ -176,6 +188,18 @@ No, están exentos del pago, pero tienen que solicitar la licencia igualmente. S
 ### ¿Los niños necesitan licencia?
 
 La licencia es obligatoria para pescar. Los menores de 16 años tienen un 50 % de bonificación sobre la licencia básica. Los menores de 14 años no pueden obtener el NIR por vía telemática y necesitan la autorización y el DNI del tutor.
+
+### ¿Dónde se saca la licencia de pesca en Sevilla?
+
+Por internet, en el trámite de licencias de caza y pesca continental de la Junta de Andalucía: es la misma licencia para toda Andalucía. Sin certificado digital, puede sacarla un representante; el NIR de la primera vez se pide en la Delegación Territorial de Sostenibilidad y Medio Ambiente en Sevilla.
+
+### ¿Se puede pescar sin licencia en Andalucía?
+
+No. Para pescar en aguas continentales andaluzas hace falta la licencia en vigor y el seguro de responsabilidad civil. Los mayores de 65 años no pagan la licencia, pero tienen que tenerla.
+
+### ¿Qué multa hay por pescar sin licencia en Andalucía?
+
+Pescar sin licencia es una infracción leve según el artículo 79.2 de la Ley 8/2003. La cuantía depende del caso, dentro de la horquilla que fija el artículo 82 de esa ley, así que no damos una cifra.
 
 ### ¿Puedo sacarla sin certificado digital?
 

@@ -125,7 +125,7 @@ export function DirectorioTiendas({
         <span className="tabular-nums">{visibles.length === 1 ? "1 tienda" : `${visibles.length} tiendas`}</span>
         {hayFiltro && (
           <>
-            {" · "}
+            {"\u00a0· "}
             <button
               type="button"
               onClick={() => {

@@ -49,6 +49,7 @@ import {
 import { ubicacionActual } from "@/lib/ubicacion-servidor";
 import { diaLocalDe, medianocheLocal } from "@/lib/fechas-solunar";
 import { meteoDe } from "@/lib/meteo";
+import { tituloComoLlegar, trozosConCarreteras } from "@/lib/como-llegar";
 
 export const dynamic = "force-dynamic";
 
@@ -304,7 +305,7 @@ export default async function FichaSitio({
           </nav>
 
           <p className="text-sm font-bold uppercase tracking-wide text-white/85 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
-            {ETIQUETA_TIPO_SITIO[sitio.tipo as TipoSitio]} · {sitio.municipio}
+            {ETIQUETA_TIPO_SITIO[sitio.tipo as TipoSitio]}{"\u00a0"}· {sitio.municipio}
           </p>
           <h1 className="titulo-pagina mt-1 font-bold text-white [text-shadow:0_2px_10px_rgb(0_0_0/0.5)]">
             {sitio.nombre}
@@ -318,7 +319,7 @@ export default async function FichaSitio({
               {sitio.imagenLicencia && ` · ${sitio.imagenLicencia}`}
               {sitio.imagenFuente && (
                 <>
-                  {" · "}
+                  {"\u00a0· "}
                   <a
                     href={sitio.imagenFuente}
                     target="_blank"
@@ -447,8 +448,18 @@ export default async function FichaSitio({
       />
 
       <section>
-        <h2 className="mb-2 text-xl font-bold">Cómo se llega</h2>
-        <p className="max-w-prose leading-relaxed">{sitio.accesoDescripcion}</p>
+        <h2 id="como-llegar" className="mb-2 text-xl font-bold">{tituloComoLlegar(sitio.nombre)}</h2>
+        <p className="max-w-prose leading-relaxed">
+          {trozosConCarreteras(sitio.accesoDescripcion).map((t, i) =>
+            t.carretera ? (
+              <span key={i} className="whitespace-nowrap">
+                {t.texto}
+              </span>
+            ) : (
+              t.texto
+            ),
+          )}
+        </p>
 
         {/* Aquí es donde alguien se pregunta cuánto tarda, así que aquí es
             donde tiene sentido poder decir de dónde sale. Solo se monta una

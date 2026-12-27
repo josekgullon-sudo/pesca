@@ -123,7 +123,7 @@ export function DirectorioAlojamientos({
         </span>
         {hayFiltro && (
           <>
-            {" · "}
+            {"\u00a0· "}
             <button
               type="button"
               onClick={() => {

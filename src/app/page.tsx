@@ -221,7 +221,10 @@ export default async function Home() {
           {fotoPortada ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              {...atributosFoto(fotoPortada.imagenUrl ?? "", "100vw")}
+              // Va de fondo, bajo un degradado oscuro: en móvil basta con una
+              // copia algo menor (Lighthouse en Moto G: 640 px en vez de 960 px,
+              // 37 KB en vez de 80 KB), que es la imagen del LCP de la portada.
+              {...atributosFoto(fotoPortada.imagenUrl ?? "", "(min-width: 768px) 100vw, 75vw")}
               alt=""
               width={1600}
               height={900}
@@ -239,7 +242,7 @@ export default async function Home() {
 
         <div className="contenedor flex min-h-[34rem] flex-col justify-end pt-16 pb-8 sm:min-h-[36rem] md:pb-14 lg:min-h-[40rem]">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-ribera-200">
-            {usuario ? `Hola, ${usuario.nombre}` : "Guía de pesca continental · Andalucía"}
+            {usuario ? `Hola, ${usuario.nombre}` : "Guía de pesca continental\u00a0· Andalucía"}
           </p>
           <h1 className="titulo-hero mt-3 max-w-4xl text-white">
             {usuario ? "¿Nos vamos a pescar?" : "Dónde pescar en Andalucía"}

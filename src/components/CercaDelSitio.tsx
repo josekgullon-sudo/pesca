@@ -74,7 +74,7 @@ export function CercaDelSitio({
                         A pie de agua
                       </span>
                     )}
-                    {" · "}
+                    {"\u00a0· "}
                     {a.municipio} ({nombreProvincia(a.provincia)})
                   </p>
                   <Etiquetas items={a.servicios} />
@@ -113,7 +113,7 @@ export function CercaDelSitio({
                   <span className="font-semibold tabular-nums text-texto">
                     a {formatearKmDirectorio(t.distanciaKm)}
                   </span>
-                  {" · "}
+                  {"\u00a0· "}
                   {t.municipio} ({nombreProvincia(t.provincia)})
                 </p>
                 <Etiquetas items={t.especialidades} />

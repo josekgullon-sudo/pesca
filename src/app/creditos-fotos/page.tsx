@@ -136,7 +136,7 @@ export default async function CreditosFotos() {
                     {f.imagenLicencia && ` · ${f.imagenLicencia}`}
                     {f.imagenFuente && (
                       <>
-                        {" · "}
+                        {"\u00a0· "}
                         <a
                           href={f.imagenFuente}
                           target="_blank"

@@ -25,6 +25,7 @@ import { articulosDe } from "@/lib/blog";
 import { cargarProvincia } from "@/lib/provincias";
 import { schemaMigas } from "@/lib/schema";
 import { resumenSitios } from "@/lib/descripcion";
+import { ciudadPorSlug } from "@/lib/ciudades";
 import { distanciaKm, tiempoEnCocheAprox } from "@/lib/ubicacion";
 import { ubicacionActual } from "@/lib/ubicacion-servidor";
 
@@ -88,6 +89,8 @@ export default async function PaginaProvincia({
   // Si se está viendo sin publicar es que quien mira es administrador:
   // `cargarProvincia` responde 404 a cualquier otro.
   const enBorrador = !provincia.publicada;
+  // La capital tiene su página «cerca de»: se enlaza arriba, no solo al final.
+  const capital = ciudadPorSlug(provincia.slug);
   // Publicada pero sin el listado de la orden de vedas. Se puede —el resto de
   // la guía vale igual—, pero entonces hay que decirlo bien alto.
   const sinListadoEEI = provincia.areasDelimitadasEEI.trim().length < 30;
@@ -213,7 +216,7 @@ export default async function PaginaProvincia({
               {provincia.imagenLicencia && ` · ${provincia.imagenLicencia}`}
               {provincia.imagenFuente && (
                 <>
-                  {" · "}
+                  {"\u00a0· "}
                   <a
                     href={provincia.imagenFuente}
                     target="_blank"
@@ -237,8 +240,20 @@ export default async function PaginaProvincia({
             Dónde pescar en {provincia.nombre}
           </h1>
           <p className="mt-1 text-lg text-texto-suave">
-            Embalses y ríos de la provincia. Di de dónde sales y se ordenan por cercanía.
+            Pesca de agua dulce en {provincia.nombre}: los sitios de pesca de la
+            provincia, embalses, pantanos y ríos. Di de dónde sales y se ordenan
+            por cercanía.
           </p>
+          {capital && (
+            <p className="mt-2">
+              <Link
+                href={`/cerca-de/${capital.slug}`}
+                className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-2"
+              >
+                Qué pescar cerca de {capital.nombre} capital →
+              </Link>
+            </p>
+          )}
         </div>
         <Link
           href={urlConFiltros(`/${provincia.slug}/mapa`, filtros)}

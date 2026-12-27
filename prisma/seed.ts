@@ -265,8 +265,13 @@ const SITIOS: SitioSeed[] = [
       "donde se esconde el bass. Merece el viaje.",
     capacidadHm3: 113,
     accesoDescripcion:
-      "Desde La Puebla de los Infantes por carretera local hasta la presa. " +
-      "Varias entradas a orilla por pistas; algunas bajadas son empinadas.",
+      "La presa está junto a la SE-6102, la carretera de Lora del Río a La " +
+      "Puebla de los Infantes: queda a unos 11 km en línea recta de Lora del " +
+      "Río, donde esa carretera enlaza con la A-431, y a unos 9 km de La Puebla " +
+      "de los Infantes. Junto a la presa hay un aparcamiento asfaltado. Al resto " +
+      "de la orilla se entra por pistas, y algunas bajadas son empinadas y de " +
+      "piedra suelta." +
+      " Carreteras comprobadas el 27/12/2026 en OpenStreetMap (©\u00a0colaboradores de OpenStreetMap).",
     dificultadAcceso: "media",
     tieneSombra: true,
     navegable: true,
@@ -299,8 +304,11 @@ const SITIOS: SitioSeed[] = [
       "medio, no de récord. Buena infraestructura y entorno inmejorable.",
     capacidadHm3: 213,
     accesoDescripcion:
-      "Por la A-432 y la carretera de El Pintado desde Cazalla de la Sierra. " +
-      "Zona recreativa junto a la presa y varias pistas al resto del perímetro.",
+      "Desde Cazalla de la Sierra, por la SE-179 hacia el oeste: la carretera " +
+      "pasa por la presa, junto al poblado de El Pintado. Allí hay aparcamiento " +
+      "y un área de picnic. La parte sur del embalse se alcanza por la " +
+      "carretera de La Ganchosa, y al resto del perímetro, por pistas." +
+      " Carreteras comprobadas el 27/12/2026 en OpenStreetMap (©\u00a0colaboradores de OpenStreetMap).",
     dificultadAcceso: "facil",
     tieneSombra: true,
     navegable: true,
@@ -552,8 +560,13 @@ const SITIOS: SitioSeed[] = [
       "aquí no es legal sino sanitario. Solo captura y suelta.",
     capacidadHm3: 35,
     accesoDescripcion:
-      "Desde Aznalcóllar por la carretera de la mina. Parte del entorno tiene " +
-      "accesos restringidos por los trabajos de restauración.",
+      "Desde Aznalcóllar, a unos 3 km en línea recta. El embalse queda entre " +
+      "la SE-4401, hacia El Castillo de las Guardas, y la SE-538, hacia El " +
+      "Álamo, que pasan a alrededor de 1 km del agua; cerca hay un mirador y " +
+      "zonas de aparcamiento. Parte del entorno tiene accesos restringidos por " +
+      "los trabajos de restauración minera: respeta vallados y cierres y no " +
+      "entres en las instalaciones de la mina." +
+      " Carreteras comprobadas el 27/12/2026 en OpenStreetMap (©\u00a0colaboradores de OpenStreetMap).",
     dificultadAcceso: "media",
     tieneSombra: false,
     navegable: false,

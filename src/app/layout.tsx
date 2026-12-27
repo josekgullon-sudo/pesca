@@ -172,6 +172,11 @@ export default async function RootLayout({
                           Widget del nivel para tu web
                         </Link>
                       </li>
+                      <li>
+                        <Link href="/datos-abiertos" className="enlace-pie">
+                          Datos abiertos (CSV)
+                        </Link>
+                      </li>
                     </ul>
                   </div>
 

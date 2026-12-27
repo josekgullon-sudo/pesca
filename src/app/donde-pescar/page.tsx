@@ -63,11 +63,13 @@ export async function generateMetadata({
   const base = metadatosDePagina({
     titulo:
       pagina > 1
-        ? `Dónde pescar en Andalucía: embalses y ríos (página ${pagina})`
-        : "Dónde pescar en Andalucía: todos los embalses y ríos de la guía",
+        ? `Dónde pescar en Andalucía: sitios de pesca (página ${pagina})`
+        : // «sitios de pesca» y «pantanos para pescar» son, tras la caída de
+          // septiembre, las consultas genéricas con más impresiones.
+          "Dónde pescar en Andalucía: sitios de pesca, pantanos y ríos",
     descripcion:
-      "Listado completo de embalses, ríos y canales de Andalucía con sus " +
-      "especies, el acceso, el nivel del agua y qué hacer con cada pez.",
+      "Sitios de pesca de agua dulce en Andalucía: embalses, pantanos, ríos y " +
+      "canales con sus especies, el acceso, el nivel del agua y qué hacer con cada pez.",
     // Cada página del listado es canónica de sí misma; los filtros y la
     // búsqueda no (canónica a la limpia, y sus enlaces van con nofollow).
     ruta: pagina > 1 ? `/donde-pescar?pagina=${pagina}` : "/donde-pescar",
@@ -201,8 +203,8 @@ export default async function PaginaSitios({
           <h1 className="titulo-pagina font-bold">Dónde pescar en Andalucía</h1>
           <p className="mt-1 text-lg text-texto-suave">
             {publicadas.length === 1
-              ? "Embalses y ríos de la guía de Andalucía."
-              : `Embalses y ríos de ${publicadas.length} provincias andaluzas. Di de dónde sales y se ordenan por cercanía.`}
+              ? "Sitios de pesca de agua dulce de la guía de Andalucía."
+              : `Sitios de pesca de agua dulce en ${publicadas.length} provincias andaluzas: embalses, pantanos y ríos para pescar. Di de dónde sales y se ordenan por cercanía.`}
           </p>
         </div>
         <Link

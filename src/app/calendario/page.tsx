@@ -191,10 +191,10 @@ export default async function PaginaCalendario({
     <div className="contenedor space-y-10 py-8 md:space-y-14 md:py-12">
       <header className="space-y-4">
         <p className="text-sm font-bold uppercase tracking-wider text-acento">
-          Calendario solunar · Andalucía
+          Calendario solunar{"\u00a0"}· Andalucía
         </p>
         <h1 className="titulo-pagina font-bold">
-          Calendario de pesca · {mesLargo(medianocheLocal(anio, mes, 15))}
+          Calendario de pesca{"\u00a0"}· {mesLargo(medianocheLocal(anio, mes, 15))}
         </h1>
         <p className="max-w-prose text-lg leading-relaxed text-texto-suave">
           Fase lunar, horas pico y el mejor día para salir, calculados para las

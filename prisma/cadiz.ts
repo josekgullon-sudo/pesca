@@ -178,9 +178,13 @@ export const SITIOS_CADIZ: SitioCadiz[] = [
       "allá, casi nunca.",
     capacidadHm3: null,
     accesoDescripcion:
-      "Por la carretera de San José del Valle y por los caminos que salen " +
-      "hacia la presa. Varias orillas solo son practicables desde barca; a " +
-      "pie, cuenta con andar un buen rato desde donde dejes el coche.",
+      "La presa está en la CA-6103, la carretera que une San José del Valle " +
+      "(sale de la A-2201) con Arcos de la Frontera, a unos 7 km en línea " +
+      "recta de San José del Valle. Junto a la presa hay un mirador y " +
+      "aparcamiento, y a menos de 1 km, el camping de San José del Valle. " +
+      "Varias orillas solo son practicables desde barca; a pie, cuenta con " +
+      "andar un buen rato desde donde dejes el coche." +
+      " Carreteras comprobadas el 27/12/2026 en OpenStreetMap (©\u00a0colaboradores de OpenStreetMap).",
     dificultadAcceso: "media",
     tieneSombra: false,
     navegable: true,

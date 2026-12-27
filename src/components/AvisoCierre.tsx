@@ -25,7 +25,7 @@ export function AvisoCierre({
       className="rounded-2xl border-2 border-rojo-texto/45 bg-rojo-fondo p-4 text-rojo-texto sm:p-5"
     >
       <p className="text-xs font-bold uppercase tracking-wider">
-        Aviso legal · {nombre}
+        Aviso legal{"\u00a0"}· {nombre}
       </p>
       <h2 className="mt-1 text-xl font-bold leading-tight sm:text-2xl">
         ⛔ {cierre.titulo}

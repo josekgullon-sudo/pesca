@@ -206,7 +206,7 @@ export function DatosClaveSitio({
             ) : (
               "Sin periodo mayor hoy"
             )}
-            {" · "}
+            {"\u00a0· "}
             <Link
               href={`/${provincia.slug}/${sitio.slug}/calendario`}
               className="font-semibold text-acento underline underline-offset-2"

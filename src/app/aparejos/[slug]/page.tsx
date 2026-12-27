@@ -125,7 +125,7 @@ export default async function PaginaAparejo({
         <Link href="/" className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2">
           Inicio
         </Link>
-        {" · "}
+        {"\u00a0· "}
         <Link
           href="/aparejos"
           className="inline-flex min-h-11 min-w-11 items-center text-texto-suave underline underline-offset-2"
@@ -160,7 +160,7 @@ export default async function PaginaAparejo({
           {a.imagenLicencia && ` · ${a.imagenLicencia}`}
           {a.imagenFuente && (
             <>
-              {" · "}
+              {"\u00a0· "}
               <a
                 href={a.imagenFuente}
                 target="_blank"
