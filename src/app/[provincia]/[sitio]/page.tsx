@@ -12,6 +12,7 @@ import { CercaDelSitio } from "@/components/CercaDelSitio";
 import { AvisoCierre } from "@/components/AvisoCierre";
 import { BandaSitio } from "@/components/BandaSitio";
 import { DatosClaveSitio } from "@/components/DatosClaveSitio";
+import { TarjetaMeteo } from "@/components/TarjetaMeteo";
 import { NormativaSitio } from "@/components/NormativaSitio";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { MejorEpoca } from "@/components/MejorEpoca";
@@ -46,6 +47,7 @@ import {
 } from "@/lib/ubicacion";
 import { ubicacionActual } from "@/lib/ubicacion-servidor";
 import { diaLocalDe, medianocheLocal } from "@/lib/fechas-solunar";
+import { meteoDe } from "@/lib/meteo";
 
 export const dynamic = "force-dynamic";
 
@@ -186,6 +188,10 @@ export default async function FichaSitio({
     ubicacionActual(),
   ]);
   if (!sitio) notFound();
+
+  // El tiempo de ahora (Open-Meteo), cacheado 45 min y con tope de 2,5 s.
+  // Si falla, es `null` y la ficha sale igual, sin la tarjeta.
+  const meteo = await meteoDe(sitio.latitud, sitio.longitud);
 
   // Si el visitante ha dicho de dónde sale, el dato de cabecera es el suyo. El
   // de Dos Hermanas solo le sirve a quien vive en Dos Hermanas.
@@ -384,6 +390,8 @@ export default async function FichaSitio({
             : null
         }
       />
+
+      <TarjetaMeteo meteo={meteo} />
 
       <NormativaSitio
         sitio={sitio}
