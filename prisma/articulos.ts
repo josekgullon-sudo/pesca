@@ -72,6 +72,22 @@ No va por año natural. En el trámite eliges la **fecha de inicio** y el **peri
 
 La interautonómica es distinta: vale **un año contado desde el día en que se expide**.
 
+## Renovar la licencia en enero
+
+Si tu licencia caduca ahora, renovarla es sacar una nueva por el mismo trámite online. Lo que conviene saber:
+
+- **No hace falta volver a darse de alta**: con tu NIR, tu certificado (o un representante) y el seguro en vigor, el trámite es el mismo que el de la primera vez.
+- **Elige bien la fecha de inicio.** Puedes poner como inicio el día siguiente al que vence la anterior, para no quedarte ni un día sin licencia ni pagar días que se solapan.
+- **Mira también la fecha del seguro** de responsabilidad civil: se pide en la solicitud y es otro contrato, con su propio vencimiento.
+- **¿1, 3 o 5 años?** Con las tarifas de 2026, la de 5 años cuesta lo mismo que cinco anuales (40,70 €). No ahorra dinero, pero te ahorra cuatro trámites.
+- **Mayores de 65 años**: la licencia sigue siendo obligatoria, aunque no se paga, y se expide por el periodo máximo.
+
+### ¿Cambian los precios en 2027?
+
+La tasa de la licencia la actualiza cada año la ley de presupuestos (la de 2026 la fijó la Ley 8/2025). El Parlamento de Andalucía aprobó el Presupuesto de 2027 el 22 de diciembre de 2026, para que entre en vigor el 1 de enero de 2027. Hasta que la Junta publique en su ficha oficial la tarifa de 2027, las cifras de esta página son las de 2026: si renuevas en enero, comprueba el importe en la [ficha de la tasa de pesca continental](https://www.juntadeandalucia.es/organismos/economiahaciendayfondoseuropeos/areas/tributos-juego/tributos/paginas/tasasma-pescaconti.html) antes de pagar. Actualizaremos esta misma página en cuanto se publique.
+
+> Comprobado el 27 de diciembre de 2026.
+
 ## Quién no paga o paga menos
 
 - **Mayores de 65 años**: exentos del pago. Exentos de pagar, no de tenerla: la licencia sigue siendo obligatoria y se les expide por el periodo máximo permitido.
@@ -575,6 +591,17 @@ Abril y mayo lo mejor, octubre muy bueno. En verano solo la primera hora del dí
 
 Está detallado en [cuándo pescar en Sevilla](/blog/cuando-pescar-sevilla).
 
+## En invierno (diciembre a febrero)
+
+El bass no deja de comer en invierno, pero come mucho menos y se mueve poco. Lo que funciona en enero en Sevilla:
+
+- **Más hondo y más lento.** Vinilo en cabeza plomada o en texas rig, arrastrado por el fondo junto a la piedra y los troncos sumergidos. Pausas largas: la picada suele llegar con el vinilo parado.
+- **Las horas centrales.** Con heladas por la mañana, lo mejor suele ser de mediodía a media tarde, cuando el sol ha calentado algo las orillas que da de frente.
+- **Mira el nivel antes de salir.** Cada ficha dice cuánta agua lleva el embalse y cuánto suele llevar por estas fechas. Tras las lluvias, las colas y las entradas de los arroyos traen agua turbia y comida.
+- **El horario hábil es corto:** de una hora antes de la salida del sol a una hora después de la puesta. Cada ficha lo calcula para el día.
+
+Y lo de siempre: el bass solo se devuelve en las aguas delimitadas, y cebar el agua está prohibido fuera de competiciones (artículo 9.4 de la orden de 2023). Más en [pescar en invierno en Andalucía](/blog/pescar-en-invierno-andalucia).
+
 ## Cómo se pesca aquí
 
 Peinando estructura, no agua abierta. El bass está pegado a algo: piedra, troncos, vegetación, una pared. Lanza al borde de eso y trabaja despacio. Si en media hora no pasa nada, cambia de punto antes que de señuelo.
@@ -796,6 +823,12 @@ Pescando a fondo con maíz o lombriz te van a robar el cebo una y otra vez, sobr
 - **Retíralo del medio**: la orden permite depositarlo en un contenedor de residuos orgánicos. Si te lo llevas, **solo muerto**: el transporte de ejemplares vivos está prohibido.
 - Si te está haciendo la jornada imposible, sube el cebo del fondo o cámbiate de puesto. Suelen estar concentrados.
 - Si vas a por carpa o barbo, un anzuelo algo mayor y cebo más duro te los quita de encima bastante.
+
+## ¿Cambia algo en invierno?
+
+Lo legal, nada: no hay temporada en la que se abra su pesca deportiva, ni en invierno ni en verano. Lo que cambia es cuánto se deja ver. Con el agua fría el cangrejo rojo apenas se mueve y casi no roba cebo, así que entre diciembre y febrero se pesca a fondo mucho más tranquilo. Vuelve a notarse en primavera, cuando sube la temperatura del agua.
+
+Si en enero te cae uno, la regla es la misma de arriba: no se devuelve, se sacrifica y se retira, y nunca se transporta vivo.
 
 ## En resumen
 

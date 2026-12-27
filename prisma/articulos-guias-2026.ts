@@ -509,4 +509,67 @@ Con eso cubres las cuatro especies en cualquier época. Todo lo demás está en 
 
 > Según la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 2, 7, 8 y 9, y la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)). Comprobado en diciembre de 2026.`,
   },
+  {
+    slug: "pescar-en-invierno-andalucia",
+    titulo: "Pescar en invierno en Andalucía: qué se pesca en enero y dónde",
+    entradilla:
+      "Qué especies siguen abiertas en enero, cómo comen con el agua fría, el horario hábil de los días cortos y qué embalses mirar según el nivel de esta semana.",
+    provincia: null,
+    diasAtras: 0,
+    contenido: `En invierno se pesca menos gente y se pesca distinto, pero en Andalucía se puede salir todo el invierno. Lo que cambia es qué especies están abiertas, a qué horas comen y cuánta agua llevan los embalses después de las lluvias. Esto es lo que hay que saber para una salida en enero.
+
+## Lo esencial en 30 segundos
+
+- **Abiertas en enero**: las especies exóticas de las aguas delimitadas (black bass, carpa, lucio) **no tienen veda** (artículo 8.1 de la orden de 2023). El **barbo** sigue en periodo hábil hasta el **25 de febrero**, siempre con devolución. La **boga de río**, hasta el **31 de enero**.
+- **Horario**: de una hora antes de la salida del sol a una hora después de la puesta. En enero eso deja casi doce horas, y no hay pesca nocturna fuera de competiciones (artículo 4). Cada ficha de embalse te calcula el de hoy.
+- **Prohibido cebar el agua**: el cebo va en el anzuelo, nunca echado al agua para atraer a los peces (artículo 9.4). Tampoco en invierno.
+- **Licencia y seguro en vigor**: si te caduca ahora, mira cómo [renovar la licencia en enero](/blog/licencia-de-pesca-andalucia).
+
+## Qué se pesca en enero
+
+### Black bass
+
+No deja de comer, pero come poco y se va a lo hondo. Vinilo lento pegado al fondo, en [cabeza plomada](/aparejos/cabeza-plomada) o en [texas rig](/aparejos/texas-rig), junto a piedra y troncos sumergidos, con pausas largas. Las mejores horas suelen ser las centrales del día, cuando el sol ha calentado algo la orilla. Solo se devuelve en sus aguas delimitadas: el listado, en [dónde pescar black bass en Andalucía](/blog/donde-pescar-black-bass-en-andalucia).
+
+### Carpa
+
+Come menos y más despacio. Busca las orillas orientadas al sur que calienta el sol de la tarde y las zonas someras después de unos días templados. Cebo pequeño en el anzuelo —dos granos de [maíz](/aparejos/maiz-dulce) o una bola de [masilla](/aparejos/masilla-pan-matalahuva)— y paciencia: en invierno una picada vale por diez de mayo. Dónde, en [dónde pescar carpa en Andalucía](/blog/donde-pescar-carpa-en-andalucia).
+
+### Lucio
+
+El invierno es su época clásica: agua fría, señuelos grandes y lentos, y siempre con bajo de acero. Solo se puede pescar en unas pocas aguas, y en alguna se devuelve: están todas en [dónde pescar lucio en Andalucía](/blog/donde-pescar-lucio-en-andalucia).
+
+### Barbo
+
+Abierto hasta el 25 de febrero, y siempre se devuelve al agua. Después de las lluvias, las colas de los embalses y las entradas de río, a fondo con lombriz o masilla, suelen ser lo mejor. A partir del 26 de febrero entra en veda hasta el 30 de junio. Todo lo legal en [pescar barbo gitano en Andalucía](/blog/pescar-barbo-gitano-en-andalucia), y cómo soltarlo bien en [cómo devolver un pez al agua](/blog/devolver-un-pez-al-agua).
+
+### Truchas
+
+Dependen de las aguas trucheras, con su propio periodo hábil y el recargo de trucha en la licencia. Compruébalo en la orden de vedas antes de ir: no damos aquí sus fechas para no dejarlas desfasadas.
+
+### Lo que no se pesca, tampoco en invierno
+
+El [cacho](/especies/cacho), la tenca y la anguila no se pueden pescar: si cae alguno, se devuelve en el momento. El cangrejo rojo, el siluro, la lucioperca o el alburno, al revés: si caen, no se devuelven al agua. Cada ficha de embalse lo separa en «lo que puedes pescar» y «también hay, pero no se pueden pescar».
+
+## Dónde: mira el nivel de esta semana
+
+En invierno lo que más cambia de un embalse a otro es el agua. Tras las lluvias de otoño y de invierno, unos embalses suben deprisa y otros siguen bajos, y eso mueve los puestos: orillas que en verano estaban a diez metros del agua vuelven a estar dentro, y las colas traen agua turbia y comida.
+
+- **Cada ficha** dice cuánta agua lleva el embalse según el boletín semanal, con su fecha, y cuánto suele llevar por estas mismas fechas.
+- **El [calendario](/calendario)** ordena los embalses de la guía por cómo van respecto a lo normal y da la nota solunar del día.
+- **Si no sabes leer un embalse lleno o vacío**, empieza por [cómo leer un embalse](/blog/como-leer-un-embalse).
+
+## Frío, niebla y días cortos
+
+- **Sal con la vuelta pensada.** Hacia las siete de la tarde ya es de noche en enero, y muchos accesos son pistas de tierra que con lluvia se ponen difíciles. La ficha de cada sitio dice cómo es el acceso.
+- **La niebla en los embalses de interior** puede durar hasta media mañana. Si vas en embarcación, con recargo de medio auxiliar y el medio inscrito, espera a que levante.
+- **Manos y peces**: con frío apetece manipular rápido, y es lo que hay que hacer. Manos mojadas, poco tiempo fuera del agua y nada de dejar el pez en la tierra helada. Más en [pesca sin muerte](/blog/pesca-sin-muerte).
+- **Con niños**, mejor sesiones cortas en las horas de sol y un sitio con acceso fácil: ideas en [pescar con niños](/blog/pescar-con-ninos).
+
+## El mejillón cebra no descansa en invierno
+
+En los embalses con restricciones por mejillón cebra —entre otros Bermejales, Iznájar y tramos del Genil, según la Junta— las condiciones se mantienen todo el año. Limpia y seca el equipo, las botas y la embarcación antes de cambiar de embalse. El caso más reciente, en [Cuevas de Almanzora](/blog/cuevas-de-almanzora-mejillon-cebra-2026).
+
+> Según la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 4, 7, 8 y 9, y la página oficial de [vedas y periodos hábiles](https://www.juntadeandalucia.es/medioambiente/portal/web/caza-y-pesca/pesca-continental/vedas-periodos-habiles) de la Junta. Comprobado el 27 de diciembre de 2026. Los consejos de comportamiento son orientativos.`,
+  },
 ];

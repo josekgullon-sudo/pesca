@@ -1,3 +1,4 @@
+import { PescarEsteMes } from "@/components/PescarEsteMes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,7 +95,12 @@ export async function generateMetadata({
   if (!datos) return { title: "Sitio" };
 
   const meta = metadatosDePagina({
-    titulo: `${datos.nombre}: qué se pesca y cómo llegar`,
+    titulo: [
+      `${datos.nombre}: qué se pesca y cómo llegar`,
+      `${datos.nombre}: qué se pesca`,
+      `Pescar en ${datos.nombre}`,
+      datos.nombre,
+    ],
     descripcion:
       datos.descripcion ||
       `Pesca en ${datos.nombre}, ${datos.municipio} (${datos.provincia.nombre}).`,
@@ -270,6 +276,7 @@ export default async function FichaSitio({
             slug={sitio.slug}
             alt={`${sitio.nombre} (${sitio.municipio}): foto real del lugar de pesca`}
             className="h-full w-full"
+            sizes="(min-width: 1152px) 1152px, 100vw"
             prioridad
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
@@ -487,6 +494,19 @@ export default async function FichaSitio({
         <MejorEpoca json={sitio.mejorEpoca} />
       </section>
 
+      <PescarEsteMes
+        latitud={sitio.latitud}
+        longitud={sitio.longitud}
+        hoy={hoy}
+        local={local}
+        especies={pescables.map((se) => ({
+          slug: se.especie.slug,
+          nombreComun: se.especie.nombreComun,
+          estadoLegal: se.especie.estadoLegal,
+        }))}
+        area={{ delimitada: sitio.esAreaDelimitadaEEI, comprobado: sitio.eeiComprobado }}
+      />
+
       <section id="especies" className="scroll-mt-20">
         <h2 className="mb-1 text-xl font-bold">Qué hay</h2>
         <details className="mb-4">
@@ -600,6 +620,36 @@ export default async function FichaSitio({
           )}
 
           <AvisoLegal variante="destacado" />
+
+          <nav aria-label="Guías para antes de salir" className="tarjeta p-4">
+            <h3 className="font-bold">Guías para antes de salir</h3>
+            <ul className="mt-2 space-y-1">
+              <li>
+                <Link href="/blog/licencia-de-pesca-andalucia" className="inline-flex min-h-11 items-center underline">
+                  La licencia y cómo renovarla online
+                </Link>
+              </li>
+              {sitio.tipo === "embalse" && (
+                <li>
+                  <Link href="/blog/como-leer-un-embalse" className="inline-flex min-h-11 items-center underline">
+                    Cómo leer un embalse para encontrar el pez
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link href="/blog/pesca-sin-muerte" className="inline-flex min-h-11 items-center underline">
+                  Pesca sin muerte: cómo soltar bien
+                </Link>
+              </li>
+              {sitio.dificultadAcceso === "facil" && (
+                <li>
+                  <Link href="/blog/pescar-con-ninos" className="inline-flex min-h-11 items-center underline">
+                    Si vas con niños
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </nav>
         </div>
       </section>
 
@@ -609,6 +659,16 @@ export default async function FichaSitio({
       >
         Registrar captura aquí
       </Link>
+
+      {sitio.tipo === "embalse" && (
+        <p className="text-sm text-texto-suave">
+          ¿Tienes la web de un club o un camping?{" "}
+          <Link href="/widget" className="underline">
+            Inserta el nivel de este embalse
+          </Link>
+          , gratis.
+        </p>
+      )}
 
       </aside>
       </div>

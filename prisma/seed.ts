@@ -224,8 +224,10 @@ const SITIOS: SitioSeed[] = [
     latitud: 37.0736,
     longitud: -5.8747,
     descripcion:
-      "El embalse grande más cercano a Dos Hermanas y, por distancia, el sitio " +
-      "de diario. Es un embalse de riego, así que el nivel del agua sube y baja " +
+      "El embalse grande más cercano al sur del área metropolitana de Sevilla " +
+      "(Dos Hermanas, Utrera, Los Palacios), a unos 40 minutos en coche de la " +
+      "capital, y por eso uno de los más visitados para una tarde de pesca. " +
+      "Es un embalse de riego, así que el nivel del agua sube y baja " +
       "muchísimo a lo largo del año: en verano puede dejar al descubierto " +
       "orillas enteras y cambiar por completo los puestos. Hay black bass y " +
       "mucha carpa. Terreno abierto, sin apenas arbolado.",
@@ -582,7 +584,8 @@ const SITIOS: SitioSeed[] = [
     latitud: 37.3333,
     longitud: -5.85,
     descripcion:
-      "El agua más cercana a casa: veinte minutos de coche. Está dentro del " +
+      "El agua de pesca más cercana a Sevilla capital: unos veinte minutos en " +
+      "coche hasta Alcalá de Guadaíra, y menos desde Dos Hermanas. Está dentro del " +
       "Monumento Natural Riberas del Guadaíra, un tramo de ribera precioso con " +
       "los molinos históricos. Ojo: no todo el tramo se puede pescar y NO está " +
       "en las áreas delimitadas para invasoras, así que el black bass y la carpa " +
@@ -1479,7 +1482,7 @@ Aguanta poco en el agua, así que hay que recebar a menudo. A cambio, en aguas d
     precioAproxEur: 1,
     comoMontar: `El más barato de todos y el que mejor va en verano.
 
-**En superficie**: un trozo de miga apretado en el anzuelo, sin plomo, y déjalo flotando. Tira unos trozos alrededor. Ver a la carpa subir a por él es de lo mejor que hay.
+**En superficie**: un trozo de miga apretado en el anzuelo, sin plomo, y déjalo flotando. Sin tirar pan al agua para atraerlas: cebar está prohibido fuera de las competiciones oficiales (artículo 9.4). Ver a la carpa subir a por él es de lo mejor que hay.
 
 **A fondo**: la corteza clavada en el anzuelo flota, así que con un montaje de fondo el cebo queda levantado unos centímetros sobre el fango. Eso es exactamente lo que quieres cuando el fondo es blando.
 
