@@ -572,4 +572,190 @@ En los embalses con restricciones por mejillón cebra —entre otros Bermejales,
 
 > Según la Orden de 13 de enero de 2023 ([BOJA nº 15](https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf)), artículos 4, 7, 8 y 9, y la página oficial de [vedas y periodos hábiles](https://www.juntadeandalucia.es/medioambiente/portal/web/caza-y-pesca/pesca-continental/vedas-periodos-habiles) de la Junta. Comprobado el 27 de diciembre de 2026. Los consejos de comportamiento son orientativos.`,
   },
+  {
+    // Comprobado el 27/12/2026: no hay orden de vedas nueva para 2027 y sigue
+    // vigente la Orden de 13 de enero de 2023 (BOJA nº 15). Todo lo legal sale
+    // literal de esa orden. Si la Junta publica otra, se cambia aquí.
+    slug: "vedas-de-pesca-andalucia",
+    titulo: "Vedas de pesca en Andalucía: normas vigentes para 2027",
+    entradilla:
+      "No hay orden nueva para 2027: sigue la de 2023. Vedas del barbo y la boga, horario, cañas, cebos, prohibición de cebar e invasoras, artículo por artículo.",
+    provincia: null,
+    diasAtras: 0,
+    contenido: `> **Comprobado el 27 de diciembre de 2026.** Para 2027 **no se ha publicado ninguna orden de vedas nueva** de pesca continental en Andalucía. Sigue vigente la [Orden de 13 de enero de 2023](https://www.juntadeandalucia.es/boja/2023/15/1) (BOJA nº 15, de 24 de enero de 2023). No caduca al acabar el año: fija los periodos hábiles «de cada temporada» hasta que otra orden la sustituya. Si se publica una nueva, cambiaremos esta página el mismo día.
+
+Esto es lo que dice la orden, con el artículo de cada cosa para que puedas comprobarlo tú. Las fechas aplicadas a 2027 las calculamos nosotros a partir de los periodos de la orden.
+
+## Lo esencial en 30 segundos
+
+- **Barbo**: se pesca del 1 de julio al 25 de febrero, siempre con devolución. En 2027 está **vedado del 26 de febrero al 30 de junio**.
+- **Boga de río**: del 1 de mayo al 31 de enero, con devolución. En 2027, **vedada del 1 de febrero al 30 de abril**.
+- **Trucha común**: del 1 de mayo al 15 de octubre, solo en cotos y aguas trucheras, y siempre con devolución.
+- **Black bass, lucio, carpa, carpín y trucha arcoíris**: sin veda, todo el año, con las condiciones de cada especie.
+- **Horario**: de una hora antes de la salida del sol a una hora después de la puesta. **No hay pesca nocturna**, salvo en competiciones oficiales.
+- **Prohibido cebar el agua** y usar peces como cebo (artículo 9.4).
+- **Cacho y tenca**: no se pueden pescar.
+
+## Qué especies se pueden pescar (artículo 2)
+
+La orden da una lista cerrada. Lo que no está en ella no se puede pescar.
+
+- **Solo captura y suelta**: barbos, boga de río y trucha común. Se devuelven al agua en el momento, manipulándolos con cuidado para que se recuperen.
+- **Con talla mínima**: albur, capitán, liseta y platija, 25 cm; baila y lubina, 36 cm. Son especies de los tramos bajos de los ríos, cerca de la desembocadura.
+- **Sin talla mínima**: el carpín, que es exótica pero no está en el Catálogo de especies invasoras, y las cuatro invasoras que se pescan: black bass, lucio, carpa y trucha arcoíris.
+- **Prohibidas**: el **cacho** y la **tenca**.
+
+Cada especie tiene su ficha, con qué hacer si la pescas: [guía de especies](/especies).
+
+## Periodos hábiles en 2027 (artículos 7 y 8)
+
+- **Barbo** (artículo 7.2): hábil del 1 de julio al 25 de febrero. En 2027, abierto hasta el 25 de febrero y de nuevo desde el 1 de julio.
+- **Boga de río** (artículo 7.2): hábil del 1 de mayo al 31 de enero. En 2027, abierta en enero y de nuevo desde el 1 de mayo.
+- **Trucha común** (artículo 7.1): del 1 de mayo al 15 de octubre, solo en los cotos de trucha común (Anexo I) y en las aguas trucheras que no sean refugio (Anexo III). En el tramo libre del río Zumeta, compartido con Castilla-La Mancha, del 1 de abril al 30 de septiembre. Los cotos compartidos con Castilla-La Mancha tienen su propio periodo en el Anexo I.
+- **Especies exóticas** (artículo 8.1): todos los días del año. La excepción son los cotos de trucha arcoíris, cuyo periodo y cupo fija el plan técnico de cada coto.
+- **Días de la semana** (artículo 7.3): dentro de esos periodos son hábiles todos los días, también entre semana.
+
+Para ver de un vistazo qué está abierto este mes en un embalse concreto, cada ficha tiene el bloque «Pescar aquí este mes». Y si buscas ideas para estas semanas, mira [qué se pesca en invierno](/blog/pescar-en-invierno-andalucia).
+
+## Horario: ¿se puede pescar de noche? (artículo 4)
+
+El horario hábil **empieza una hora antes de la salida del sol y termina una hora después de su puesta**, según el almanaque. Fuera de esas horas no se pesca. La única excepción son las competiciones oficiales de la Federación Andaluza de Pesca Deportiva cuyas bases pidan horario nocturno.
+
+Hay dos casos más estrictos:
+
+- En los **embalses con mejillón cebra** y en **Iznájar** solo se pesca **entre la salida y la puesta del sol**, sin la hora extra de antes y después (Anexo V).
+- En los espacios naturales protegidos pueden regir además las limitaciones de su propio plan.
+
+El [calendario de pesca](/calendario) calcula la salida y la puesta del sol de cada día, y la ficha de cada sitio te da el horario de hoy.
+
+Ojo con una noticia que circula: la «nueva regulación de las jornadas y horarios» que aprobó la Junta en octubre de 2025 es para los **buques de pesca profesional en el mar**. No cambia nada de la pesca continental.
+
+## Cuántas cañas y qué anzuelos (artículo 9.1)
+
+- El único arte autorizado para pescar peces es la **caña**, con un solo sedal y un solo anzuelo. Se admite un anzuelo triple para pescar con masilla, cucharilla y peces artificiales, salvo con cebos artificiales sin muerte.
+- **Una caña** en aguas trucheras. **Dos cañas** en el resto de aguas y en los cotos de trucha arcoíris situados en embalses, separadas como mucho **10 metros** de orilla.
+- Si otro pescador te lo pide, tienes que guardar una distancia de **10 metros**, o de **20 metros** en aguas trucheras.
+- Al terminar hay que **retirar anzuelos, sedales y restos** del aparejo (artículo 9.3).
+
+## Cebos autorizados (artículo 9.2)
+
+- **Naturales**: todos los cereales y las leguminosas, la patata cocida, la lombriz, el asticot y la masilla.
+- **Artificiales**: cucharillas, imitaciones de mosca, de invertebrados y de peces, y vinilos.
+- **Artificiales sin muerte**: cucharillas de un solo anzuelo sin flecha y aparejos de hasta tres moscas en anzuelos simples sin flecha.
+- **No se autorizan** las imitaciones de huevas.
+
+Dónde se puede usar cada uno:
+
+- En las **aguas no trucheras**, todos los cebos autorizados.
+- En los **cotos de trucha común y en las aguas trucheras**, solo cebos artificiales sin muerte con un único anzuelo sin flecha. Las excepciones son los embalses trucheros con carpa del artículo 8.5 y los cotos de trucha arcoíris, que tienen sus cebos en su plan técnico.
+
+Si dudas con qué cebar el anzuelo, tienes [qué cebo usar para la carpa](/blog/que-cebo-para-carpa) y la [guía de señuelos y cebos](/blog/mejores-senuelos-y-cebos-embalses-andalucia).
+
+## ¿Se puede cebar el agua o echar engodo? (artículo 9.4)
+
+**No.** El artículo 9.4 de la orden lo prohíbe de forma expresa:
+
+> Queda expresamente prohibido el empleo de peces como cebo, arrojar o incorporar a las aguas cualquier producto para atraer o inmovilizar a los peces o cebar las aguas antes o durante la pesca, con las excepciones que se indican en las competiciones oficiales de la Federación Andaluza de Pesca Deportiva.
+
+En la práctica:
+
+- **No se puede** echar engodo, bolas de cebo, maíz o pellets al agua para atraer a los peces, **ni antes de pescar ni mientras pescas**.
+- **Sí se puede** pescar con cebo **en el anzuelo**: masilla, maíz, lombriz, pan o cualquiera de los cebos naturales autorizados.
+- La orden no distingue cómo llega el producto al agua. Por eso, en nuestra lectura, los montajes cuyo fin es soltar engodo en el agua, como el cestillo de feeder cargado o el method, chocan con la misma prohibición. Si tienes dudas sobre un montaje concreto, pregunta en la Delegación Territorial antes de usarlo.
+- **No se puede** usar un pez como cebo, ni vivo ni muerto, y tampoco ninguna especie del Catálogo de especies exóticas invasoras.
+- La excepción son las **competiciones oficiales** de la Federación Andaluza de Pesca Deportiva, con sus propias normas.
+
+Por eso en las guías de [carpa](/blog/donde-pescar-carpa-en-andalucia) y [barbo](/blog/pescar-barbo-gitano-en-andalucia) explicamos cómo pescar sin cebar el agua.
+
+## Dónde no se puede pescar (artículos 5 y 6)
+
+- En los **refugios de pesca** del Anexo IV la pesca está prohibida siempre.
+- En las **aguas trucheras** del Anexo III solo se pesca la trucha. Están prohibidas la carpa y el resto de especies, salvo en los embalses trucheros donde la orden permite la carpa: Canales, Quéntar, Bermejales, Béznar, Tranco de Beas, Francisco Abellán, La Bolera y San Clemente (artículo 8.5).
+- A menos de **200 metros** de las escalas para peces y de las infraestructuras de una presa, aguas arriba y aguas abajo (artículo 6).
+- En los espacios protegidos, donde lo limite su plan. Por ejemplo, en La Breña II no se pesca en las colas de los ríos Cabrilla y Guadiato.
+
+## Cotos de pesca
+
+La orden recoge los cotos en sus anexos: el **Anexo I** los de trucha común, el **Anexo II** los de trucha arcoíris y el **Anexo V** los cotos de ciprínidos. Cada uno lleva sus límites, su periodo y sus cebos autorizados. Para pescar en un coto necesitas, además de la licencia, el **permiso del coto**. El precio de los permisos de los cotos de la Consejería está en la [guía de la licencia](/blog/licencia-de-pesca-andalucia).
+
+No copiamos aquí la lista de cotos porque cambia con las adjudicaciones. Consúltala en los anexos de la [orden](https://www.juntadeandalucia.es/boja/2023/15/1).
+
+## Especies invasoras: devolver o sacrificar (artículo 8)
+
+- **Black bass y lucio** solo se pescan en las **áreas delimitadas** por la Resolución de 19 de diciembre de 2019. Dentro de ellas se pueden devolver; fuera, se sacrifican.
+- **Trucha arcoíris**: solo se pesca en los cotos del Anexo II. Si sale fuera de ellos, se sacrifica en el momento y puede llevarse muerta para consumo propio.
+- **Capturas fortuitas** de cualquier especie exótica invasora fuera de las áreas delimitadas: no se devuelven al agua y se sacrifican de inmediato (artículo 8.6). Hay que retirarlas del medio, al contenedor de orgánico o para consumo propio.
+- **Transporte**: las especies exóticas solo pueden transportarse **muertas** (artículo 8.1).
+- **Cangrejo rojo**: solo lo capturan controladores autorizados (artículo 8.7). Lo explicamos en [¿se puede pescar cangrejo rojo?](/blog/cangrejo-rojo-americano).
+
+Qué hacer con cada una, y el mapa de las aguas delimitadas por provincia, está en [especies invasoras y pesca en Andalucía](/blog/especies-invasoras-que-hacer).
+
+## Embalses con mejillón cebra e Iznájar (Anexo V)
+
+En las aguas con mejillón cebra la pesca tiene condiciones propias:
+
+- Solo se pesca **desde la orilla, en los tramos autorizados**. Las embarcaciones y otros medios flotantes necesitan la autorización de la administración competente en navegación.
+- **No puedes meterte en el agua**, y las sillas de pescador no pueden tocarla.
+- Solo pueden entrar en el agua el sedal, el anzuelo con su flotador o boya y la sacadera, que hay que **desinfectar** después con agua y lejía, y siempre antes de pescar en otro sitio.
+- Solo se pesca **entre la salida y la puesta del sol**.
+
+La orden aplica estas condiciones a Iznájar, Bermejales, Colomera, Cubillas, el río Genil entre la desembocadura del Cacín e Iznájar, Conde de Guadalhorce, Guadalhorce y Guadalteba, Zahara-El Gastor, Arcos, Bornos, Los Hurones, Guadalcacín II, La Breña II, el río Guadiato entre la presa de La Breña II y el Guadalquivir, La Fernandina y La Viñuela. Y a los embalses que se declaren después por resolución, como el de [Cuevas de Almanzora](/blog/cuevas-de-almanzora-mejillon-cebra-2026).
+
+En [Iznájar](/cordoba/iznajar), además, por la presencia de siluro:
+
+- Solo se pesca desde las **zonas habilitadas** de la orilla, o en embarcación autorizada dentro de los 150 metros frente a ellas. Los tramos 4 y 5 se cierran cuando el embalse baja del 65 % de su capacidad.
+- **Todos los siluros** que se capturen se extraen y se sacrifican.
+- Las líneas no pueden pasar de 100 metros y tienen que ser de nailon o fluorocarbono de 0,25 mm como máximo, sin bajos de acero, kevlar ni trenzado. Para ciprínidos, un solo anzuelo simple de 1 cm de tija y 0,5 cm de apertura como máximo. La orden fija más condiciones de aparejo para Iznájar: léelas antes de ir.
+
+Puedes ver cuánta agua lleva cada embalse esta semana en el [nivel de los embalses de Andalucía](/nivel-embalses-andalucia).
+
+## Barcas, kayaks y patos (artículo 10)
+
+- Las embarcaciones de más de 2,5 metros con matrícula y los medios de menos de 2,5 metros, como **patos, kayaks, piraguas, canoas e hinchables rígidos**, tienen que inscribirse en el Registro Andaluz de Caza y Pesca Continental, sacar su número NIRA y pagar la tasa anual.
+- La navegación depende además de las autoridades competentes en navegación de cada embalse.
+- Está prohibido usar **sonar, sondas o buscadores de peces, luces artificiales, drones, barcos teledirigidos y lanzadores mecanizados**.
+
+## Limpia el equipo al cambiar de agua (artículo 11)
+
+Para no llevar mejillón cebra ni otras invasoras de un embalse a otro:
+
+1. Vacía el agua de botas, barcas, cubos, cañas y redes en el mismo sitio donde has pescado.
+2. Lava el equipo con agua caliente a presión, a más de 60 ºC, o desinféctalo con 3 o 4 gotas de lejía por litro de agua.
+3. Vierte esa agua en terreno que la filtre, nunca en el cauce ni en un desagüe.
+4. Evita las botas con suela de fieltro. Si las usas, desinféctalas antes de entrar en otra masa de agua.
+
+## Preguntas frecuentes
+
+### ¿Hay una orden de vedas nueva para 2027 en Andalucía?
+
+No, a 27 de diciembre de 2026. Sigue vigente la Orden de 13 de enero de 2023, que fija los periodos de cada temporada sin fecha de caducidad. Si la Junta publica una nueva, la cambiaremos aquí.
+
+### ¿Cuándo está vedado el barbo en 2027?
+
+Del 26 de febrero al 30 de junio. Se puede pescar hasta el 25 de febrero y de nuevo desde el 1 de julio, siempre devolviéndolo al agua.
+
+### ¿Se puede pescar de noche en Andalucía?
+
+No. El horario hábil va de una hora antes de la salida del sol a una hora después de su puesta. Solo hay pesca nocturna en competiciones oficiales de la Federación Andaluza de Pesca Deportiva que lo tengan en sus bases.
+
+### ¿Cuántas cañas se pueden usar?
+
+Dos, separadas como mucho 10 metros de orilla, en las aguas no trucheras. En las aguas trucheras, una.
+
+### ¿Se puede echar engodo o cebar el agua?
+
+No. El artículo 9.4 de la orden prohíbe arrojar o incorporar a las aguas cualquier producto para atraer a los peces, antes o durante la pesca. El cebo va en el anzuelo. Solo hay excepciones en las competiciones oficiales.
+
+### ¿Qué días de la semana se puede pescar?
+
+Todos, dentro de los periodos hábiles de cada especie.
+
+### ¿Se pueden pescar la tenca o el cacho?
+
+No. La orden prohíbe expresamente la pesca de las dos especies.
+
+### ¿Necesito licencia además de cumplir las vedas?
+
+Sí. Necesitas la licencia de pesca continental en vigor y el seguro de responsabilidad civil. Lo explicamos en la [guía de la licencia de pesca en Andalucía](/blog/licencia-de-pesca-andalucia).`,
+  },
 ];

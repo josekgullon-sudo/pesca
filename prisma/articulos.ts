@@ -153,15 +153,60 @@ Cuesta 25 €, vale un año desde su expedición y sirve en las comunidades firm
 - Tu DNI o documento de identidad.
 - En un coto, además, el permiso del coto.
 
-## Dónde sacar la licencia si vives en Sevilla
+## Dónde sacar la licencia en tu provincia
 
-La licencia de pesca continental es **autonómica**: es la misma en Sevilla que en Almería y se saca por el mismo trámite online de la Junta, el de [Solicitud de Licencias de Caza y Pesca Continental](https://www.juntadeandalucia.es/medioambiente/solicitudesweb/views/inicio.jsf). No hay una licencia «de Sevilla» ni hace falta ir a ninguna oficina para pagarla.
+La licencia de pesca continental es **autonómica**: es la misma en Sevilla que en Almería y se saca por el mismo trámite online de la Junta, el de [Solicitud de Licencias de Caza y Pesca Continental](https://www.juntadeandalucia.es/medioambiente/solicitudesweb/views/inicio.jsf). No hay una licencia «de Cádiz» o «de Málaga», ni hace falta ir a una oficina para pagarla.
 
 - **Con certificado digital**: la sacas desde casa en el mismo día, siguiendo los pasos de arriba.
 - **Sin certificado digital**: puede tramitarla por ti un representante que lo tenga. La Junta pone como ejemplos gestorías, armerías, tiendas de pesca, familiares o amigos.
-- **Si es la primera vez y no tienes certificado**: el NIR se pide en el registro de la **Delegación Territorial de la Consejería de Sostenibilidad y Medio Ambiente en Sevilla**, con copia del DNI, o por presentación electrónica general. Con el NIR asignado, la licencia ya se saca online.
+- **Si es la primera vez y no tienes certificado**: el NIR, tu número del Registro Andaluz de Caza y Pesca Continental, se pide en el registro de la **Delegación Territorial de la Consejería de Sostenibilidad y Medio Ambiente** de tu provincia, con copia del DNI, o por presentación electrónica general. Con el NIR asignado, la licencia ya se saca online.
 
-Con la licencia en regla, mira [dónde pescar en Sevilla](/sevilla): embalses, ríos y canales de la provincia, con su nivel de agua y qué hacer con cada pez.
+Estas son las ocho delegaciones, con la dirección y el teléfono que publica la Junta en la ficha oficial de cada una. Antes de ir, llama para preguntar el horario y si piden cita previa.
+
+### Licencia de pesca en Almería
+
+Delegación Territorial en Almería: C/ Aguilar de Campoo, 2, Edificio Paseo de Almería, 15, 04071 Almería. Teléfono 950 10 16 76 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/almeria.html)). Con la licencia, mira [dónde pescar en Almería](/almeria).
+
+### Licencia de pesca en Cádiz
+
+Delegación Territorial en Cádiz: Plaza Asdrúbal, 6, Edificio de la Junta de Andalucía, 11071 Cádiz. Teléfono 956 00 87 00 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/cadiz.html)). Con la licencia, mira [dónde pescar en Cádiz](/cadiz).
+
+### Licencia de pesca en Córdoba
+
+Delegación Territorial en Córdoba: C/ Tomás de Aquino, s/n, Edificio Servicios Múltiples, plantas 6 a 8, 14004 Córdoba. Teléfono 957 73 41 06 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/cordoba.html)). Con la licencia, mira [dónde pescar en Córdoba](/cordoba).
+
+### Licencia de pesca en Granada
+
+Delegación Territorial en Granada: C/ Joaquina Eguaras, 2, Edificio Almanjáyar, 18013 Granada. Teléfono 958 14 52 00 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/granada.html)). Con la licencia, mira [dónde pescar en Granada](/granada).
+
+### Licencia de pesca en Huelva
+
+Delegación Territorial en Huelva: C/ Sanlúcar de Barrameda, 3, 21071 Huelva. Teléfono 959 07 05 54 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/huelva.html)). Con la licencia, mira [dónde pescar en Huelva](/huelva).
+
+### Licencia de pesca en Jaén
+
+Delegación Territorial en Jaén: C/ Doctor Eduardo García-Triviño López, 15, 23071 Jaén. Teléfono 953 36 88 00 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/jaen.html)). Con la licencia, mira [dónde pescar en Jaén](/jaen).
+
+### Licencia de pesca en Málaga
+
+Delegación Territorial en Málaga: Avenida de la Aurora, 47, Edificio Servicios Múltiples, plantas 5 y 6, 29071 Málaga. Teléfono 951 77 70 08 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/malaga.html)). Con la licencia, mira [dónde pescar en Málaga](/malaga).
+
+### Licencia de pesca en Sevilla
+
+Delegación Territorial en Sevilla: Avenida de Grecia, s/n (Los Bermejales), 41012 Sevilla. Teléfono 955 12 11 44 ([ficha oficial](https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/consejeria/delegaciones/sevilla.html)). Con la licencia, mira [dónde pescar en Sevilla](/sevilla): embalses, ríos y canales de la provincia, con su nivel de agua y qué hacer con cada pez.
+
+> Direcciones y teléfonos comprobados en las fichas oficiales de las delegaciones el 27 de diciembre de 2026.
+
+## Consultar tu licencia o volver a imprimirla
+
+El mismo trámite de la Junta tiene dos formas de entrar, y las dos sirven para ver tus licencias:
+
+- **Sin certificado digital**, con tu DNI y tu NIR: puedes **consultar el estado de tus licencias**, actualizar tus datos personales y dejar preparado un borrador de la solicitud.
+- **Con certificado digital**: además de consultarlas, presentas la solicitud, pagas y **obtienes la licencia directamente**, para guardarla en el móvil o imprimirla.
+
+La Junta recomienda Chrome o Edge y la versión de Autofirma del Ministerio. La Autofirma antigua de la Junta ya no tiene soporte y es incompatible con la del Ministerio, así que si la tienes instalada hay que desinstalarla antes.
+
+Con la licencia en regla, el siguiente paso son las normas de cada especie: lo tienes en [vedas y normas de pesca en Andalucía](/blog/vedas-de-pesca-andalucia).
 
 ## ¿Qué pasa si pesco sin licencia?
 
@@ -201,6 +246,14 @@ No. Para pescar en aguas continentales andaluzas hace falta la licencia en vigor
 
 Pescar sin licencia es una infracción leve según el artículo 79.2 de la Ley 8/2003. La cuantía depende del caso, dentro de la horquilla que fija el artículo 82 de esa ley, así que no damos una cifra.
 
+### ¿Dónde se saca la licencia de pesca en Cádiz, Málaga, Granada u otra provincia?
+
+En todas las provincias es el mismo trámite online de la Junta: la licencia es autonómica y vale en toda Andalucía. Solo si es tu primera vez y no tienes certificado digital, el NIR se pide en el registro de la Delegación Territorial de Sostenibilidad y Medio Ambiente de tu provincia. Las ocho direcciones están en esta página.
+
+### ¿Cómo consulto mi licencia de pesca?
+
+En el trámite de Solicitud de Licencias de Caza y Pesca Continental de la Junta. Sin certificado digital entras con tu DNI y tu NIR y ves el estado de tus licencias. Con certificado digital, además, puedes obtenerla e imprimirla.
+
 ### ¿Puedo sacarla sin certificado digital?
 
 Sí, a través de un representante con certificado. Si aún no tienes NIR, puedes pedirlo en persona en la Delegación Territorial de tu provincia.
@@ -226,9 +279,9 @@ Una licencia de 25 € al año que permite pescar en las comunidades adheridas a
   },
   {
     slug: "especies-invasoras-que-hacer",
-    titulo: "Black bass en Andalucía: ¿lo devuelves o no? Mapa por provincias",
+    titulo: "Especies invasoras y pesca en Andalucía: qué hacer con cada una",
     entradilla:
-      "Depende del embalse: en uno se devuelve y en el de al lado hay que sacrificarlo. Las aguas delimitadas del BOJA en las ocho provincias andaluzas.",
+      "Black bass, lucio, carpa, siluro o cangrejo rojo: cuándo se devuelven y cuándo se sacrifican, con el mapa de aguas delimitadas del BOJA por provincia.",
     // Toda Andalucía: desde 2026 lleva el mapa de las ocho provincias.
     provincia: null,
     especie: "black-bass",
@@ -253,7 +306,7 @@ En esta web, cada [ficha de sitio](/sevilla) lo dice arriba del todo: si el emba
 
 Aun así, **compruébalo en el boletín antes de salir**. Nosotros lo repasamos, pero el que responde delante de un agente eres tú.
 
-## El mapa de Andalucía, provincia a provincia
+## Black bass y lucio: el mapa de Andalucía, provincia a provincia
 
 Esto es lo que dice la Resolución de 19 de diciembre de 2019 ([BOJA nº 7 de 2020](https://www.juntadeandalucia.es/boja/2020/7/BOJA20-007-00006-101-01_00167639.pdf)), que es la que fija las áreas delimitadas a las que se remite la orden de vedas de 2023. Dentro de estas aguas, el black bass y el lucio se pescan y se devuelven. Fuera, se sacrifican.
 
@@ -279,6 +332,52 @@ Y las otras dos invasoras que se pescan:
 - **Trucha arcoíris**: solo en los cotos que recoge la orden de vedas.
 
 Las guías de cada provincia lo cuentan con sus embalses: [Cádiz](/blog/donde-pescar-en-cadiz), [Córdoba](/blog/donde-pescar-en-cordoba), [Granada](/blog/donde-pescar-en-granada), [Huelva](/blog/donde-pescar-en-huelva), [Jaén](/blog/donde-pescar-en-jaen), [Málaga](/blog/donde-pescar-en-malaga) y, para Sevilla, [dónde pescar black bass en Sevilla](/blog/black-bass-sevilla).
+
+## Qué hacer con cada especie invasora
+
+El black bass es el que más dudas da, pero no es el único. Esto es lo que dice la orden de vedas (artículos 2 y 8) de cada especie exótica que te puedes encontrar en el anzuelo.
+
+### Black bass y lucio
+
+Solo se pescan en las **áreas delimitadas** del mapa de arriba. Dentro, puedes devolverlos al agua. Fuera, se sacrifican en el momento y se retiran. Fichas: [black bass](/especies/black-bass) y [lucio](/especies/lucio).
+
+### Carpa común
+
+Se pesca en casi todas las aguas de Andalucía donde está, salvo en las aguas trucheras y los refugios de pesca. Hay ocho embalses trucheros donde la orden sí la permite: Canales, Quéntar, Bermejales, Béznar, Tranco de Beas, Francisco Abellán, La Bolera y San Clemente. Ficha: [carpa común](/especies/carpa-comun).
+
+### Trucha arcoíris
+
+Solo se pesca en los cotos del Anexo II de la orden. Si sale **fuera de esos cotos**, se sacrifica de inmediato y puede llevarse muerta para consumo propio (artículo 8.3). Ficha: [trucha arcoíris](/especies/trucha-arcoiris).
+
+### Carpín
+
+Es exótica, pero **no está en el Catálogo de especies invasoras**. Se puede pescar en todas las aguas libres donde esté, salvo en las aguas trucheras y los refugios (artículo 8.2). Como toda especie exótica, solo puede transportarse muerta (artículo 8.1). Ficha: [carpín](/especies/carpin).
+
+### Siluro
+
+**No está entre las especies que se pueden pescar** (artículo 2) y es invasora. En el embalse de Iznájar la orden obliga a **extraer y sacrificar todos los siluros** que se capturen (Anexo V). En cualquier otra agua, si cae uno de forma fortuita, se aplica la regla del artículo 8.6: no se devuelve, se sacrifica y se retira. Ficha: [siluro](/especies/siluro).
+
+### Lucioperca, alburno y otras invasoras
+
+Ni la lucioperca, ni el alburno, ni el resto de invasoras que viven en nuestros embalses, como el pez gato o la perca sol, están en la lista de especies que se pueden pescar, y ninguna tiene área delimitada. Si te cae una por accidente, **no se devuelve**: se sacrifica, se retira del medio y, si te la llevas, solo muerta. Fichas: [lucioperca](/especies/lucioperca) y [alburno](/especies/alburno).
+
+### Cangrejo rojo americano
+
+No se puede pescar con la licencia: solo lo capturan **controladores autorizados** (artículo 8.7). Si se te engancha uno, tampoco se devuelve. Lo explicamos en [¿se puede pescar cangrejo rojo?](/blog/cangrejo-rojo-americano).
+
+### Mejillón cebra
+
+No se pesca, pero cambia cómo se pesca. Los embalses donde está tienen normas propias: solo desde la orilla, sin meterse en el agua y desinfectando el equipo. La lista está en [vedas y normas de pesca en Andalucía](/blog/vedas-de-pesca-andalucia), y el caso de 2026 en [Cuevas de Almanzora](/blog/cuevas-de-almanzora-mejillon-cebra-2026).
+
+## Cada especie, en una frase
+
+- **Black bass y lucio**: dentro del área delimitada se devuelven; fuera, se sacrifican.
+- **Carpa**: se pesca casi en toda Andalucía, salvo en aguas trucheras y refugios.
+- **Trucha arcoíris**: solo en sus cotos; fuera, se sacrifica.
+- **Carpín**: se pesca en aguas libres; solo se transporta muerto.
+- **Siluro, lucioperca, alburno, pez gato y perca sol**: no se pescan; si caen, se sacrifican.
+- **Cangrejo rojo**: solo controladores autorizados.
+- **Barbo y boga**, que son autóctonos: al revés que todos los anteriores, **siempre se devuelven**.
 
 ## Por qué existe esta norma
 
@@ -683,7 +782,7 @@ Y elige sitio de acceso fácil. En la [guía](/sevilla) están marcados: no llev
   },
   {
     slug: "donde-pescar-en-cadiz",
-    titulo: "Dónde pescar en Cádiz: guía de los diez embalses",
+    titulo: "Guía de pesca en Cádiz: qué se pesca en cada embalse y cuándo",
     entradilla:
       "Diez embalses, del Guadalete a Los Alcornocales. Dónde se devuelve el black bass, por qué el lucio solo vale en Zahara y dónde hay mejillón cebra.",
     provincia: "cadiz",
@@ -854,6 +953,36 @@ Lo legal, nada: no hay temporada en la que se abra su pesca deportiva, ni en inv
 
 Si en enero te cae uno, la regla es la misma de arriba: no se devuelve, se sacrifica y se retira, y nunca se transporta vivo.
 
+## ¿Puedo usar reteles o nasas?
+
+No. Con la licencia de pesca continental el único arte autorizado es la **caña** con un solo sedal (artículo 9.1 de la orden de vedas), y el cangrejo rojo solo pueden capturarlo **controladores autorizados** (artículo 8.7). Así que para un pescador no hay forma legal de poner reteles ni nasas para cangrejos, ni en un embalse ni en un canal. Las nasas que ves en los canales de Isla Mayor son de la captura de control autorizada.
+
+## ¿Dónde está el cangrejo rojo?
+
+Está por toda la cuenca del Guadalquivir y en buena parte del resto de Andalucía, con su mayor concentración en las marismas y los arrozales del Bajo Guadalquivir. En la [ficha del cangrejo rojo americano](/especies/cangrejo-rojo-americano) tienes los embalses y ríos de esta guía donde está citado. Que esté en un embalse no cambia nada de lo de arriba: no se pesca y no se devuelve.
+
+## Preguntas frecuentes
+
+### ¿Se puede pescar cangrejo rojo en Andalucía con licencia de pesca?
+
+No. La orden de vedas solo permite su captura a controladores autorizados, dentro del plan de control de las Marismas del Guadalquivir y en las áreas que autorice la Junta por resolución. La licencia de pesca continental no da ese permiso.
+
+### ¿Se puede comer el cangrejo rojo americano?
+
+El que se vende, sí: sale de la captura de control autorizada y pasa por plantas con control sanitario. El que se te enganche en un embalse no deberías comerlo, porque acumula metales pesados del sedimento, y además no lo puedes capturar.
+
+### ¿Qué hago si pesco un cangrejo rojo sin querer?
+
+No lo devuelvas al agua. Sacrifícalo en el momento y retíralo, por ejemplo a un contenedor de orgánico. Si te lo llevas, solo muerto: transportarlo vivo está prohibido.
+
+### ¿Se pueden usar reteles para cangrejos?
+
+No. El pescador con licencia solo puede usar la caña, y el cangrejo rojo solo lo capturan controladores autorizados.
+
+### ¿Por qué en Isla Mayor sí se capturan?
+
+Porque es una captura de control con autorización expresa, dentro del Plan de Control del Cangrejo Rojo en las Marismas del Guadalquivir (Orden de 3 de agosto de 2016). No es pesca deportiva.
+
 ## En resumen
 
 - **Pescarlo deportivamente**: no está abierto. Solo lo capturan controladores autorizados.
@@ -863,7 +992,7 @@ Si en enero te cae uno, la regla es la misma de arriba: no se devuelve, se sacri
 - **Soltarlo en otra charca**: prohibido, y es exactamente lo que ha extendido la plaga por España.
 - **Fiarte de una guía de hace cinco años**: no.
 
-Tienes la ficha completa, con dónde está y su situación legal, en [cangrejo rojo americano](/especies/cangrejo-rojo-americano). Y si lo que quieres es saber qué hacer con las otras invasoras —black bass, lucio, carpa, trucha arcoíris—, eso va justo al revés y lo tienes en [has pescado un black bass: ¿lo devuelves o no?](/blog/especies-invasoras-que-hacer).`,
+Tienes la ficha completa, con dónde está y su situación legal, en [cangrejo rojo americano](/especies/cangrejo-rojo-americano). Y si lo que quieres es saber qué hacer con las otras invasoras —black bass, lucio, carpa, trucha arcoíris—, eso va justo al revés y lo tienes en [qué hacer con cada especie invasora](/blog/especies-invasoras-que-hacer). Y todas las normas de pesca, artículo por artículo, en [vedas y normas de pesca en Andalucía](/blog/vedas-de-pesca-andalucia).`,
   },
 
   // -------------------------------------------------------------------------
@@ -881,7 +1010,7 @@ Tienes la ficha completa, con dónde está y su situación legal, en [cangrejo r
   // -------------------------------------------------------------------------
   {
     slug: "donde-pescar-en-cordoba",
-    titulo: "Dónde pescar en Córdoba: Iznájar, La Breña II y los nueve embalses",
+    titulo: "Guía de pesca en Córdoba: Iznájar, La Breña II y más embalses",
     entradilla:
       "Nueve embalses, de Iznájar a La Colada. Dónde se devuelve el black bass y el lucio, las normas propias de Iznájar y dónde hay mejillón cebra.",
     provincia: "cordoba",
@@ -976,7 +1105,7 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
   },
   {
     slug: "donde-pescar-en-jaen",
-    titulo: "Dónde pescar en Jaén: del Tranco de Beas a Giribaile y la trampa de la trucha",
+    titulo: "Guía de pesca en Jaén: Tranco de Beas, Giribaile y la trucha",
     entradilla:
       "Ocho embalses, de Cazorla al olivar. Dónde se devuelve el black bass y el lucio, los cotos de trucha arcoíris y la lista de 2007 que se lee al revés.",
     provincia: "jaen",
@@ -1055,7 +1184,7 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
   },
   {
     slug: "donde-pescar-en-huelva",
-    titulo: "Dónde pescar en Huelva: la sierra de Aracena, el Andévalo y el Corumbel",
+    titulo: "Guía de pesca en Huelva: Aracena, el Andévalo y el Corumbel",
     entradilla:
       "Siete embalses en dos paisajes que no se parecen. Cuál elegir según lo que busques y por qué en Huelva ningún lucio se puede devolver al agua.",
     provincia: "huelva",

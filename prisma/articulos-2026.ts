@@ -78,7 +78,7 @@ Lo tienes explicado en detalle en [qué hacer con un black bass](/blog/especies-
   },
   {
     slug: "donde-pescar-en-malaga",
-    titulo: "Dónde pescar en Málaga: embalses, black bass y mejillón cebra",
+    titulo: "Guía de pesca en Málaga: embalses, black bass y mejillón cebra",
     entradilla:
       "Seis embalses, de El Chorro a La Concepción. Cuál elegir, dónde se devuelve el black bass y el lucio, y qué tramos tienen mejillón cebra.",
     provincia: "malaga",
@@ -144,7 +144,7 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
   },
   {
     slug: "donde-pescar-en-granada",
-    titulo: "Dónde pescar en Granada: Negratín, Cubillas, Bermejales y el resto",
+    titulo: "Guía de pesca en Granada: Negratín, Cubillas y Bermejales",
     entradilla:
       "Nueve embalses entre Sierra Nevada y el altiplano. Dónde se devuelve el black bass, por qué el lucio solo vale en Cubillas y dónde hay mejillón cebra.",
     provincia: "granada",
@@ -214,7 +214,7 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
   },
   {
     slug: "donde-pescar-en-almeria",
-    titulo: "Dónde pescar en Almería: Benínar, Cuevas de Almanzora y el cierre de 2026",
+    titulo: "Guía de pesca en Almería: Benínar, Cuevas y el cierre de 2026",
     entradilla:
       "Benínar y Cuevas de Almanzora, los dos embalses de Almería. Por qué allí no se devuelve el black bass y qué tramo sigue abierto por el mejillón cebra.",
     provincia: "almeria",

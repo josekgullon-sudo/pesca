@@ -116,6 +116,22 @@ export default async function FichaArticulo({
             {a.entradilla}
           </p>
 
+          {/* Las guías provinciales competían en Google con la página de la
+              provincia por «dónde pescar en X». La guía es la lectura de fondo;
+              la lista de sitios, con su nivel y sus normas, es la provincia. */}
+          {a.slug.startsWith("donde-pescar-en-") && a.provincia?.publicada && (
+            <p className="tarjeta mt-5 p-4 leading-relaxed">
+              ¿Buscas sitio ya? La lista de embalses y ríos, con el nivel del agua de esta semana, está en{" "}
+              <Link
+                href={`/${a.provincia.slug}`}
+                className="font-semibold text-acento underline underline-offset-2"
+              >
+                dónde pescar en {a.provincia.nombre}
+              </Link>
+              .
+            </p>
+          )}
+
           {imagen && (
             <figure className="mt-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}

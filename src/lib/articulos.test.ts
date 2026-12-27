@@ -76,7 +76,7 @@ describe("artículos", () => {
   });
 
   it("los enlaces internos llevan a páginas que existen", () => {
-    const fijas = new Set(["/", "/especies", "/blog", "/cerca-de", "/donde-pescar", "/calendario", "/mapa", "/aparejos"]);
+    const fijas = new Set(["/", "/especies", "/blog", "/cerca-de", "/donde-pescar", "/calendario", "/mapa", "/aparejos", "/nivel-embalses-andalucia"]);
     for (const a of ARTICULOS) {
       for (const m of a.contenido.matchAll(/\]\((\/[^)#?\s]*)/g)) {
         const ruta = m[1];

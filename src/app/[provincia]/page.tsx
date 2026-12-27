@@ -254,6 +254,14 @@ export default async function PaginaProvincia({
               </Link>
             </p>
           )}
+          <p>
+            <Link
+              href={`/nivel-embalses-andalucia#${provincia.slug}`}
+              className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-2"
+            >
+              Nivel de los embalses de {provincia.nombre} esta semana →
+            </Link>
+          </p>
         </div>
         <Link
           href={urlConFiltros(`/${provincia.slug}/mapa`, filtros)}

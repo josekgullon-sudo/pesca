@@ -168,6 +168,11 @@ export default async function RootLayout({
                         </Link>
                       </li>
                       <li>
+                        <Link href="/nivel-embalses-andalucia" className="enlace-pie">
+                          Nivel de los embalses
+                        </Link>
+                      </li>
+                      <li>
                         <Link href="/widget" className="enlace-pie">
                           Widget del nivel para tu web
                         </Link>

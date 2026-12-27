@@ -117,6 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: urlAbsoluta("/normas"), changeFrequency: "yearly", priority: 0.2 },
     { url: urlAbsoluta("/aviso-legal"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.2 },
     { url: urlAbsoluta("/widget"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.3 },
+    { url: urlAbsoluta("/nivel-embalses-andalucia"), lastModified: conNivel, changeFrequency: "weekly", priority: 0.7 },
     { url: urlAbsoluta("/datos-abiertos"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.4 },
     // «Dónde pescar cerca de…»: el índice y una por ciudad.
     { url: urlAbsoluta("/cerca-de"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.6 },
