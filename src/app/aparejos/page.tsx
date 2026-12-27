@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { FotoAparejo } from "@/components/FotoAparejo";
+import { TiendasLocales } from "@/components/TiendasLocales";
 import { ETIQUETA_TIPO_APAREJO, type TipoAparejo } from "@/lib/enums";
 import { metadatosDePagina } from "@/lib/marca";
 import { prisma } from "@/lib/prisma";
@@ -60,8 +61,8 @@ const ORDEN: { tipo: TipoAparejo; explicacion: string }[] = [
   {
     tipo: "engodo",
     explicacion:
-      "No van al anzuelo: van al agua, para juntar al pez donde tú estás y " +
-      "que se quede rebuscando. Sin engodo, a fondo se pesca mucho peor.",
+      "No van al anzuelo: van al agua, para juntar al pez donde tú estás. " +
+      "En Andalucía, cebar el agua está prohibido fuera de las competiciones oficiales (artículo 9.4).",
   },
 ];
 
@@ -205,6 +206,7 @@ export default async function PaginaAparejos() {
           .
         </p>
       </section>
+      <TiendasLocales />
     </div>
   );
 }

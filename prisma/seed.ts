@@ -882,8 +882,8 @@ const ESPECIES: EspecieSeed[] = [
       "fondo. Vive en corrientes y tablas de los ríos y en las colas de los " +
       "embalses. Pelea de forma tremenda, a tirones largos.",
     comoPescarla:
-      "Pesca de fondo o feeder con lombriz, maíz o masilla, cebando con engodo " +
-      "de barbo, pellets o cáñamo. Busca las tablas con algo de corriente y los " +
+      "Pesca de fondo o feeder con lombriz, maíz o masilla en el anzuelo. " +
+      "Cebar el agua está prohibido fuera de las competiciones oficiales (Orden de 13 de enero de 2023, artículo 9.4). Busca las tablas con algo de corriente y los " +
       "cambios de fondo. De las mejores peleas que vas a tener, y encima se " +
       "devuelve, así que no hay culpa.",
   },
@@ -1042,8 +1042,8 @@ const ESPECIES: EspecieSeed[] = [
       "comido literalmente los ríos: compite con los alevines de las especies " +
       "autóctonas y ha desplazado a la boga y al cacho en tramos enteros.",
     comoPescarla:
-      "No se busca. Se engancha solo, sin parar, cuando cebas para barbo o " +
-      "carpa: si notas picadas rapidísimas que no llegan a nada, son ellos.",
+      "No se busca. Se engancha solo, sin parar, cuando pescas barbo o " +
+      "carpa a fondo: si notas picadas rapidísimas que no llegan a nada, son ellos.",
   },
   {
     slug: "lucioperca",
@@ -1157,9 +1157,9 @@ const TECNICAS = [
     slug: "feeder",
     nombre: "feeder",
     descripcion:
-      "Pesca de fondo con un cestillo de engodo junto al anzuelo, de modo que " +
-      "cada lance ceba el puesto. Muy eficaz para barbo y carpa en río, y " +
-      "bastante más fina que el fondo clásico.",
+      "Pesca de fondo con una caña de puntera sensible, pensada para marcar " +
+      "picadas muy finas. Muy eficaz para barbo y carpa en río, y " +
+      "bastante más fina que el fondo clásico. El cestillo no se carga de engodo: incorporarlo al agua para atraer a los peces está prohibido fuera de las competiciones oficiales (artículo 9.4).",
   },
 ];
 
@@ -1417,13 +1417,13 @@ Que el bajo sea más fino tampoco es capricho: si te enganchas, rompe por ahí y
     descripcion:
       "Una lata de maíz del supermercado. Barato, visible, dulce y aguanta bien " +
       "en el anzuelo. El cebo número uno para carpa, y también entra el barbo. " +
-      "Dos o tres granos en el anzuelo y unos puñados al agua para cebar.",
+      "Dos o tres granos en el anzuelo. No se echa al agua para cebar: está prohibido fuera de las competiciones oficiales (artículo 9.4).",
     precioAproxEur: 1,
     comoMontar: `Del bote a la orilla, sin más preparación.
 
 1. Dos o tres granos en el anzuelo, del 8 al 12, atravesados por la parte dura.
 2. Deja la punta del anzuelo asomando. Escondida en el maíz no clava.
-3. Tira un puñado al agua donde vas a pescar, y repite cada media hora.
+3. No tires maíz al agua para cebar el puesto: el artículo 9.4 lo prohíbe fuera de las competiciones oficiales. Todo el trabajo lo hace el cebo del anzuelo.
 
 Con carpas grandes, el **pelo** es mejor: el maíz va colgando de un hilillo detrás del anzuelo, no clavado en él. El pez se lo lleva a la boca sin notar el metal y se clava solo.
 
@@ -1493,8 +1493,8 @@ Se deshace enseguida: recambia a menudo y no lances con fuerza o se te va el ceb
     descripcion:
       "Mezcla comercial de harinas y semillas específica para barbo. Se amasa " +
       "con agua del propio río hasta que se puedan hacer bolas que aguanten el " +
-      "lance y se deshagan en el fondo. Cebar el puesto media hora antes cambia " +
-      "la jornada.",
+      "lance y se deshagan en el fondo. Es engodo: echarlo al agua está prohibido " +
+      "fuera de las competiciones oficiales (artículo 9.4).",
     precioAproxEur: 5,
     comoMontar: `Mezcla seca que se moja en la orilla, no antes.
 
@@ -1503,7 +1503,7 @@ Se deshace enseguida: recambia a menudo y no lances con fuerza o se te va el ceb
 3. Tiene que quedar en el punto de que una bola apretada aguante en la mano y se deshaga al llegar al fondo. Si se deshace en el aire, falta agua; si se queda como plastilina, te has pasado.
 4. Déjalo reposar diez minutos y vuelve a amasar.
 
-**Cómo se usa**: cinco o seis bolas del tamaño de una naranja al empezar, en el mismo punto, y luego una cada quince o veinte minutos.
+**Cómo se usa**: en Andalucía no se usa fuera de las competiciones oficiales. El artículo 9.4 prohíbe cebar las aguas y arrojar cualquier producto para atraer a los peces. Si compites en una prueba oficial, manda lo que digan sus bases.
 
 En río o con corriente, hazlo más compacto o se te va aguas abajo antes de tocar el fondo.`,
   },
@@ -1512,8 +1512,7 @@ En río o con corriente, hazlo más compacto o se te va aguas abajo antes de toc
     nombre: "Pellets de halibut 4-6 mm",
     tipo: "engodo",
     descripcion:
-      "Pellets muy grasos y olorosos que se disuelven despacio, así que " +
-      "mantienen el puesto cebado mucho tiempo sin llenar al pez. Muy buenos " +
+      "Pellets muy grasos y olorosos que se disuelven despacio. Muy buenos " +
       "para carpa grande y barbo. Se pueden usar también como cebo con banda " +
       "de goma.",
     precioAproxEur: 6,
@@ -1523,7 +1522,7 @@ En río o con corriente, hazlo más compacto o se te va aguas abajo antes de toc
 2. Pasa un stop de goma por el pelo y el pellet perforado detrás. Si no viene perforado, se taladra o se sujeta con una banda elástica.
 3. Anzuelo del 8 al 12, corto y fuerte.
 
-**Cómo se usa**: unos pocos pellets sueltos alrededor y a esperar. Se deshacen despacio, así que aguantan mucho más que la masilla y el cangrejo tiene más difícil llevárselos.
+**Cómo se usa**: solo en el anzuelo, montados en pelo. No eches pellets sueltos alrededor: eso es cebar el agua, y el artículo 9.4 lo prohíbe fuera de las competiciones oficiales. En el anzuelo aguantan mucho más que la masilla y el cangrejo tiene más difícil llevárselos.
 
 Es el cebo de El Pintado y del Huesna, donde el barbo va grande.`,
   },
@@ -1534,17 +1533,17 @@ Es el cebo de El Pintado y del Huesna, donde el barbo va grande.`,
     descripcion:
       "Semilla pequeña, tostada y cocida, con un olor que vuelve loca a la " +
       "carpa. Mantiene al pez hozando en el puesto mucho rato porque los granos " +
-      "son diminutos y no lo sacian. Se echa a puñados, mezclado con el engodo.",
+      "son diminutos y no lo sacian. Es engodo, no cebo de anzuelo: echarlo al agua está prohibido fuera de las competiciones oficiales (artículo 9.4).",
     precioAproxEur: 4,
-    comoMontar: `Engodo, no cebo: no va al anzuelo, va al agua.
+    comoMontar: `Engodo, no cebo: no va al anzuelo, va al agua, y por eso en Andalucía solo se permite en competiciones oficiales (artículo 9.4).
 
 1. Pon el cáñamo en remojo 12-24 horas.
 2. Hiérvelo 20-30 minutos, hasta que los granos se abran y se vea el germen blanco.
 3. Déjalo enfriar en su agua, que también huele.
 
-**Cómo se usa**: un par de puñados en la zona donde vas a pescar antes de empezar, y refuerza cada media hora con menos cantidad. El cáñamo mantiene a la carpa y al barbo rebuscando en el fondo sin llenarlos, que es justo lo que quieres.
+**Cómo se usa**: en Andalucía no se echa al agua fuera de las competiciones oficiales, porque el artículo 9.4 prohíbe cebar las aguas antes o durante la pesca. Fuera de competición, pesca con el cebo en el anzuelo: maíz o masilla.
 
-Encima del cáñamo, pesca con maíz o con masilla. El engodo los junta; el cebo del anzuelo es el que tiene que destacar.`,
+Fuera de competición, el cebo del anzuelo es el que hace todo el trabajo.`,
   },
 ];
 
@@ -1566,7 +1565,7 @@ const ESPECIES_POR_SITIO: Record<string, FilaSitioEspecie[]> = {
     ["carpa-comun", 5, "alta", "fondo", "Por todas partes. Es la captura segura del sitio."],
     ["black-bass", 4, "alta", "spinning", "Busca los restos de vegetación y los cambios de nivel que deja el riego."],
     ["cangrejo-rojo-americano", 5, "alta", "", "No pescable desde 2023, aunque muchas guías antiguas digan lo contrario. Te robará el cebo sin parar."],
-    ["alburno", 3, "media", "", "Bandos grandes cerca de superficie. Se enganchan solos al cebar."],
+    ["alburno", 3, "media", "", "Bandos grandes cerca de superficie. Se enganchan solos al pescar a fondo."],
     ["carpin", 3, "media", "fondo", "Cae con cebo y anzuelo pequeños mientras buscas carpa."],
     ["barbo", 2, "baja", "fondo", "Menos que en río. Devolución obligatoria."],
     ["lucio", 2, "baja", "spinning", "Poco frecuente, pero está. Bajo de acero por si acaso."],
@@ -1691,15 +1690,15 @@ const APAREJO_ESPECIE: FilaAparejoEspecie[] = [
   ["lombriz-de-tierra", "carpa-comun", 3, "Funciona, aunque atrae más a otras especies."],
   ["montaje-fondo-corredizo", "carpa-comun", 5, "El montaje de toda la vida para carpa."],
   ["canamo-tostado", "carpa-comun", 5, "Las mantiene hozando en el puesto sin saciarlas."],
-  ["pellets-halibut", "carpa-comun", 4, "Para carpa grande, mantiene el puesto cebado mucho rato."],
+  ["pellets-halibut", "carpa-comun", 4, "Para carpa grande, montado en pelo en el anzuelo."],
   ["engodo-de-barbo", "carpa-comun", 3, "Sirve también para carpa, aunque no sea lo suyo."],
   // Barbo
   ["lombriz-de-tierra", "barbo", 5, "El mejor cebo para barbo, sin discusión."],
   ["maiz-dulce", "barbo", 4, "Muy visible en el fondo y aguanta el lance."],
   ["masilla-pan-matalahuva", "barbo", 4, "Bien prensada en el anzuelo para que aguante la corriente."],
-  ["engodo-de-barbo", "barbo", 5, "Cebar el puesto media hora antes cambia la jornada."],
-  ["pellets-halibut", "barbo", 4, "Mantienen el puesto sin llenar al pez."],
-  ["canamo-tostado", "barbo", 4, "Mezclado con el engodo."],
+  ["engodo-de-barbo", "barbo", 5, "Solo en competiciones oficiales: fuera de ellas, cebar el agua está prohibido (artículo 9.4)."],
+  ["pellets-halibut", "barbo", 4, "Como cebo de anzuelo, en pelo. No se echan sueltos al agua (artículo 9.4)."],
+  ["canamo-tostado", "barbo", 4, "Es engodo: solo en competiciones oficiales (artículo 9.4)."],
   ["montaje-fondo-corredizo", "barbo", 5, "Para que se lleve el cebo sin notar el plomo."],
   ["pan", "barbo", 2, "Se deshace rápido con corriente."],
   // Boga
@@ -1773,14 +1772,14 @@ const APAREJO_SITIO: FilaAparejoSitio[] = [
     ["spinnerbait-blanco", sitio, true, "Vibración y destello para que lo localicen sin verlo."],
   ]),
   ...SITIOS_CON_CORRIENTE.flatMap((sitio): FilaAparejoSitio[] => [
-    ["engodo-de-barbo", sitio, true, "Cebar el puesto antes de empezar es la mitad del trabajo."],
+    ["engodo-de-barbo", sitio, false, "Solo en competiciones oficiales: fuera de ellas, cebar el agua está prohibido (artículo 9.4)."],
     ["pellets-halibut", sitio, true, "Aguantan la corriente sin deshacerse enseguida."],
-    ["canamo-tostado", sitio, true, "Mezclado con el engodo, mantiene al barbo en el puesto."],
+    ["canamo-tostado", sitio, false, "Es engodo: solo en competiciones oficiales (artículo 9.4)."],
   ]),
   ["vinilo-senko-negro", "jose-toran", true, "Para los días en que el bass no quiere nada."],
   ["vinilo-shad-blanco", "guadalquivir-cantillana-alcala-del-rio", true, "Imita al alburno, que es lo que comen aquí."],
   ["crankbait-pequeno", "jose-toran", true, "Para localizar peces rápido en un embalse tan grande."],
-  ["canamo-tostado", "el-pintado", true, "Con tanto barbo y carpa, cebar bien compensa."],
+  ["canamo-tostado", "el-pintado", false, "Es engodo: solo en competiciones oficiales (artículo 9.4)."],
   ["engodo-de-barbo", "el-pintado", true, "El embalse de barbo por excelencia de la provincia."],
   ["pellets-halibut", "huesna", true, "Barbos grandes: pellet grande."],
 ];
