@@ -7,6 +7,7 @@ import { AvisoLegal } from "@/components/AvisoLegal";
 import { Cabecera } from "@/components/Cabecera";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { LogoMarca } from "@/components/LogoMarca";
 import { BannerCookies, CambiarCookies } from "@/components/Consentimiento";
 import { NavegacionInferior } from "@/components/Navegacion";
 import { FECHA_DATOS_LEGALES } from "@/lib/avisos";
@@ -100,7 +101,10 @@ export default async function RootLayout({
             <div className="contenedor">
               <div className="grid gap-8 lg:grid-cols-[minmax(0,42rem)_1fr]">
                 <div>
-                  <p className="font-titulares text-2xl font-semibold tracking-tight">{NOMBRE}</p>
+                  <p className="flex items-center gap-2.5 font-titulares text-2xl font-semibold tracking-tight">
+                    <LogoMarca idPrefijo="logo-pie" className="h-9 w-9 shrink-0" />
+                    {NOMBRE}
+                  </p>
                   <p className="mt-1 text-texto-suave">{LEMA}</p>
                   <div className="mt-4">
                     <AvisoLegal />

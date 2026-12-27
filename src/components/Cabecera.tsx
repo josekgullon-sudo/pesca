@@ -3,7 +3,7 @@ import { salir } from "@/app/entrar/actions";
 import { auth } from "@/lib/auth";
 import { NOMBRE } from "@/lib/marca";
 import { rutaDeSitios } from "@/lib/provincias";
-import { Marca } from "./Marca";
+import { LogoMarca } from "./LogoMarca";
 import { NavegacionCabecera } from "./Navegacion";
 
 export async function Cabecera() {
@@ -21,7 +21,7 @@ export async function Cabecera() {
           href="/"
           className="flex min-h-11 shrink-0 items-center gap-2.5 text-cabecera-texto"
         >
-          <Marca className="h-8 w-8 text-ribera-300" />
+          <LogoMarca idPrefijo="logo-cabecera" className="h-9 w-9 shrink-0" />
           <span className="font-titulares text-xl font-semibold tracking-tight md:text-2xl">
             {NOMBRE}
           </span>
