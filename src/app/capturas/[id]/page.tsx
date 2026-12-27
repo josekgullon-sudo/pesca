@@ -172,6 +172,7 @@ export default async function FichaCaptura({
             <Fila titulo="Punto exacto">
               <Link
                 href="/entrar"
+                prefetch={false}
                 className="font-semibold text-acento underline underline-offset-2"
               >
                 Entra para verlo

@@ -39,7 +39,7 @@ export default async function PaginaRegistro() {
 
       <p className="border-t border-borde pt-4">
         ¿Ya tienes cuenta?{" "}
-        <Link href="/entrar" className="font-semibold text-acento underline underline-offset-2">
+        <Link href="/entrar" prefetch={false} className="font-semibold text-acento underline underline-offset-2">
           Entrar
         </Link>
       </p>

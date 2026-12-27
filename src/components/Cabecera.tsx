@@ -58,6 +58,10 @@ export async function Cabecera() {
         ) : (
           <Link
             href="/entrar"
+            // Sin precarga: /entrar pasa por el middleware de Auth.js, que responde
+            // con las cookies csrf y callback-url. Precargarlo las ponía a todo
+            // visitante antes de abrir la página de acceso.
+            prefetch={false}
             className="inline-flex min-h-11 shrink-0 items-center rounded-xl border-2 border-cabecera-texto-suave/40 px-4 font-semibold text-cabecera-texto hover:border-cabecera-texto-suave hover:bg-white/10"
           >
             Entrar

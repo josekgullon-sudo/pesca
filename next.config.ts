@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/sitios", destination: "/donde-pescar", permanent: true },
       { source: "/sitios/mapa", destination: "/sevilla/mapa", permanent: true },
       { source: "/sitios/:slug", destination: "/sevilla/:slug", permanent: true },
+      // El enlace «Abrir el mapa completo» de la portada llevó un tiempo a
+      // /donde-pescar/mapa, que no existe. 301 (no 308) para quien lo guardara.
+      { source: "/donde-pescar/mapa", destination: "/mapa", statusCode: 301 },
     ];
   },
   experimental: {

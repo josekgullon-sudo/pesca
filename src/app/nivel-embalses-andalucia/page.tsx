@@ -131,7 +131,7 @@ export default async function PaginaNivelEmbalses() {
               <Barra porcentaje={total.porcentaje} alta />
             </div>
             <p className="mt-3 text-sm leading-relaxed text-texto-suave">
-              Agua embalsada en los {total.conDatos} embalses de pesca de esta guía con dato
+              Suma del agua embalsada en los {total.conDatos} embalses de pesca de esta guía que tienen dato
               {total.ultimaFecha && (
                 <>
                   , según el boletín del <strong className="text-texto">{fechaLarga.format(total.ultimaFecha)}</strong>

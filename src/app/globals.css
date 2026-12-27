@@ -427,3 +427,17 @@ data,
   line-height: 2.75rem !important;
   font-size: 1.25rem !important;
 }
+
+/*
+ * Etiquetas en mayúsculas y negrita (Public Sans 700).
+ *
+ * A ciertos tamaños —entre ellos «text-sm», que con la raíz de 17 px son
+ * 14,875 px— Chromium no pinta el brazo derecho de la «T» mayúscula de
+ * Public Sans en negrita. En pantalla se lee como un espacio dentro de la
+ * palabra: «BOLET ÍN SEMANAL DEL MIT ECO». El texto, el espaciado y el
+ * interletraje son correctos; falla el dibujo de esa letra a ese tamaño y
+ * grosor. En seminegrita (600) la T sale entera a todos los tamaños probados.
+ */
+.uppercase.font-bold {
+  font-weight: 600;
+}

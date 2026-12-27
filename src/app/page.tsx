@@ -418,7 +418,12 @@ export default async function Home() {
               </div>
               {rutaSitios !== "/" && (
                 <Link
-                  href={`${rutaSitios}/mapa`}
+                  // Con varias provincias, rutaSitios es «/donde-pescar» y el mapa
+                  // de todas está en «/mapa»: «/donde-pescar/mapa» daba un 404.
+                  // Es el mismo criterio que el botón «Mapa» de la navegación.
+                  href={
+                    rutaSitios === "/donde-pescar" ? "/mapa" : `${rutaSitios}/mapa`
+                  }
                   className="inline-flex min-h-11 items-center font-semibold text-acento underline underline-offset-4"
                 >
                   Abrir el mapa completo
