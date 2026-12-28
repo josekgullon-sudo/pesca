@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Fraunces, Noto_Sans, Public_Sans } from "next/font/google";
 import Link from "next/link";
 import { Analitica } from "@/components/Analitica";
 import { Anuncios } from "@/components/Anuncios";
@@ -34,6 +34,14 @@ const fuenteTitulares = Fraunces({
 const fuenteTexto = Public_Sans({
   subsets: ["latin"],
   variable: "--fuente-texto",
+  display: "swap",
+});
+// Etiquetas en mayúsculas: Noto Sans. Chromium no pinta el brazo derecho de la
+// «T» mayúscula de Public Sans a ciertos tamaños (se leía «MIT ECO»), ni en
+// negrita ni en seminegrita, y Fraunces en negrita también falla a densidad 1.
+const fuenteEtiquetas = Noto_Sans({
+  subsets: ["latin"],
+  variable: "--fuente-etiquetas",
   display: "swap",
 });
 
@@ -82,7 +90,7 @@ export default async function RootLayout({
   ]);
 
   return (
-    <html lang="es" className={`${fuenteTitulares.variable} ${fuenteTexto.variable}`}>
+    <html lang="es" className={`${fuenteTitulares.variable} ${fuenteTexto.variable} ${fuenteEtiquetas.variable}`}>
       <body className="antialiased">
         <DatosEstructurados schema={schemaWebSite()} />
         <Analitica />

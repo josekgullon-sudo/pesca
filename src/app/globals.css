@@ -59,6 +59,9 @@
     "Helvetica Neue", Arial, sans-serif;
   --font-titulares:
     var(--fuente-titulares), "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-etiquetas:
+    var(--fuente-etiquetas), system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
   /* Área táctil mínima: se usa con las manos mojadas */
   --spacing-touch: 3.25rem;
@@ -399,6 +402,7 @@ data,
 
 .hueco-anuncio-etiqueta {
   margin-bottom: 0.375rem;
+  font-family: var(--font-etiquetas);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -429,15 +433,17 @@ data,
 }
 
 /*
- * Etiquetas en mayúsculas y negrita (Public Sans 700).
+ * Etiquetas en mayúsculas.
  *
- * A ciertos tamaños —entre ellos «text-sm», que con la raíz de 17 px son
- * 14,875 px— Chromium no pinta el brazo derecho de la «T» mayúscula de
- * Public Sans en negrita. En pantalla se lee como un espacio dentro de la
- * palabra: «BOLET ÍN SEMANAL DEL MIT ECO». El texto, el espaciado y el
- * interletraje son correctos; falla el dibujo de esa letra a ese tamaño y
- * grosor. En seminegrita (600) la T sale entera a todos los tamaños probados.
+ * Chromium no pinta el brazo derecho de la «T» mayúscula de Public Sans a
+ * ciertos tamaños —entre ellos «text-sm», que con la raíz de 17 px son
+ * 14,875 px— y a varios grosores, también en seminegrita. En pantalla se lee
+ * como un espacio dentro de la palabra: «BOLET ÍN SEMANAL DEL MIT ECO». El
+ * texto, el espaciado y el interletraje son correctos; falla el dibujo de esa
+ * letra. Fraunces en negrita también falla a densidad 1. Estas etiquetas usan
+ * Noto Sans, que dibuja la T entera en las pruebas a densidades 1, 2 y 3.
  */
-.uppercase.font-bold {
-  font-weight: 600;
+.uppercase {
+  font-family: var(--font-etiquetas);
 }
+
