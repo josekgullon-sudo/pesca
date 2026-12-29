@@ -41,14 +41,6 @@ RUN npx prisma generate && npm run build
 FROM node:22-slim AS runner
 WORKDIR /app
 
-# Qué commit es esta imagen.
-#
-# Sin esto no hay forma de saber desde dentro del contenedor qué versión se
-# está ejecutando, y eso ha costado ya tres diagnósticos equivocados: se
-# lanzaba un comando antes de que el despliegue hubiera entrado y el resultado
-# parecía un fallo del código cuando era el código de antes.
-ARG VERSION_APP="desconocida"
-ENV VERSION_APP=$VERSION_APP
 RUN apt-get update \
   && apt-get install -y --no-install-recommends openssl ca-certificates \
   && rm -rf /var/lib/apt/lists/*
@@ -71,6 +63,20 @@ COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/package.json /app/prisma.config.ts /app/next.config.ts ./
 COPY docker/arranque.sh /arranque.sh
 RUN chmod +x /arranque.sh && mkdir -p /app/datos
+
+# Qué commit es esta imagen.
+#
+# Sin esto no hay forma de saber desde dentro del contenedor qué versión se
+# está ejecutando, y eso ha costado ya tres diagnósticos equivocados: se
+# lanzaba un comando antes de que el despliegue hubiera entrado y el resultado
+# parecía un fallo del código cuando era el código de antes.
+#
+# Va al final a propósito: cada commit cambia este valor, y todo lo que hay
+# debajo de un ARG que cambia se reconstruye. Arriba invalidaba también la capa
+# de node_modules (~1,3 GB) y cada despliegue tenía que subirla entera al
+# servidor; aquí solo cambia una capa de metadatos.
+ARG VERSION_APP="desconocida"
+ENV VERSION_APP=$VERSION_APP
 
 EXPOSE 3000
 CMD ["/arranque.sh"]
