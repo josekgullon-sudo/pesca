@@ -200,7 +200,7 @@ export default async function PaginaSitios({
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="titulo-pagina font-bold">Dónde pescar en Andalucía</h1>
+          <h1 className="titulo-pagina font-bold">Todos los sitios de pesca de Andalucía</h1>
           <p className="mt-1 text-lg text-texto-suave">
             {publicadas.length === 1
               ? "Sitios de pesca de agua dulce de la guía de Andalucía."

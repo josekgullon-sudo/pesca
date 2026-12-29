@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
       // El enlace «Abrir el mapa completo» de la portada llevó un tiempo a
       // /donde-pescar/mapa, que no existe. 301 (no 308) para quien lo guardara.
       { source: "/donde-pescar/mapa", destination: "/mapa", statusCode: 301 },
+      // Las otras siete provincias tienen /blog/donde-pescar-en-<provincia>;
+      // la de Sevilla es la propia ficha provincial. Se pedía y daba 404.
+      { source: "/blog/donde-pescar-en-sevilla", destination: "/sevilla", statusCode: 301 },
     ];
   },
   experimental: {

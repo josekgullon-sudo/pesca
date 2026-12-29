@@ -1903,7 +1903,9 @@ async function sembrarDemo(
 
   const hoy = new Date();
   let creadas = 0;
+  let orden = 0;
   for (const [esp, sit, dias, hora, gramos, cm, tec, liberado, notas] of CAPTURAS_DEMO) {
+    orden++;
     const especieId = especies.get(esp);
     const sitioId = sitios.get(sit);
     if (!especieId || !sitioId) continue;
@@ -1914,6 +1916,10 @@ async function sembrarDemo(
 
     await prisma.captura.create({
       data: {
+        // Id fijo: antes salía un cuid nuevo en cada despliegue (se borran y se
+        // vuelven a crear), y las URLs /capturas/<id> que ya habían visto los
+        // rastreadores pasaban a dar 404 en cada arranque.
+        id: `ejemplo-${String(orden).padStart(2, "0")}-${esp}-${sit}`,
         usuarioId: usuario.id,
         sitioId,
         especieId,
