@@ -7,6 +7,7 @@ import { Cabecera } from "@/components/Cabecera";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LogoMarca } from "@/components/LogoMarca";
+import { CargarAdSense } from "@/components/CargarAdSense";
 import { GestionarCookies } from "@/components/GestionarCookies";
 import { NavegacionInferior } from "@/components/Navegacion";
 import { FECHA_DATOS_LEGALES } from "@/lib/avisos";
@@ -89,23 +90,18 @@ export default async function RootLayout({
       <head>
         {/* Consent Mode v2: todo denegado ANTES de cualquier etiqueta de
             Google. El mensaje de consentimiento de Google (CMP certificado,
-            TCF v2.2), que llega con el script de AdSense, lo actualiza. */}
+            TCF v2.2), que llega con el script de AdSense (CargarAdSense, tras
+            la hidratación), lo actualiza. */}
         <script
           id="consent-mode-predeterminado"
           dangerouslySetInnerHTML={{ __html: SCRIPT_CONSENTIMIENTO_PREDETERMINADO }}
         />
-        {URL_SCRIPT_ADSENSE && (
-          // Etiqueta plana y no next/script (AdSense no admite el atributo
-          // data-nscript). Con defer y no async: React 19 sube los async al
-          // principio del head, por delante del Consent Mode, y con defer se
-          // ejecuta después y sin bloquear el pintado.
-          <script defer src={URL_SCRIPT_ADSENSE} crossOrigin="anonymous" />
-        )}
       </head>
       <body className="antialiased">
         <DatosEstructurados schema={schemaWebSite()} />
         <Analitica />
         <GoogleAnalytics />
+        {URL_SCRIPT_ADSENSE && <CargarAdSense src={URL_SCRIPT_ADSENSE} />}
 
         {/* El armazón ocupa la pantalla entera y es cada bloque el que centra
             su interior con `.contenedor`. Antes iba todo dentro de una caja de

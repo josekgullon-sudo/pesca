@@ -100,11 +100,15 @@ todas con comentarios. Las que importan:
   `src/lib/adsense.ts`. `ADSENSE_ID` en el `.env` lo sustituye sin
   recompilar (todas las páginas son dinámicas: basta con recrear el
   contenedor y vaciar la caché de nginx). `ADSENSE_ID=desactivado` lo apaga.
-- Con ID se pintan en todas las páginas: `adsbygoogle.js?client=…` (con
-  `defer`, para que corra después del Consent Mode; React 19 adelanta los
-  `async`), la meta `google-adsense-account` y `/ads.txt` con
+- Con ID se pintan en todas las páginas: `adsbygoogle.js?client=…`, la meta `google-adsense-account` y `/ads.txt` con
   `google.com, pub-…, DIRECT, f08c47fec0942fa0`. Sin ID, `/ads.txt` da 404 a
   propósito: un ads.txt vacío prohíbe vender anuncios y se olvida al activar.
+- **adsbygoogle.js no va en el HTML**: lo inyecta `CargarAdSense` tras la
+  hidratación, a la primera interacción o 3 s después de `load`. Con el
+  `<script>` en el `<head>`, AdSense metía sus scripts antes de que React
+  hidratara y daba el error #418 en 7 de 8 cargas (con repintado completo), y
+  Lighthouse móvil de la portada bajaba de 90-96 a 57-86. La verificación del
+  sitio va por la meta y por /ads.txt.
 - **Huecos manuales** (`HuecoAnuncio`, en fichas, artículos y listados,
   siempre debajo de los datos clave): solo existen si hay `ADSENSE_SLOT` o
   `ADSENSE_SLOT_SITIO` / `_ARTICULO` / `_LISTADO` con un ID de bloque
