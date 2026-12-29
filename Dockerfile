@@ -51,7 +51,12 @@ ENV PORT=3000
 # Todo lo que hay que conservar vive aquí: la base de datos y las fotos.
 ENV DATABASE_URL="file:/app/datos/pesca.db"
 
-COPY --from=builder /app/node_modules ./node_modules
+# node_modules sale de `deps`, no de `builder`: el contenido es idéntico (el
+# cliente de Prisma se genera en src/generated, no en node_modules), pero la
+# capa de `builder` se rehace en cada commit y cambiaba de huella. Desde `deps`
+# solo cambia cuando cambia package-lock.json, y el servidor no tiene que
+# volver a descargar ~300 MB en cada despliegue.
+COPY --from=deps /app/node_modules ./node_modules
 COPY --from=builder /app/.next ./.next
 # `public/` está vacío (las imágenes van en datos/, ver src/lib/imagenes.ts),
 # pero tiene que existir o este COPY falla. Git no versiona directorios vacíos,
