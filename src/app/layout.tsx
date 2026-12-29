@@ -2,16 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Noto_Sans, Public_Sans } from "next/font/google";
 import Link from "next/link";
 import { Analitica } from "@/components/Analitica";
-import { Anuncios } from "@/components/Anuncios";
 import { AvisoLegal } from "@/components/AvisoLegal";
 import { Cabecera } from "@/components/Cabecera";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { LogoMarca } from "@/components/LogoMarca";
-import { BannerCookies, CambiarCookies } from "@/components/Consentimiento";
+import { GestionarCookies } from "@/components/GestionarCookies";
 import { NavegacionInferior } from "@/components/Navegacion";
 import { FECHA_DATOS_LEGALES } from "@/lib/avisos";
-import { consentimientoActual, hayQuePreguntar } from "@/lib/consentimiento";
+import { CLIENTE_ADSENSE, URL_SCRIPT_ADSENSE } from "@/lib/adsense";
+import { SCRIPT_CONSENTIMIENTO_PREDETERMINADO } from "@/lib/consentimiento";
 import { DESCRIPCION, LEMA, NOMBRE, URL_BASE } from "@/lib/marca";
 
 import { rutaDeSitios } from "@/lib/provincias";
@@ -64,6 +64,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  // Verificación del sitio en AdSense. Sin ID de editor no se pinta.
+  ...(CLIENTE_ADSENSE ? { other: { "google-adsense-account": CLIENTE_ADSENSE } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -80,22 +82,30 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const preguntarCookies = hayQuePreguntar();
-  // Sin AdSense no hay nada que consentir: no se lee la cookie. Leerla sin
-  // necesidad convierte en dinámica cada página solo por mirar una cookie
-  // que no se va a usar.
-  const [rutaSitios, consentimiento] = await Promise.all([
-    rutaDeSitios(),
-    preguntarCookies ? consentimientoActual() : Promise.resolve(null),
-  ]);
+  const rutaSitios = await rutaDeSitios();
 
   return (
     <html lang="es" className={`${fuenteTitulares.variable} ${fuenteTexto.variable} ${fuenteEtiquetas.variable}`}>
+      <head>
+        {/* Consent Mode v2: todo denegado ANTES de cualquier etiqueta de
+            Google. El mensaje de consentimiento de Google (CMP certificado,
+            TCF v2.2), que llega con el script de AdSense, lo actualiza. */}
+        <script
+          id="consent-mode-predeterminado"
+          dangerouslySetInnerHTML={{ __html: SCRIPT_CONSENTIMIENTO_PREDETERMINADO }}
+        />
+        {URL_SCRIPT_ADSENSE && (
+          // Etiqueta plana y no next/script (AdSense no admite el atributo
+          // data-nscript). Con defer y no async: React 19 sube los async al
+          // principio del head, por delante del Consent Mode, y con defer se
+          // ejecuta después y sin bloquear el pintado.
+          <script defer src={URL_SCRIPT_ADSENSE} crossOrigin="anonymous" />
+        )}
+      </head>
       <body className="antialiased">
         <DatosEstructurados schema={schemaWebSite()} />
         <Analitica />
         <GoogleAnalytics />
-        <Anuncios />
 
         {/* El armazón ocupa la pantalla entera y es cada bloque el que centra
             su interior con `.contenedor`. Antes iba todo dentro de una caja de
@@ -199,13 +209,33 @@ export default async function RootLayout({
                     </p>
                     <ul className="mt-2">
                       <li>
-                        <Link href="/normas" className="enlace-pie">
-                          Normas de uso
+                        <Link href="/sobre-nosotros" className="enlace-pie">
+                          Sobre nosotros
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/contacto" className="enlace-pie">
+                          Contacto
                         </Link>
                       </li>
                       <li>
                         <Link href="/aviso-legal" className="enlace-pie">
-                          Aviso legal y privacidad
+                          Aviso legal
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/politica-privacidad" className="enlace-pie">
+                          Política de privacidad
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/politica-cookies" className="enlace-pie">
+                          Política de cookies
+                        </Link>
+                      </li>
+                      <li>
+                        <Link href="/normas" className="enlace-pie">
+                          Normas de uso
                         </Link>
                       </li>
                       <li>
@@ -221,16 +251,15 @@ export default async function RootLayout({
               <p className="mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-borde pt-6 text-sm text-texto-suave">
                 <span>
                   Datos legales contrastados a {FECHA_DATOS_LEGALES}. Proyecto
-                  personal, sin ánimo de lucro.
+                  personal e independiente, financiado con publicidad.
                 </span>
-                {preguntarCookies && <CambiarCookies />}
+                <GestionarCookies />
               </p>
             </div>
           </footer>
 
           <NavegacionInferior rutaSitios={rutaSitios} />
 
-          {preguntarCookies && <BannerCookies inicial={consentimiento} />}
         </div>
       </body>
     </html>

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  * Fecha de la última revisión de las páginas fijas, que salen del código y no
  * de la base de datos. Se cambia a mano al tocar su contenido.
  */
-const REVISION_PAGINAS_FIJAS = new Date("2026-12-27T22:00:00Z");
+const REVISION_PAGINAS_FIJAS = new Date("2026-12-29T13:00:00Z");
 
 /** Campos que no son contenido: fechas de fila y el nivel, que va aparte con su fecha. */
 function sinRuido<T extends Record<string, unknown>>(fila: T) {
@@ -115,7 +115,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: urlAbsoluta("/capturas"), changeFrequency: "daily", priority: 0.4 },
     { url: urlAbsoluta("/blog"), lastModified: masReciente(...articulos.map((a) => masReciente(cambios.get(`/blog/${a.slug}`), a.publicadaEl))), changeFrequency: "weekly", priority: 0.8 },
     { url: urlAbsoluta("/normas"), changeFrequency: "yearly", priority: 0.2 },
+    { url: urlAbsoluta("/sobre-nosotros"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.3 },
+    { url: urlAbsoluta("/contacto"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.3 },
     { url: urlAbsoluta("/aviso-legal"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.2 },
+    { url: urlAbsoluta("/politica-privacidad"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.2 },
+    { url: urlAbsoluta("/politica-cookies"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.2 },
     { url: urlAbsoluta("/widget"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.3 },
     { url: urlAbsoluta("/nivel-embalses-andalucia"), lastModified: conNivel, changeFrequency: "weekly", priority: 0.7 },
     { url: urlAbsoluta("/datos-abiertos"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.4 },

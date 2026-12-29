@@ -1,53 +1,30 @@
-import {
-  consentimientoActual,
-  hayQuePreguntar,
-  ID_ADSENSE,
-} from "@/lib/consentimiento";
+import { bloqueDe, CLIENTE_ADSENSE, type LugarAnuncio } from "@/lib/adsense";
 import { EmpujarAnuncio } from "./EmpujarAnuncio";
 
 /**
- * Un hueco de anuncio de AdSense con su altura reservada.
+ * Un hueco de anuncio manual de AdSense con su altura reservada (CLS = 0).
  *
- * Reglas:
- *  - **CLS = 0.** El hueco mide siempre lo mismo (`.hueco-anuncio` en
- *    globals.css), llegue el anuncio o no. Un anuncio que empuja el texto al
- *    cargar es lo que más castiga Core Web Vitals.
- *  - **Sin cajas vacías.** Si no hay `ADSENSE_ID`, no hay bloque para este
- *    lugar o el visitante no ha aceptado las cookies, no se pinta nada: ni
- *    marco, ni hueco, ni la palabra «Publicidad» flotando.
- *  - **Lejos de botones y de la normativa.** Se coloca entre secciones de
- *    lectura, nunca pegado a un control (clics accidentales = sanción) ni
- *    dentro del bloque legal.
+ *  - **Sin cajas vacías.** Sin ID de editor o sin ID de bloque para este
+ *    lugar no se pinta nada: ni marco, ni altura, ni «Publicidad».
+ *  - **El consentimiento no se mira aquí**: lo gestiona el CMP de Google, y
+ *    AdSense sirve personalizado, no personalizado o limitado según lo que
+ *    haya decidido el visitante.
+ *  - **Lejos de botones y de la normativa.** Siempre debajo de los datos clave
+ *    de la ficha, entre secciones de lectura.
  */
-export type LugarAnuncio = "sitio" | "articulo" | "listado";
+export type { LugarAnuncio };
 
-function bloqueDe(lugar: LugarAnuncio): string {
-  const propio = {
-    sitio: process.env.ADSENSE_SLOT_SITIO,
-    articulo: process.env.ADSENSE_SLOT_ARTICULO,
-    listado: process.env.ADSENSE_SLOT_LISTADO,
-  }[lugar];
-  return (propio || process.env.ADSENSE_SLOT || "").trim();
-}
-
-export async function HuecoAnuncio({
-  lugar,
-  className = "",
-}: {
-  lugar: LugarAnuncio;
-  className?: string;
-}) {
-  if (!hayQuePreguntar()) return null;
+export function HuecoAnuncio({ lugar, className = "" }: { lugar: LugarAnuncio; className?: string }) {
+  if (!CLIENTE_ADSENSE) return null;
   const bloque = bloqueDe(lugar);
   if (!bloque) return null;
-  if ((await consentimientoActual()) !== "aceptado") return null;
 
   return (
     <aside aria-label="Publicidad" className={`hueco-anuncio ${className}`}>
       <p className="hueco-anuncio-etiqueta">Publicidad</p>
       <ins
         className="adsbygoogle"
-        data-ad-client={ID_ADSENSE}
+        data-ad-client={CLIENTE_ADSENSE}
         data-ad-slot={bloque}
         data-full-width-responsive="false"
       />

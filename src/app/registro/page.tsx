@@ -30,9 +30,9 @@ export default async function PaginaRegistro() {
         <Link href="/normas" className="font-semibold text-acento underline underline-offset-2">
           normas de uso
         </Link>{" "}
-        y el tratamiento de tus datos que se explica en el{" "}
-        <Link href="/aviso-legal" className="font-semibold text-acento underline underline-offset-2">
-          aviso legal
+        y el tratamiento de tus datos que se explica en la{" "}
+        <Link href="/politica-privacidad" className="font-semibold text-acento underline underline-offset-2">
+          política de privacidad
         </Link>
         .
       </p>

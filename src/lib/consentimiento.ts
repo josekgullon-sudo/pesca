@@ -1,42 +1,19 @@
-import { cookies } from "next/headers";
-import { COOKIE_CONSENTIMIENTO, type Consentimiento } from "./consentimiento-comun";
-
-export * from "./consentimiento-comun";
-
 /**
- * Consentimiento de cookies.
+ * Consentimiento de cookies: Consent Mode v2 + CMP de Google.
  *
- * Hace falta antes de poner AdSense o cualquier otra cosa que rastree. La
- * norma en España (LSSI y RGPD, con el criterio de la AEPD) exige tres cosas
- * que aquí no son opcionales:
+ * El banner lo pone Google: el mensaje de «Consentimiento europeo» (RGPD,
+ * IAB TCF v2.2) que se crea en AdSense → Privacidad y mensajes. Llega solo con
+ * el script de AdSense; no hay un banner propio para no enseñar dos.
  *
- *  1. **Nada se carga antes de aceptar.** No basta con avisar: mientras no haya
- *     consentimiento, el script de anuncios no se envía siquiera al navegador.
- *     Por eso la decisión se guarda en una cookie que lee el servidor y no en
- *     localStorage, que solo ve el cliente cuando la página ya se ha cargado.
- *  2. **Rechazar tiene que costar lo mismo que aceptar.** Un botón grande de
- *     «Aceptar» y un enlace pequeño de «Configurar» es justo lo que la AEPD
- *     sanciona. Aquí los dos botones son iguales.
- *  3. **Se puede cambiar de opinión.** De ahí el enlace del pie.
+ * Antes de que cargue ninguna etiqueta se fija Consent Mode v2 con TODO
+ * denegado. El CMP de Google lo actualiza cuando el visitante decide. Mientras
+ * el mensaje no esté publicado en AdSense, en el EEE no sale ningún banner y
+ * todo sigue denegado: GA4 solo manda pings sin cookies y AdSense sirve, como
+ * mucho, anuncios limitados sin cookies.
  *
- * La cookie de sesión no entra en esto: es técnica e imprescindible para que
- * funcione el login, y esas están exentas de consentimiento.
+ * Va en un módulo sin dependencias para poder probarlo sin navegador.
  */
-
-
-export async function consentimientoActual(): Promise<Consentimiento> {
-  const valor = (await cookies()).get(COOKIE_CONSENTIMIENTO)?.value;
-  return valor === "aceptado" || valor === "rechazado" ? valor : null;
-}
-
-/**
- * Identificador de AdSense. Sin él no se pinta nada, así que la web funciona
- * igual mientras no haya cuenta de anuncios. No lleva prefijo NEXT_PUBLIC_
- * porque solo se usa en el servidor y así cambiarlo no obliga a reconstruir.
- */
-export const ID_ADSENSE = process.env.ADSENSE_ID ?? "";
-
-/** Si no hay anuncios configurados, no hay nada que consentir y no se pregunta. */
-export function hayQuePreguntar(): boolean {
-  return ID_ADSENSE !== "";
-}
+export const SCRIPT_CONSENTIMIENTO_PREDETERMINADO = `window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+window.gtag('set','ads_data_redaction',true);`;

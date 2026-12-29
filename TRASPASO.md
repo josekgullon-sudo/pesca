@@ -87,9 +87,45 @@ todas con comentarios. Las que importan:
 - `UMAMI_*` y `DOMINIO_ANALITICA` — la analítica. Umami va en un **perfil** de
   Compose (`docker compose --profile analitica up -d`) y ninguna de sus
   variables es obligatoria, a propósito: ver el comentario en `docker-compose.yml`.
-- `RESPONSABLE_NOMBRE` / `RESPONSABLE_CONTACTO` — para el aviso legal. **Son
-  datos personales y por eso no están en el repo.** Mientras estén vacíos,
-  `/aviso-legal` lo dice abiertamente en vez de fingir que están.
+- `RESPONSABLE_NOMBRE` / `RESPONSABLE_CONTACTO` / `LEGAL_NIF` /
+  `LEGAL_DOMICILIO` — titular para el aviso legal, la política de privacidad
+  y contacto (`src/lib/titular.ts`). **Son datos personales y por eso no
+  están en el repo.** Un dato vacío no se pinta: la línea desaparece.
+- `ADSENSE_ID` y `ADSENSE_SLOT*` — publicidad. Ver «AdSense y
+  consentimiento» más abajo.
+
+### AdSense y consentimiento (29 de diciembre de 2026)
+
+- **ID de editor**: `ca-pub-5547030544454057`, valor por defecto en
+  `src/lib/adsense.ts`. `ADSENSE_ID` en el `.env` lo sustituye sin
+  recompilar (todas las páginas son dinámicas: basta con recrear el
+  contenedor y vaciar la caché de nginx). `ADSENSE_ID=desactivado` lo apaga.
+- Con ID se pintan en todas las páginas: `adsbygoogle.js?client=…` (con
+  `defer`, para que corra después del Consent Mode; React 19 adelanta los
+  `async`), la meta `google-adsense-account` y `/ads.txt` con
+  `google.com, pub-…, DIRECT, f08c47fec0942fa0`. Sin ID, `/ads.txt` da 404 a
+  propósito: un ads.txt vacío prohíbe vender anuncios y se olvida al activar.
+- **Huecos manuales** (`HuecoAnuncio`, en fichas, artículos y listados,
+  siempre debajo de los datos clave): solo existen si hay `ADSENSE_SLOT` o
+  `ADSENSE_SLOT_SITIO` / `_ARTICULO` / `_LISTADO` con un ID de bloque
+  numérico. Sin bloque, ni caja ni altura. Con el script basta para la revisión
+  y para los anuncios automáticos.
+- **Consentimiento**: no hay banner propio (se retiró para no enseñar dos).
+  `src/lib/consentimiento.ts` fija Consent Mode v2 con `ad_storage`,
+  `ad_user_data`, `ad_personalization` y `analytics_storage` en
+  `denied` antes de cualquier etiqueta. Lo actualiza el CMP certificado de
+  Google (TCF v2.2), que llega con el script de AdSense.
+- **Último paso, en AdSense** (lo hace el dueño): Privacidad y mensajes →
+  Consentimiento europeo → crear y publicar el mensaje para mapadepesca.es,
+  con la opción de «Gestionar opciones» y el enlace a /politica-privacidad.
+  **Mientras no se publique, en el EEE no sale ningún banner, todo sigue
+  denegado y GA4 solo recibe pings sin cookies**: las sesiones de GA4 caerán
+  hasta entonces.
+- «Gestionar cookies» (pie y /politica-cookies) llama a
+  `googlefc.showRevocationMessage`; sin CMP, lleva a /politica-cookies#gestionar.
+- Páginas legales: /sobre-nosotros, /contacto, /aviso-legal,
+  /politica-privacidad y /politica-cookies, enlazadas desde el pie. Fecha de
+  revisión en `src/lib/legal.ts`.
 
 ---
 

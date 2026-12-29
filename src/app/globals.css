@@ -393,7 +393,7 @@ data,
 }
 
 /* Huecos de AdSense: altura fija pase lo que pase (CLS = 0). Solo existen en
-   el HTML si hay ADSENSE_ID, bloque y consentimiento: ver HuecoAnuncio.tsx. */
+   el HTML si hay ID de editor y de bloque: ver HuecoAnuncio.tsx y lib/adsense.ts. */
 .hueco-anuncio {
   margin-block: 2.5rem;
   border-block: 1px solid var(--borde);
