@@ -37,15 +37,74 @@ main                                 0 commits que la rama no tenga
 **Todo el proyecto vive en `claude/fishing-app-sevilla-mdhbzr`.** Nunca se ha
 fusionado a `main`. No trabajes sobre `main`: está en el estado del primer día.
 
-### El despliegue es automático al hacer push a esa rama
+### Cómo se despliega (desde el 29 de diciembre de 2026)
 
-`.github/workflows/desplegar.yml` se dispara con `push` a
-`claude/fishing-app-sevilla-mdhbzr`. Entra por SSH al VPS, hace `git pull` y
-levanta con Docker. **Un push a esa rama es un despliegue a producción.**
+**La imagen se compila fuera del servidor y se sube ya hecha.** Es el único
+procedimiento válido. Desde el ordenador que despliega, con el commit ya hecho
+(y subido a GitHub, para que la copia del repo en el servidor se actualice):
 
-El workflow ya tiene configurados en GitHub los secretos que necesita para
-entrar al servidor. Cuáles son y qué valen, en el fichero del workflow; los
-valores, solo el dueño.
+```bash
+scripts/desplegar-imagen.sh              # despliega el HEAD de la rama
+scripts/desplegar-imagen.sh --limpiar    # y deja solo las 3 últimas etiquetas (más pre-* y latest)
+scripts/desplegar-imagen.sh --modo archivo   # si el túnel falla: docker save | zstd | ssh | docker load
+```
+
+Qué hace, en orden, y para en seco en cuanto algo falla:
+
+1. Exige estar en `claude/fishing-app-sevilla-mdhbzr` con el árbol limpio.
+2. Compila con `git archive HEAD | docker build --build-arg VERSION_APP=<sha corto>`
+   (linux/amd64): exactamente el commit, sin ficheros sueltos de la copia local.
+3. Sube la imagen: `docker push` a un registro en `127.0.0.1` del ordenador que
+   despliega y `docker pull` en el servidor por un túnel SSH inverso. Solo
+   viajan las capas que el servidor no tiene.
+4. En el servidor: copia de la BD (`sqlite3 .backup`), del `.env` y del vhost
+   de nginx a la carpeta de copias, y etiqueta la imagen en marcha como
+   `mapadepesca-app:pre-<sha>`.
+5. **Prueba previa**: arranca la imagen nueva en otro puerto con una *copia*
+   del volumen y espera a que `/` y `/ads.txt` den 200. Si no arranca, la web
+   no se ha tocado.
+6. Recrea **solo** `pesca-app-1` con los parámetros de siempre (`--restart
+   unless-stopped --cpus 1.5 --memory 1g -p 127.0.0.1:3040:3000 -v
+   pesca_datos:/app/datos --env-file .env`), vacía la caché de nginx de esta web
+   y comprueba: `VERSION_APP` = commit, meta de AdSense, GA4, `/ads.txt`,
+   `/sitemap.xml`, una ficha y un artículo.
+7. Si algo falla, **vuelve sola a `pre-<sha>`**. Si va bien, etiqueta la imagen
+   como `mapadepesca-app:latest` (la usa el cron del nivel de embalses) y hace
+   `git merge --ff-only` en la copia del repo del servidor, como usuario normal.
+
+Deja un registro con fecha y hora de cada paso. Rutas del servidor y accesos
+salen de un fichero de configuración **fuera del repo** (ver la cabecera del
+script); pídeselo al dueño.
+
+Tiempos medidos el 29/12/2026: compilar en el servidor tardaba 20-30 min y a
+veces se colgaba; ahora compilar son ~80 s, y el despliegue completo con la
+imagen subida, ~1,5 min. La web está sin servicio unos 18 s (parar, migrar,
+sembrar y arrancar); nginx sirve mientras tanto lo que tenga en caché. La
+primera subida al servidor fue entera (~400 MB, ~18 min por la subida lenta
+del ordenador que despliega); las siguientes, solo lo que cambia.
+
+**Volver atrás a mano** (en el servidor, como root):
+
+```bash
+docker stop pesca-app-1 && docker rm pesca-app-1
+docker run -d --name pesca-app-1 --restart unless-stopped --cpus 1.5 --memory 1g \
+  -p 127.0.0.1:3040:3000 -v pesca_datos:/app/datos --env-file .env mapadepesca-app:pre-<sha>
+# vaciar la caché de nginx de esta web y comprobar: docker exec pesca-app-1 printenv VERSION_APP
+```
+
+Si lo roto fueran los datos, las copias de la BD están junto a las del `.env`
+y el vhost, con el nombre `*.pre-<sha>-<fecha>`.
+
+**Lo que ya no se hace:**
+
+- **No compilar en el servidor** (`docker build` allí). Comparte máquina con
+  servicios pesados: tardaba 20-30 min, se colgaba y les quitaba CPU.
+- **No `docker system prune`** ni borrar imágenes que no sean
+  `mapadepesca-app`: el servidor aloja otros proyectos.
+- **No tocar otros contenedores** ni el resto de vhosts de nginx.
+- **El push ya no despliega.** El workflow `.github/workflows/desplegar.yml`
+  está desactivado a mano en GitHub desde diciembre de 2026 (apuntaba al
+  hosting anterior). No lo reactives: desplegaría por el método viejo.
 
 ### Hay más de un VPS en esa cuenta, y solo uno sirve la web
 
@@ -135,7 +194,8 @@ todas con comentarios. Las que importan:
 
 ## 4. Cómo se opera
 
-Todo desde el servidor, dentro del contenedor:
+Para desplegar, ver «Cómo se despliega» en el apartado 2. Lo demás, desde el
+servidor, dentro del contenedor:
 
 ```bash
 docker/actualizar-niveles.sh --probar                             # nivel de embalses, en seco
@@ -371,6 +431,10 @@ al que apuntan las políticas de contenido generado a escala.
 - **`${UMAMI_DB_PASSWORD:?...}` en `docker-compose.yml` habría roto el
   despliegue entero**: Compose interpola el fichero completo antes de mirar los
   perfiles. Comprobado, no supuesto.
+- **Compilar la imagen en el servidor.** Hasta el 29/12/2026 cada despliegue
+  hacía `docker build` en el VPS: 20-30 min, a veces colgado, y con
+  `ARG VERSION_APP` al principio de la etapa final, cada commit rehacía la capa
+  de node_modules entera. Ahora se compila fuera y `VERSION_APP` va al final.
 - **Importar un script para probar sus funciones lo ejecuta.** Por eso las
   funciones puras viven en `src/lib/` y los scripts solo tienen lo suyo.
 

@@ -27,7 +27,7 @@ PUERTO_PRUEBA=${PUERTO_PRUEBA:-3041}
 REGISTRO=${REGISTRO:-127.0.0.1:5055}
 REPO_IMAGEN=mapadepesca-app
 
-log() { echo "  [servidor $(date '+%H:%M:%S')] $*"; }
+log() { echo "  [servidor $(TZ=Europe/Madrid date '+%H:%M:%S')] $*"; }
 
 esperar() { # esperar <puerto> <segundos>: 0 cuando /ads.txt y / dan 200
   local p=$1 max=$2 t0=$SECONDS c1 c2

@@ -41,6 +41,7 @@ source "$CONFIG"
 PUERTO_REGISTRO=${PUERTO_REGISTRO:-5055}
 ID_ADSENSE=${ID_ADSENSE:-pub-5547030544454057}
 ARTICULO=${ARTICULO:-/blog/black-bass-sevilla}
+FICHA=${FICHA:-/sevilla/jose-toran}
 REGISTROS=${REGISTROS:-/workspace/mapadepesca-deploy/registros}
 SERVIDOR_SH="$(dirname "$(readlink -f "$0")")/desplegar-imagen-servidor.sh"
 
@@ -133,8 +134,8 @@ comprobar() {
   grep -q "google-adsense-account" <<<"$html" || { echo "  falta la meta de AdSense"; return 1; }
   curl -s -m 30 "$u/" | grep -q "googletagmanager.com/gtag/js?id=G-" || { echo "  falta GA4"; return 1; }
   curl -s -m 30 "$u/ads.txt" | grep -q "$ID_ADSENSE, DIRECT" || { echo "  /ads.txt incorrecto"; return 1; }
-  ficha=$(curl -s -m 30 "$u/sitemap.xml" | grep -o "<loc>[^<]*" | sed 's/<loc>//' | grep -E "^$u/sevilla/[^/]+$" | head -1)
-  [[ -n $ficha ]] || { echo "  sitemap vacío o sin fichas"; return 1; }
+  ficha="$u$FICHA"
+  curl -s -m 30 "$u/sitemap.xml" | grep -q "<loc>$ficha</loc>" || { echo "  la ficha $FICHA no está en el sitemap"; return 1; }
   for url in "$u/?mdp_qa=1" "$u/sitemap.xml" "$u/ads.txt" "$ficha?mdp_qa=1" "$u$ARTICULO?mdp_qa=1"; do
     c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "$url")
     echo "  $c $url"; [[ $c == 200 ]] || return 1
