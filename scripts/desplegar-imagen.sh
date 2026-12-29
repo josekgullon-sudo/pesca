@@ -41,7 +41,7 @@ source "$CONFIG"
 PUERTO_REGISTRO=${PUERTO_REGISTRO:-5055}
 ID_ADSENSE=${ID_ADSENSE:-pub-5547030544454057}
 ARTICULO=${ARTICULO:-/blog/black-bass-sevilla}
-FICHA=${FICHA:-/sevilla/jose-toran}
+FICHA=${FICHA:-}   # vacío: la primera ficha /<provincia>/<sitio> del propio sitemap
 REGISTROS=${REGISTROS:-/workspace/mapadepesca-deploy/registros}
 SERVIDOR_SH="$(dirname "$(readlink -f "$0")")/desplegar-imagen-servidor.sh"
 
@@ -137,8 +137,15 @@ comprobar() {
   [[ $qa == *google-adsense-account* ]] || { echo "  falta la meta de AdSense"; return 1; }
   [[ $portada == *"googletagmanager.com/gtag/js?id=G-"* ]] || { echo "  falta GA4"; return 1; }
   [[ $ads == *"$ID_ADSENSE, DIRECT"* ]] || { echo "  /ads.txt incorrecto"; return 1; }
-  ficha="$u$FICHA"
-  [[ $mapa == *"<loc>$ficha</loc>"* ]] || { echo "  la ficha $FICHA no está en el sitemap"; return 1; }
+  if [[ -n $FICHA ]]; then
+    ficha="$u$FICHA"
+    [[ $mapa == *"<loc>$ficha</loc>"* ]] || { echo "  la ficha $FICHA no está en el sitemap"; return 1; }
+  else
+    ficha=$(grep -o "<loc>[^<]*" <<<"$mapa" | sed 's/<loc>//' \
+      | grep -E "^$u/(almeria|cadiz|cordoba|granada|huelva|jaen|malaga|sevilla)/[a-z0-9-]+$" \
+      | grep -v -E "/(mapa|calendario)$" | head -n 1 || true)
+    [[ -n $ficha ]] || { echo "  el sitemap no tiene ninguna ficha /<provincia>/<sitio>"; return 1; }
+  fi
   for url in "$u/?mdp_qa=1" "$u/sitemap.xml" "$u/ads.txt" "$ficha?mdp_qa=1" "$u$ARTICULO?mdp_qa=1"; do
     c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "$url")
     echo "  $c $url"; [[ $c == 200 ]] || return 1

@@ -67,7 +67,7 @@ Qué hace, en orden, y para en seco en cuanto algo falla:
    unless-stopped --cpus 1.5 --memory 1g -p 127.0.0.1:3040:3000 -v
    pesca_datos:/app/datos --env-file .env`), vacía la caché de nginx de esta web
    y comprueba: `VERSION_APP` = commit, meta de AdSense, GA4, `/ads.txt`,
-   `/sitemap.xml`, una ficha y un artículo.
+   `/sitemap.xml`, la primera ficha /<provincia>/<sitio> del propio sitemap y un artículo.
 7. Si algo falla, **vuelve sola a `pre-<sha>`**. Si va bien, etiqueta la imagen
    como `mapadepesca-app:latest` (la usa el cron del nivel de embalses) y hace
    `git merge --ff-only` en la copia del repo del servidor, como usuario normal.
