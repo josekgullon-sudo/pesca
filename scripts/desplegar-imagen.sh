@@ -128,14 +128,17 @@ fi
 
 # 6. Cambio ----------------------------------------------------------------------
 comprobar() {
-  local u="$URL_PUBLICA" ficha html c url
+  # Sin «curl | grep -q»: con pipefail, grep -q cierra el tubo antes de que
+  # curl termine, curl sale con 23 y la comprobación falla aunque esté bien.
+  local u="$URL_PUBLICA" ficha c url qa portada ads mapa
   [[ $(servidor version | tr -d '\r') == "$COMMIT" ]] || { echo "  VERSION_APP no es $COMMIT"; return 1; }
-  html=$(curl -s -m 30 "$u/?mdp_qa=1") || return 1
-  grep -q "google-adsense-account" <<<"$html" || { echo "  falta la meta de AdSense"; return 1; }
-  curl -s -m 30 "$u/" | grep -q "googletagmanager.com/gtag/js?id=G-" || { echo "  falta GA4"; return 1; }
-  curl -s -m 30 "$u/ads.txt" | grep -q "$ID_ADSENSE, DIRECT" || { echo "  /ads.txt incorrecto"; return 1; }
+  qa=$(curl -s -m 30 "$u/?mdp_qa=1"); portada=$(curl -s -m 30 "$u/")
+  ads=$(curl -s -m 30 "$u/ads.txt"); mapa=$(curl -s -m 30 "$u/sitemap.xml")
+  [[ $qa == *google-adsense-account* ]] || { echo "  falta la meta de AdSense"; return 1; }
+  [[ $portada == *"googletagmanager.com/gtag/js?id=G-"* ]] || { echo "  falta GA4"; return 1; }
+  [[ $ads == *"$ID_ADSENSE, DIRECT"* ]] || { echo "  /ads.txt incorrecto"; return 1; }
   ficha="$u$FICHA"
-  curl -s -m 30 "$u/sitemap.xml" | grep -q "<loc>$ficha</loc>" || { echo "  la ficha $FICHA no está en el sitemap"; return 1; }
+  [[ $mapa == *"<loc>$ficha</loc>"* ]] || { echo "  la ficha $FICHA no está en el sitemap"; return 1; }
   for url in "$u/?mdp_qa=1" "$u/sitemap.xml" "$u/ads.txt" "$ficha?mdp_qa=1" "$u$ARTICULO?mdp_qa=1"; do
     c=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "$url")
     echo "  $c $url"; [[ $c == 200 ]] || return 1
