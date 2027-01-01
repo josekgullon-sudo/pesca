@@ -75,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sitios.map((s) => ({ ruta: rutaSitio(s), contenido: sinRuido(s) })),
     ...especies.map((e) => ({ ruta: `/especies/${e.slug}`, contenido: sinRuido(e) })),
     ...articulos.map((a) => ({ ruta: `/blog/${a.slug}`, contenido: sinRuido(a) })),
-    ...aparejos.filter((a) => aparejoIndexable(a.slug)).map((a) => ({ ruta: `/aparejos/${a.slug}`, contenido: sinRuido(a) })),
+    ...aparejos.map((a) => ({ ruta: `/aparejos/${a.slug}`, contenido: sinRuido(a) })),
   ]);
 
   // La ficha de un embalse también cambia cuando llega el nivel semanal.
@@ -183,7 +183,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Las fichas de señuelo. Cada una responde a una búsqueda distinta —«cómo
     // montar un texas rig», «para qué sirve un spinnerbait»— y por eso van al
     // sitemap una a una y no solo el listado.
-    ...aparejos.map((a) => ({
+    ...aparejos.filter((a) => aparejoIndexable(a.slug)).map((a) => ({
       url: urlAbsoluta(`/aparejos/${a.slug}`),
       lastModified: cambios.get(`/aparejos/${a.slug}`),
       changeFrequency: "monthly" as const,
