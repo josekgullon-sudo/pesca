@@ -41,18 +41,9 @@ export async function CapturasDelSitio({
     }),
   ]);
 
-  if (total === 0) {
-    return (
-      <section>
-        <h2 className="mb-2 text-xl font-bold">Lo que se ha pescado aquí</h2>
-        <p className="max-w-prose tarjeta p-4 leading-relaxed text-texto-suave">
-          Todavía nadie ha registrado ninguna captura en este sitio. La primera
-          que se apunte sale aquí.
-        </p>
-      </section>
-    );
-  }
-
+  // Sin capturas no se pinta la sección: era el mismo párrafo en 70 fichas y
+  // el botón «Registrar captura aquí» ya está en la columna lateral.
+  if (total === 0) return null;
   const especies = await prisma.especie.findMany({
     where: { id: { in: porEspecie.map((e) => e.especieId) } },
     select: { id: true, nombreComun: true },

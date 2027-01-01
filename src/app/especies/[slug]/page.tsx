@@ -25,6 +25,8 @@ import { articulosDe } from "@/lib/blog";
 import { prisma } from "@/lib/prisma";
 import { tamanosDe } from "@/lib/tamanos-especies";
 import { schemaEspecie, schemaMigas } from "@/lib/schema";
+import { IDENTIFICACION } from "@/lib/identificacion";
+import { consejosPorEstacion } from "@/lib/temporada";
 
 export const dynamic = "force-dynamic";
 
@@ -237,7 +239,35 @@ export default async function FichaEspecie({
           <section>
             <h2 className="mb-2 text-xl font-bold">Cómo es</h2>
             <p className="max-w-prose leading-relaxed">{especie.descripcion}</p>
+            {IDENTIFICACION[especie.slug]?.origen && (
+              <p className="mt-3 max-w-prose leading-relaxed">{IDENTIFICACION[especie.slug]!.origen}</p>
+            )}
           </section>
+
+          {IDENTIFICACION[especie.slug] && (
+            <section aria-labelledby="no-confundir">
+              <h2 id="no-confundir" className="mb-2 text-xl font-bold">
+                Cómo no confundirla
+              </h2>
+              <ul className="max-w-prose space-y-3">
+                {IDENTIFICACION[especie.slug]!.confusiones.map((c) => (
+                  <li key={c.con} className="tarjeta p-4 leading-relaxed">
+                    <p className="font-bold">
+                      Con{" "}
+                      {c.slugCon ? (
+                        <Link href={`/especies/${c.slugCon}`} className="underline underline-offset-2">
+                          {c.con.toLowerCase()}
+                        </Link>
+                      ) : (
+                        c.con.toLowerCase()
+                      )}
+                    </p>
+                    <p className="mt-1">{c.clave}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section>
             <h2 className="mb-2 text-xl font-bold">
@@ -247,6 +277,38 @@ export default async function FichaEspecie({
               {especie.comoPescarla}
             </p>
           </section>
+
+          {IDENTIFICACION[especie.slug]?.siCae && (
+            <section aria-labelledby="si-cae">
+              <h2 id="si-cae" className="mb-2 text-xl font-bold">
+                Si cae por accidente
+              </h2>
+              <ol className="max-w-prose list-decimal space-y-1 pl-6 leading-relaxed">
+                {IDENTIFICACION[especie.slug]!.siCae!.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {consejosPorEstacion(especie.slug).length > 0 && (
+            <section aria-labelledby="por-estaciones">
+              <h2 id="por-estaciones" className="mb-2 text-xl font-bold">
+                Cómo come en cada estación
+              </h2>
+              <dl className="max-w-prose space-y-2 leading-relaxed">
+                {consejosPorEstacion(especie.slug).map((c) => (
+                  <div key={c.estacion}>
+                    <dt className="inline font-semibold">En {c.estacion}: </dt>
+                    <dd className="inline">{c.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-sm text-texto-suave">
+                Con el cebo solo en el anzuelo: cebar el agua está prohibido fuera de las competiciones oficiales (artículo 9.4 de la Orden de 13 de enero de 2023).
+              </p>
+            </section>
+          )}
 
           {tamanos && (
             <section aria-labelledby="tamano-y-records">

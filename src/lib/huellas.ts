@@ -78,6 +78,20 @@ export async function fechasDeCambio(
   return new Map(Object.entries(registro).map(([ruta, v]) => [ruta, new Date(v.f)]));
 }
 
+/**
+ * Fecha del último cambio de contenido de una ruta, sin tocar el registro.
+ * La usa la ficha del artículo para su dateModified: el registro lo mantiene
+ * el sitemap, que es quien calcula las huellas.
+ */
+export async function fechaRegistrada(ruta: string): Promise<Date | null> {
+  try {
+    const r = JSON.parse(await readFile(FICHERO, "utf8")) as Registro;
+    return r[ruta] ? new Date(r[ruta].f) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** La más reciente de varias fechas, ignorando las que falten. */
 export function masReciente(...fechas: (Date | null | undefined)[]): Date | undefined {
   const validas = fechas.filter((f): f is Date => f instanceof Date && !Number.isNaN(f.getTime()));

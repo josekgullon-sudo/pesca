@@ -1,9 +1,17 @@
+import { fechaPublicacion } from "@/lib/fechas-articulos";
 import type { MetadataRoute } from "next";
 import { urlAbsoluta } from "@/lib/marca";
 import { CIUDADES } from "@/lib/ciudades";
 import { FECHA_DIRECTORIO } from "@/lib/directorio";
 import { fechasDeCambio, masReciente } from "@/lib/huellas";
-import { calendarioIndexable, RANKING_PROVINCIAL_INDEXABLE } from "@/lib/indexacion";
+import {
+  aparejoIndexable,
+  calendarioIndexable,
+  cercaDeIndexable,
+  mapaIndexable,
+  sitioIndexable,
+  RANKING_PROVINCIAL_INDEXABLE,
+} from "@/lib/indexacion";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sitios.map((s) => ({ ruta: rutaSitio(s), contenido: sinRuido(s) })),
     ...especies.map((e) => ({ ruta: `/especies/${e.slug}`, contenido: sinRuido(e) })),
     ...articulos.map((a) => ({ ruta: `/blog/${a.slug}`, contenido: sinRuido(a) })),
-    ...aparejos.map((a) => ({ ruta: `/aparejos/${a.slug}`, contenido: sinRuido(a) })),
+    ...aparejos.filter((a) => aparejoIndexable(a.slug)).map((a) => ({ ruta: `/aparejos/${a.slug}`, contenido: sinRuido(a) })),
   ]);
 
   // La ficha de un embalse también cambia cuando llega el nivel semanal.
@@ -113,7 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: urlAbsoluta("/calendario"), changeFrequency: "daily", priority: 0.9 },
     { url: urlAbsoluta("/ranking"), changeFrequency: "daily", priority: 0.6 },
     { url: urlAbsoluta("/capturas"), changeFrequency: "daily", priority: 0.4 },
-    { url: urlAbsoluta("/blog"), lastModified: masReciente(...articulos.map((a) => masReciente(cambios.get(`/blog/${a.slug}`), a.publicadaEl))), changeFrequency: "weekly", priority: 0.8 },
+    { url: urlAbsoluta("/blog"), lastModified: masReciente(...articulos.map((a) => masReciente(cambios.get(`/blog/${a.slug}`), fechaPublicacion(a.slug, a.publicadaEl)))), changeFrequency: "weekly", priority: 0.8 },
     { url: urlAbsoluta("/normas"), changeFrequency: "yearly", priority: 0.2 },
     { url: urlAbsoluta("/sobre-nosotros"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.3 },
     { url: urlAbsoluta("/contacto"), lastModified: fijas_, changeFrequency: "yearly", priority: 0.3 },
@@ -125,7 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: urlAbsoluta("/datos-abiertos"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.4 },
     // «Dónde pescar cerca de…»: el índice y una por ciudad.
     { url: urlAbsoluta("/cerca-de"), lastModified: fijas_, changeFrequency: "monthly", priority: 0.6 },
-    ...CIUDADES.map((c) => ({
+    ...CIUDADES.filter((c) => cercaDeIndexable(c.slug)).map((c) => ({
       url: urlAbsoluta(`/cerca-de/${c.slug}`),
       lastModified: conNivel,
       changeFrequency: "weekly" as const,
@@ -143,24 +151,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.9,
         ...fotos(p.imagenUrl),
       },
-      {
-        url: urlAbsoluta(`/${p.slug}/mapa`),
-        lastModified: masReciente(fechaProvincia.get(p.id), REVISION_PAGINAS_FIJAS),
-        changeFrequency: "monthly" as const,
-        priority: 0.6,
-      },
+      ...(mapaIndexable(p.slug)
+        ? [
+            {
+              url: urlAbsoluta(`/${p.slug}/mapa`),
+              lastModified: masReciente(fechaProvincia.get(p.id), REVISION_PAGINAS_FIJAS),
+              changeFrequency: "monthly" as const,
+              priority: 0.6,
+            },
+          ]
+        : []),
       ...(RANKING_PROVINCIAL_INDEXABLE
         ? [{ url: urlAbsoluta(`/${p.slug}/ranking`), changeFrequency: "daily" as const, priority: 0.4 }]
         : []),
     ]),
     ...sitios.flatMap((s) => [
-      {
+      ...(sitioIndexable(s.provincia.slug, s.slug) ? [{
         url: urlAbsoluta(rutaSitio(s)),
         lastModified: fechaSitio.get(s.id),
         changeFrequency: "weekly" as const,
         priority: 0.8,
         ...fotos(s.imagenUrl),
-      },
+      }] : []),
       // El calendario solunar de cada sitio: solo los que ya tuvieron
       // búsquedas (ver lib/indexacion.ts). Una sola dirección por embalse: el
       // mes se navega con parámetros y la canónica apunta siempre aquí.
@@ -187,7 +199,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...articulos.map((a) => ({
       url: urlAbsoluta(`/blog/${a.slug}`),
-      lastModified: masReciente(cambios.get(`/blog/${a.slug}`), a.publicadaEl),
+      lastModified: masReciente(cambios.get(`/blog/${a.slug}`), fechaPublicacion(a.slug, a.publicadaEl)),
       changeFrequency: "monthly" as const,
       priority: 0.7,
       ...fotos(a.imagenUrl),

@@ -1071,10 +1071,10 @@ const ESPECIES: EspecieSeed[] = [
     comestible: "desaconsejado",
     notasComestibilidad:
       "No procede planteárselo: no es una especie que se pueda pescar " +
-      "dirigidamente en esta provincia.",
+      "dirigidamente en Andalucía.",
     notasLegales:
       "Especie exótica invasora catalogada NO incluida entre las pescables en " +
-      "las áreas delimitadas de Sevilla. No se puede salir a buscarla. Si cae " +
+      "ninguna área delimitada de Andalucía. No se puede salir a buscarla. Si cae " +
       "por accidente, NO debe devolverse al agua.",
     descripcion:
       "Depredador de la familia de las percas, alargado, gris verdoso con " +
@@ -1095,11 +1095,11 @@ const ESPECIES: EspecieSeed[] = [
     comestible: "desaconsejado",
     notasComestibilidad:
       "No procede planteárselo: no es una especie que se pueda pescar " +
-      "dirigidamente en esta provincia. Además acumula contaminantes por su " +
+      "dirigidamente en Andalucía. Además acumula contaminantes por su " +
       "tamaño y su longevidad.",
     notasLegales:
       "Especie exótica invasora catalogada NO incluida entre las pescables en " +
-      "las áreas delimitadas de Sevilla. No se puede salir a buscarlo. Si cae " +
+      "ninguna área delimitada de Andalucía. No se puede salir a buscarlo. Si cae " +
       "por accidente, NO debe devolverse al agua.",
     descripcion:
       "El pez de agua dulce más grande de Europa: puede superar los dos metros. " +

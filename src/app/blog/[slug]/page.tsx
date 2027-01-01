@@ -12,6 +12,9 @@ import { TiendasLocales } from "@/components/TiendasLocales";
 import { HuecoAnuncio } from "@/components/HuecoAnuncio";
 import { metadatosDePagina, NOMBRE, urlAbsoluta } from "@/lib/marca";
 import { schemaMigas } from "@/lib/schema";
+import { fechaPublicacion } from "@/lib/fechas-articulos";
+import { fechaRegistrada, masReciente } from "@/lib/huellas";
+import { TITULAR } from "@/lib/titular";
 import { preguntasFrecuentes, schemaPreguntas } from "@/lib/preguntas-frecuentes";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +56,18 @@ export default async function FichaArticulo({
   const otros = await articulosRelacionados(slug);
   const imagen = imagenDe(a);
   const faq = schemaPreguntas(preguntasFrecuentes(a.contenido));
+  // Fechas reales: la de publicación sale del historial del repositorio (ver
+  // lib/fechas-articulos.ts) y la de modificación, del último cambio de texto
+  // que registró el sitemap (lib/huellas.ts). Nunca la del último arranque.
+  const publicada = fechaPublicacion(a.slug, a.publicadaEl);
+  const modificada = masReciente(publicada, await fechaRegistrada(`/blog/${a.slug}`)) ?? publicada;
+  const actualizada =
+    publicada && modificada && modificada.getTime() - publicada.getTime() > 86400000 ? modificada : null;
+  // El autor es el titular de la web, el mismo de /sobre-nosotros. Su nombre
+  // sale del .env del servidor, no del repositorio (lib/titular.ts).
+  const autor = TITULAR.nombre
+    ? { "@type": "Person", name: TITULAR.nombre, url: urlAbsoluta("/sobre-nosotros") }
+    : { "@type": "Organization", name: NOMBRE };
 
   return (
     <article className="contenedor py-10 md:py-14">
@@ -64,11 +79,10 @@ export default async function FichaArticulo({
             headline: a.titulo,
             description: a.entradilla,
             url: urlAbsoluta(`/blog/${a.slug}`),
-            datePublished: a.publicadaEl?.toISOString(),
-            dateModified: a.updatedAt.toISOString(),
+            datePublished: publicada?.toISOString(),
+            dateModified: modificada?.toISOString(),
             inLanguage: "es-ES",
-            // Sin autor personal: lo firma la web, que es de donde sale.
-            author: { "@type": "Organization", name: NOMBRE },
+            author: autor,
             publisher: { "@type": "Organization", name: NOMBRE },
             ...(imagen ? { image: urlAbsoluta(imagen.url) } : {}),
           },
@@ -109,9 +123,27 @@ export default async function FichaArticulo({
             ) : (
               "Toda Andalucía"
             )}
-            {a.publicadaEl && `\u00a0· ${formatearFecha(a.publicadaEl)}`}
+            {publicada && `\u00a0· ${formatearFecha(publicada)}`}
           </p>
           <h1 className="titulo-pagina mt-2 font-bold">{a.titulo}</h1>
+          {(TITULAR.nombre || actualizada) && (
+            <p className="mt-3 text-sm text-texto-suave">
+              {TITULAR.nombre && (
+                <>
+                  Por{" "}
+                  <Link href="/sobre-nosotros" className="font-semibold underline underline-offset-2">
+                    {TITULAR.nombre}
+                  </Link>
+                </>
+              )}
+              {TITULAR.nombre && actualizada && " · "}
+              {actualizada && (
+                <>
+                  Actualizado el <time dateTime={actualizada.toISOString()}>{formatearFecha(actualizada)}</time>
+                </>
+              )}
+            </p>
+          )}
           <p className="mt-4 text-xl leading-relaxed text-texto-suave">
             {a.entradilla}
           </p>

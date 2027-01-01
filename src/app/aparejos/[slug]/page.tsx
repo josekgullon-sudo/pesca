@@ -1,3 +1,4 @@
+import { aparejoIndexable, NOINDEX_FOLLOW } from "@/lib/indexacion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -71,7 +72,7 @@ export async function generateMetadata({
   const a = await cargar(slug);
   if (!a) return { title: "Aparejo" };
 
-  return metadatosDePagina({
+  const meta = metadatosDePagina({
     // El «cómo se monta» va en el título porque es la búsqueda: nadie escribe
     // «vinilo shad verde sandía», escriben «cómo montar un vinilo».
     titulo: a.comoMontar
@@ -81,6 +82,8 @@ export async function generateMetadata({
     ruta: `/aparejos/${a.slug}`,
     imagen: a.imagenUrl,
   });
+  // Ver lib/indexacion.ts: variantes de color y engodos, con noindex, follow.
+  return aparejoIndexable(a.slug) ? meta : { ...meta, robots: NOINDEX_FOLLOW };
 }
 
 /** Cinco puntitos. Un número del 1 al 5 no dice nada; cinco puntos, sí. */
@@ -221,7 +224,7 @@ export default async function PaginaAparejo({
         </section>
       )}
 
-      {a.sitios.length > 0 && (
+      {a.sitios.length > 0 && a.tipo !== "engodo" && (
         <section>
           <h2 className="mb-2 text-xl font-bold">Dónde va bien</h2>
           <p className="mb-3 leading-relaxed text-texto-suave">

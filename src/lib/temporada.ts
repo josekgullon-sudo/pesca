@@ -115,6 +115,19 @@ const CONSEJOS: Record<string, Partial<Record<Estacion, string>>> = {
   },
 };
 
+/** Los consejos de todas las estaciones, para la ficha de la especie. */
+export function consejosPorEstacion(slug: string): { estacion: string; texto: string }[] {
+  const c = CONSEJOS[slug];
+  if (!c) return [];
+  return (["primavera", "verano", "otono", "invierno"] as const)
+    .filter((e) => c[e])
+    .map((e) => ({ estacion: NOMBRE_ESTACION[e], texto: c[e]! }));
+}
+
+export function tieneConsejos(slug: string): boolean {
+  return Boolean(CONSEJOS[slug]);
+}
+
 export function consejoDe(slug: string, mes: number): string | null {
   return CONSEJOS[slug]?.[estacionDe(mes)] ?? null;
 }

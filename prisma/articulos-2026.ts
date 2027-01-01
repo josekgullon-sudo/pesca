@@ -146,7 +146,7 @@ Hace falta [licencia de pesca continental andaluza](/blog/licencia-de-pesca-anda
     slug: "donde-pescar-en-granada",
     titulo: "Guía de pesca en Granada: Negratín, Cubillas y Bermejales",
     entradilla:
-      "Nueve embalses entre Sierra Nevada y el altiplano. Dónde se devuelve el black bass, por qué el lucio solo vale en Cubillas y dónde hay mejillón cebra.",
+      "Once embalses entre Sierra Nevada y el altiplano. Dónde se devuelve el black bass, por qué el lucio solo vale en Cubillas y dónde hay mejillón cebra.",
     provincia: "granada",
     diasAtras: 0,
     contenido: `Granada va de la alta montaña al desierto sin apenas transición, y sus embalses también. Lo que no cambia de uno a otro es lo importante: **aquí la ley cambia de un embalse al de al lado**, y casi la mitad de los embalses de la provincia está fuera de las áreas delimitadas.
@@ -160,6 +160,12 @@ Al norte de la vega, [Colomera](/granada/colomera): embalse de riego y abastecim
 ## El altiplano: el Negratín
 
 El [Negratín](/granada/negratin) es el grande de la provincia, sobre el Guadiana Menor, en pleno paisaje de cárcavas de arcilla. Agua muy azul, ni un árbol y viento que pega fuerte. Es sitio de embarcación y de jornadas largas, con carpa y barbo en cantidad y black bass.
+
+Más al norte, ya en Huéscar y con La Sagra al fondo, está [San Clemente](/granada/san-clemente), sobre el río Guardal: 117,3 hm³ de riego y orillas amplias de altiplano, con frío de verdad en invierno. Es el coto de trucha arcoíris «Embalse San Clemente», así que para la trucha hace falta el permiso del coto. El río Guardal es refugio de pesca desde su nacimiento hasta la cola del embalse.
+
+## El centro: Francisco Abellán
+
+[Francisco Abellán](/granada/francisco-abellan) está sobre el Fardes, el principal afluente del Guadiana Menor, entre La Peza y Cortes y Graena: 58,21 hm³ encajados entre laderas, con la carretera pasando por encima del agua. Las bajadas a la orilla tienen pendiente y piedra suelta, y en verano el nivel baja rápido.
 
 ## Hacia la costa: Béznar y Rules
 
@@ -177,7 +183,7 @@ El [Negratín](/granada/negratin) es el grande de la provincia, sobre el Guadian
 
 **Black bass.** La Resolución de 19 de diciembre de 2019 delimita en Granada los embalses de **Colomera, Cubillas, Béznar y Negratín**, y el de **Bermejales con los condicionantes y medidas excepcionales** que establezcan las órdenes y resoluciones. En esos cinco se devuelve.
 
-En **Canales, Quéntar, El Portillo y Rules** no: no están en ninguna lista, y un black bass capturado ahí **hay que sacrificarlo** y retirarlo del agua. Solo se puede transportar muerto.
+En **Canales, Quéntar, El Portillo, Rules, Francisco Abellán y San Clemente** no: no están en ninguna lista, y un black bass capturado ahí **hay que sacrificarlo** y retirarlo del agua. Solo se puede transportar muerto.
 
 **Lucio.** Solo en **Cubillas**. En cualquier otro embalse de Granada, el lucio no se devuelve.
 
@@ -203,6 +209,8 @@ En **Canales, Quéntar, El Portillo y Rules** no: no están en ninguna lista, y 
 - **Con barca**: el Negratín. En Cubillas y Bermejales hay mejillón cebra, y ahí la embarcación depende de la autorización de navegación.
 - **Un día de verano con ambiente**: Bermejales.
 - **Barbo y silencio**: Canales, Quéntar o El Portillo.
+- **Trucha arcoíris, con permiso de coto**: San Clemente.
+- **Carpa en agua truchera**: Francisco Abellán, San Clemente, Canales o Quéntar, con una sola caña.
 
 Si sales de la capital, en [dónde pescar cerca de Granada](/cerca-de/granada) tienes cada sitio ordenado por distancia real. Y en la [guía de Granada](/granada), cada embalse con sus especies y cuánta agua lleva hoy.
 

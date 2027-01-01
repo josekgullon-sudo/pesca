@@ -1,3 +1,4 @@
+import { cercaDeIndexable, NOINDEX_FOLLOW } from "@/lib/indexacion";
 import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -78,7 +79,7 @@ export async function generateMetadata({
   const primero = cercanos[0];
   const conFoto = cercanos.find((s) => s.imagenUrl);
 
-  return metadatosDePagina({
+  const meta = metadatosDePagina({
     titulo: [
       `Dónde pescar cerca de ${ciudad.nombre}: los embalses más cercanos`,
       `Dónde pescar cerca de ${ciudad.nombre}: embalses cercanos`,
@@ -90,6 +91,8 @@ export async function generateMetadata({
     ruta: `/cerca-de/${ciudad.slug}`,
     imagen: conFoto?.imagenUrl ?? null,
   });
+  // Ver lib/indexacion.ts: las ciudades satélite van con noindex, follow.
+  return cercaDeIndexable(ciudad.slug) ? meta : { ...meta, robots: NOINDEX_FOLLOW };
 }
 
 export default async function PaginaCiudad({

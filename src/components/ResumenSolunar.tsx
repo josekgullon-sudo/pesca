@@ -100,8 +100,7 @@ export function ResumenSolunar({
       )}
 
       <p className="mt-3 text-sm leading-relaxed text-texto-suave">
-        {d.fase.nombre}, {d.fase.iluminacion}% iluminada. La nota es una
-        estimación nuestra, no una predicción.
+        {d.fase.nombre}, {d.fase.iluminacion}% iluminada. Nota orientativa.
       </p>
 
       <Link

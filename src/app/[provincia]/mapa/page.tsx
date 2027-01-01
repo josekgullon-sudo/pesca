@@ -1,3 +1,4 @@
+import { mapaIndexable, NOINDEX_FOLLOW } from "@/lib/indexacion";
 import { ResumenMapaProvincia } from "@/components/ResumenMapaProvincia";
 import { CIUDADES } from "@/lib/ciudades";
 import type { Metadata } from "next";
@@ -44,7 +45,9 @@ export async function generateMetadata({
   });
 
   // Una provincia sin publicar solo la ve un administrador. Ver page.tsx.
-  return p?.publicada ? meta : { ...meta, robots: { index: false, follow: false } };
+  if (!p?.publicada) return { ...meta, robots: { index: false, follow: false } };
+  // Ver lib/indexacion.ts: solo los mapas que tuvieron búsquedas.
+  return mapaIndexable(provincia) ? meta : { ...meta, robots: NOINDEX_FOLLOW };
 }
 
 export default async function PaginaMapa({

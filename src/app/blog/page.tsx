@@ -1,3 +1,4 @@
+import { fechaPublicacion } from "@/lib/fechas-articulos";
 import { atributosFoto } from "@/lib/imagenes-comun";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -69,7 +70,7 @@ export default async function PaginaBlog() {
                 <div className="flex flex-auto flex-col p-6">
                 <p className="text-sm font-semibold text-acento">
                   {a.provincia ? a.provincia.nombre : "Toda Andalucía"}
-                  {a.publicadaEl && ` · ${formatearFecha(a.publicadaEl)}`}
+                  {fechaPublicacion(a.slug, a.publicadaEl) && ` · ${formatearFecha(fechaPublicacion(a.slug, a.publicadaEl)!)}`}
                 </p>
                 <h2 className="mt-2 text-xl font-bold leading-tight">
                   {a.titulo}

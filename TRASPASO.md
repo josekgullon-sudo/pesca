@@ -451,3 +451,70 @@ al que apuntan las políticas de contenido generado a escala.
 - **No tocar `josekgullon-sudo/xtreamplayer`.** Es otro proyecto.
 - **No hay acceso al servidor desde el agente.** Los comandos los ejecuta el
   dueño y pega la salida.
+
+---
+
+## 12. Auditoría de contenido a escala (1 de enero de 2027)
+
+Motivo: cinco webs del mismo dueño dejaron de salir en Google por contenido
+hecho a escala con plantillas. Se auditó esta con el mismo criterio para que no
+le pase lo mismo. Los scripts y las cifras completas están fuera del repo, en
+la carpeta de trabajo del agente (`antiescala-ene27`).
+
+**Cómo se midió.** Texto del `<main>` de las 210 URL del sitemap, partido en
+tejas de 5 palabras. «Texto común» = parte de las tejas de una página que
+aparecen en al menos la mitad de sus hermanas. «Jaccard» = parecido entre dos
+páginas. Se cruzó con la inspección de URL de Search Console (una por una) y
+con las impresiones de agosto a diciembre de 2026.
+
+**Estado de indexación antes del cambio (inspección de las 210 URL):** 33
+indexadas, 43 «Rastreada: actualmente sin indexar», 99 «Descubierta:
+actualmente sin indexar» y 35 que Google no conocía. De las 82 fichas de
+embalse, solo 6 estaban indexadas.
+
+| Grupo | Páginas | Texto común (mediana) antes → después | Jaccard medio antes → después |
+| --- | --- | --- | --- |
+| Fichas de embalse | 82 | 49 % → 42 % | 32,6 % → 27,5 % |
+| /cerca-de | 26 | 29 % (hasta 46 % entre parejas) | se quedan 10 indexables |
+| Calendarios por sitio | 4 | 55 % | todos con noindex |
+| Mapas provinciales | 8 | 375-601 palabras | 6 con noindex |
+| Especies | 15 | 19 % (cacho, tenca, lucioperca y siluro: 205-297 palabras) | las cuatro, 344-464 palabras |
+
+**Qué se cambió:**
+
+- **33 páginas con `noindex, follow` y fuera del sitemap**, sin borrar nada
+  ni cambiar URL (listas en `src/lib/indexacion.ts`): 16 /cerca-de de
+  ciudades satélite, 6 mapas provinciales sin impresiones (quedan Sevilla y
+  Cádiz), los 4 calendarios que quedaban (Google ya los tenía como
+  «rastreada sin indexar»), 5 fichas de aparejo (3 variantes de color de un
+  mismo vinilo y 2 engodos puros) y 2 fichas de embalse casi gemelas
+  (Calabazar y Campofrío, Huelva, 62 % de parecido, sin nivel ni impresiones).
+  Para volver a indexar una, se añade o se quita de su lista.
+- **Fichas de embalse, menos plantilla:** los consejos de época (iguales en
+  60-70 fichas) pasan a la ficha de cada especie («Cómo come en cada
+  estación», `#por-estaciones`); los cuatro cebos básicos van en una línea en
+  vez de cuatro tarjetas con la misma nota; sin la sección vacía de capturas
+  ni el anuncio del widget; avisos de coordenadas y abundancias en una frase.
+  Los engodos ya no se recomiendan en ninguna ficha (art. 9.4).
+- **Especies:** «Cómo no confundirla», origen y «Si cae por accidente» en
+  cacho, tenca, lucioperca y siluro (`src/lib/identificacion.ts`: solo rasgos
+  de campo comprobables y normas citadas). La nota legal de lucioperca y
+  siluro decía «áreas delimitadas de Sevilla»: ahora dice Andalucía.
+- **Fechas reales en el blog:** `datePublished` y la fecha visible salen del
+  primer commit de cada artículo (`src/lib/fechas-articulos.ts`); antes
+  salían de «hoy menos N días» al crear la base, y los artículos de julio y
+  agosto decían diciembre. `dateModified` sale del registro de huellas del
+  sitemap (solo cambia si cambia el texto), no de `updatedAt`, que el seed
+  pisa en cada arranque.
+- **Autor real:** los artículos firman con el titular de /sobre-nosotros
+  (`Person` en el JSON-LD y «Por …» visible, enlazado). El nombre sale de
+  `RESPONSABLE_NOMBRE` del `.env`; sin él, firma la web.
+- **Guía de Granada:** añadidos Francisco Abellán y San Clemente, con los datos
+  y la normativa de sus fichas.
+
+**Lo que queda pendiente (no inventar para cerrarlo):** las fichas de embalse
+siguen compartiendo un 42 % de texto porque su parte propia es corta (la
+descripción media tiene unos 40 palabras). Se arregla con fotos y notas
+propias, de 1 a 3 fichas por semana, empezando por las que ya tienen
+impresiones (Cazalla, Los Molinos, La Minilla/Cala, Guadalcacín, Bornos). No
+publicar páginas nuevas en 4-6 semanas salvo noticias reales.

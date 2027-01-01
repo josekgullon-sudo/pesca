@@ -1,3 +1,4 @@
+import { NOINDEX_FOLLOW, sitioIndexable } from "@/lib/indexacion";
 import { PescarEsteMes } from "@/components/PescarEsteMes";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -20,10 +21,6 @@ import { MejorEpoca } from "@/components/MejorEpoca";
 import { color, EtiquetaLegal } from "@/components/SemaforoLegal";
 import { SubirFoto } from "@/components/SubirFoto";
 import { HuecoAnuncio } from "@/components/HuecoAnuncio";
-import {
-  AVISO_ABUNDANCIAS_ESTIMADAS,
-  AVISO_COORDENADAS_APROXIMADAS,
-} from "@/lib/avisos";
 import {
   ETIQUETA_PROBABILIDAD,
   ETIQUETA_TIPO_APAREJO,
@@ -52,6 +49,14 @@ import { meteoDe } from "@/lib/meteo";
 import { tituloComoLlegar, trozosConCarreteras } from "@/lib/como-llegar";
 
 export const dynamic = "force-dynamic";
+
+/** Lo que se lleva en cualquier embalse de la guía para carpa y barbo. */
+const APAREJOS_BASICOS: ReadonlySet<string> = new Set([
+  "lombriz-de-tierra",
+  "masilla-pan-matalahuva",
+  "maiz-dulce",
+  "montaje-fondo-corredizo",
+]);
 
 /**
  * La ficha. Solo de provincias publicadas, salvo que quien mire sea
@@ -115,7 +120,9 @@ export async function generateMetadata({
   // De una provincia sin publicar solo ve la ficha un administrador; a Google
   // le llega un 404. El noindex es el cinturón por si eso cambiara.
   return datos.provincia.publicada
-    ? meta
+    ? sitioIndexable(provincia, sitio)
+      ? meta
+      : { ...meta, robots: NOINDEX_FOLLOW }
     : { ...meta, robots: { index: false, follow: false } };
 }
 
@@ -233,10 +240,18 @@ export default async function FichaSitio({
 
   // Los aparejos, agrupados por tipo y en el orden en que se usan: primero con
   // qué pescas, luego con qué lo montas, y al final con qué cebas.
-  const aparejosPorTipo = TIPOS_APAREJO.map((tipo) => ({
+  //
+  // Enero de 2027: los cuatro básicos (lombriz, masilla, maíz y montaje de
+  // fondo) estaban recomendados en los 82 sitios con la misma nota, y cada
+  // ficha repetía cuatro tarjetas idénticas. Van en una sola línea, y las
+  // tarjetas quedan para lo que sí cambia de un sitio a otro. Los engodos no se
+  // recomiendan en ninguna ficha: cebar el agua está prohibido fuera de las
+  // competiciones oficiales (art. 9.4).
+  const llevaBasicos = sitio.aparejos.some((a) => APAREJOS_BASICOS.has(a.aparejo.slug));
+  const aparejosPorTipo = TIPOS_APAREJO.filter((tipo) => tipo !== "engodo").map((tipo) => ({
     tipo,
     items: sitio.aparejos
-      .filter((a) => a.aparejo.tipo === tipo)
+      .filter((a) => a.aparejo.tipo === tipo && !APAREJOS_BASICOS.has(a.aparejo.slug))
       .sort((a, b) => a.aparejo.nombre.localeCompare(b.aparejo.nombre, "es")),
   })).filter((g) => g.items.length > 0);
 
@@ -472,14 +487,7 @@ export default async function FichaSitio({
             </p>
           )}
         </div>
-        <details className="mt-3">
-          <summary className="cursor-pointer text-sm font-semibold text-texto-suave">
-            Sobre las coordenadas
-          </summary>
-          <p className="mt-1 max-w-prose text-sm leading-relaxed text-texto-suave">
-            {AVISO_COORDENADAS_APROXIMADAS}
-          </p>
-        </details>
+        <p className="mt-3 text-sm text-texto-suave">Coordenadas aproximadas: comprueba el acceso antes de ir.</p>
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${sitio.latitud},${sitio.longitud}`}
           target="_blank"
@@ -520,14 +528,7 @@ export default async function FichaSitio({
 
       <section id="especies" className="scroll-mt-20">
         <h2 className="mb-1 text-xl font-bold">Qué hay</h2>
-        <details className="mb-4">
-          <summary className="cursor-pointer text-sm font-semibold text-texto-suave">
-            De dónde salen estas abundancias
-          </summary>
-          <p className="mt-1 max-w-prose text-sm leading-relaxed text-texto-suave">
-            {AVISO_ABUNDANCIAS_ESTIMADAS}
-          </p>
-        </details>
+        <p className="text-sm text-texto-suave">Abundancias estimadas por nosotros, no un censo oficial.</p>
 
         {pescables.length > 0 && (
           <>
@@ -547,10 +548,6 @@ export default async function FichaSitio({
             <h3 className="mt-6 mb-1 text-sm font-bold uppercase tracking-wide text-texto-suave">
               También hay, pero no se pueden pescar
             </h3>
-            <p className="mb-2 text-sm leading-relaxed text-texto-suave">
-              No se pueden buscar. Van aquí para que sepas identificarlas y qué
-              hacer si caen por accidente.
-            </p>
             <ul className="grid gap-3 xl:grid-cols-2">
               {noPescables.map((se) => (
                 <FilaEspecie key={se.especieId} se={se} atenuada />
@@ -564,33 +561,41 @@ export default async function FichaSitio({
 
       <section>
         <h2 className="mb-3 text-xl font-bold">Qué llevar aquí</h2>
-        {aparejosPorTipo.length === 0 ? (
+        {llevaBasicos && (
+          <p className="leading-relaxed">
+            Para carpa y barbo, lo básico:{" "}
+            <Link href="/aparejos/lombriz-de-tierra" className="underline underline-offset-2">lombriz</Link>,{" "}
+            <Link href="/aparejos/masilla-pan-matalahuva" className="underline underline-offset-2">masilla de pan</Link>,{" "}
+            <Link href="/aparejos/maiz-dulce" className="underline underline-offset-2">maíz dulce</Link> y un{" "}
+            <Link href="/aparejos/montaje-fondo-corredizo" className="underline underline-offset-2">montaje de fondo corredizo</Link>.
+          </p>
+        )}
+        {aparejosPorTipo.length === 0 && !llevaBasicos ? (
           <p className="text-texto-suave">Sin recomendaciones todavía.</p>
         ) : (
-          <div className="space-y-5">
-            {aparejosPorTipo.map((g) => (
-              <div key={g.tipo}>
-                <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-texto-suave">
-                  {ETIQUETA_TIPO_APAREJO[g.tipo as TipoAparejo]}
-                </h3>
-                <ul className="space-y-2">
-                  {g.items.map((as) => (
-                    <li
-                      key={as.aparejoId}
-                      className="tarjeta p-3"
-                    >
-                      <p className="font-semibold">{as.aparejo.nombre}</p>
-                      {as.notas && (
-                        <p className="mt-1 text-[0.95rem] leading-relaxed text-texto-suave">
-                          {as.notas}
-                        </p>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          aparejosPorTipo.length > 0 && (
+            <div className="mt-4 space-y-4">
+              {aparejosPorTipo.map((g) => (
+                <div key={g.tipo}>
+                  <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-texto-suave">
+                    {ETIQUETA_TIPO_APAREJO[g.tipo as TipoAparejo]}
+                  </h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {g.items.map((as) => (
+                      <li key={as.aparejoId}>
+                        <Link
+                          href={`/aparejos/${as.aparejo.slug}`}
+                          className="tarjeta inline-flex min-h-11 items-center px-3 font-semibold underline-offset-2 hover:underline"
+                        >
+                          {as.aparejo.nombre}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )
         )}
       </section>
 
@@ -671,15 +676,6 @@ export default async function FichaSitio({
         Registrar captura aquí
       </Link>
 
-      {sitio.tipo === "embalse" && (
-        <p className="text-sm text-texto-suave">
-          ¿Tienes la web de un club o un camping?{" "}
-          <Link href="/widget" className="underline">
-            Inserta el nivel de este embalse
-          </Link>
-          , gratis.
-        </p>
-      )}
 
       </aside>
       </div>

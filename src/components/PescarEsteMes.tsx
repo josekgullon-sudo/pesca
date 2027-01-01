@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { hora } from "@/lib/fechas-solunar";
 import { diaSolunar } from "@/lib/solunar";
-import { consejoDe, estacionDe, NOMBRE_ESTACION, reglaDelDia } from "@/lib/temporada";
+import { estacionDe, NOMBRE_ESTACION, reglaDelDia, tieneConsejos } from "@/lib/temporada";
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
@@ -48,10 +48,12 @@ export function PescarEsteMes({
     .map((e) => {
       const regla = reglaDelDia(e.slug, e.estadoLegal, local.mes, local.dia, area);
       // Ni consejos de cómo pescarla donde no se puede, ni en veda.
-      const sinConsejo = regla?.estado === "fuera" || regla?.estado === "veda";
-      return { ...e, regla, consejo: sinConsejo ? null : consejoDe(e.slug, local.mes) };
+      // Los consejos de época eran los mismos en todos los sitios con la
+      // misma especie (se repetían en 60-70 fichas): ahora van en la ficha de
+      // cada especie. Aquí queda lo que depende de la fecha y del sitio.
+      return { ...e, regla };
     })
-    .filter((f) => f.regla || f.consejo);
+    .filter((f) => f.regla);
 
   return (
     <section aria-labelledby="pescar-este-mes">
@@ -86,10 +88,10 @@ export function PescarEsteMes({
                 )}
               </div>
               {f.regla && <p className="mt-2 text-[0.95rem] leading-relaxed">{f.regla.texto}</p>}
-              {f.consejo && (
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-texto-suave">
-                  <span className="font-semibold">En {estacion}:</span> {f.consejo}
-                </p>
+              {tieneConsejos(f.slug) && (
+              <Link href={`/especies/${f.slug}#por-estaciones`} className="mt-2 inline-flex min-h-11 items-center text-[0.95rem] text-texto-suave underline underline-offset-2">
+                Cómo come en {estacion}
+              </Link>
               )}
             </li>
           ))}
@@ -97,17 +99,9 @@ export function PescarEsteMes({
       )}
 
       <p className="mt-3 text-sm leading-relaxed text-texto-suave">
-        Los consejos de época son orientativos. Cebar el agua está prohibido
+        Cebar el agua está prohibido
         fuera de las competiciones oficiales (artículo 9.4): el cebo va solo en
-        el anzuelo. Más en{" "}
-        <Link href="/blog/pescar-en-invierno-andalucia" className="underline">
-          pescar en invierno en Andalucía
-        </Link>{" "}
-        y en{" "}
-        <Link href="/blog/como-leer-un-embalse" className="underline">
-          cómo leer un embalse
-        </Link>
-        .
+        el anzuelo.
       </p>
     </section>
   );
